@@ -42,6 +42,8 @@ class AbsorptionEdgeModel:
     m: float = 0.5           # Tauc exponent
     sigma: float = None      # noise level of y; estimated if None
     eu_bounds: tuple = (0.005, 0.5)
+    exciton: bool = False    # add a Gaussian excitonic band [A_x, E_x, s_x]
+    scatter: bool = False    # add Rayleigh-like scattering s (E / E_max)^4
 
     def __post_init__(self):
         order = np.argsort(self.E)
@@ -51,19 +53,37 @@ class AbsorptionEdgeModel:
             # robust noise estimate from second differences
             d2 = np.diff(self.y, 2)
             self.sigma = max(1.4826 * np.median(np.abs(d2 - np.median(d2))) / np.sqrt(6), 1e-12)
-        self.dim = 4
-        self.labels = ["Eg", "Eu", "C", "b"]
         e0, e1 = float(self.E.min()), float(self.E.max())
         ymax, ymin = float(self.y.max()), float(self.y.min())
         yr = ymax - ymin + 1e-12
         c_max = 5.0 * yr * e1 / max(e1 - e0, 1e-3) ** self.m
-        self.lower = np.array([e0, self.eu_bounds[0], 0.0, ymin - 0.5 * yr])
-        self.upper = np.array([e1, self.eu_bounds[1], c_max, ymin + 0.5 * yr])
+        self.labels = ["Eg", "Eu", "C", "b"]
+        lo = [e0, self.eu_bounds[0], 0.0, ymin - 0.5 * yr]
+        hi = [e1, self.eu_bounds[1], c_max, ymin + 0.5 * yr]
+        if self.exciton:
+            self.labels += ["A_x", "E_x", "s_x"]
+            lo += [0.0, e0, 0.01]
+            hi += [yr, e1, 0.15]
+        if self.scatter:
+            self.labels += ["s_scat"]
+            lo += [0.0]
+            hi += [yr]
+        self.lower, self.upper = np.array(lo), np.array(hi)
+        self.dim = len(self.labels)
+        self.e_max = e1
 
     def simulate(self, p, E=None):
         E = self.E if E is None else E
-        eg, eu, c, b = p
-        return tauc_urbach_alpha(E, eg, eu, c, self.m) + b
+        eg, eu, c, b = p[:4]
+        out = tauc_urbach_alpha(E, eg, eu, c, self.m) + b
+        k = 4
+        if self.exciton:
+            ax, ex, sx = p[k:k + 3]
+            out = out + ax * np.exp(-0.5 * ((E - ex) / sx) ** 2)
+            k += 3
+        if self.scatter:
+            out = out + p[k] * (E / self.e_max) ** 4
+        return out
 
     def residuals(self, p):
         return (self.simulate(p) - self.y) / self.sigma
@@ -74,6 +94,10 @@ class AbsorptionEdgeModel:
 
     def reduced_chi2(self, p):
         return self.objective(p) / max(len(self.y) - self.dim, 1)
+
+    def bic(self, p):
+        """Bayesian information criterion, for choosing m or extra terms."""
+        return self.objective(p) + self.dim * np.log(len(self.y))
 
 
 # ---------------------------------------------------------------------------

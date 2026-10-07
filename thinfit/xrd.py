@@ -14,13 +14,15 @@ Three width models, from least to most physically constrained:
 
 Vector layout: [per-peak block ..., per-phase block ..., background b_0..b_k].
 x0 = 2-theta of Ka1 (deg); h = Ka1 height (counts); w = FWHM (deg).
-Widths are taken as sample broadening (instrumental part already removed).
+Widths are sample broadening. If `instrument=(U, V, W)` is given, each peak is
+rendered with FWHM_total = sqrt(w_sample^2 + w_inst^2), w_inst from Caglioti
+(a Gaussian-quadrature approximation); otherwise the data must already be corrected.
 """
 from dataclasses import dataclass, field
 import numpy as np
 
 from .profiles import (pseudo_voigt, ka2_position, chebyshev_background,
-                       KA2_RATIO, CU_KA1)
+                       caglioti_fwhm, KA2_RATIO, CU_KA1)
 
 PEAK_KEYS = ("x0", "height", "fwhm", "eta")
 WIDTH_MODELS = ("free", "shared_eta", "wh")
@@ -45,6 +47,7 @@ class XRDModel:
     fwhm_bounds: tuple = (0.02, 1.5)      # deg, for "free"/"shared_eta"
     size_bounds: tuple = (3.0, 500.0)     # nm, for "wh"
     strain_bounds: tuple = (0.0, 0.01)    # for "wh"
+    instrument: tuple = None              # Caglioti (U, V, W) in deg^2, known from a standard
     labels: list = field(default=None)
 
     def __post_init__(self):
@@ -135,6 +138,8 @@ class XRDModel:
         _, _, bg = self.split(p)
         out = chebyshev_background(x, bg, self.x_min, self.x_max)
         for x0, h, w, eta in self.peak_params(p):  # a loop beats a stacked array here
+            if self.instrument is not None:
+                w = np.sqrt(w * w + caglioti_fwhm(x0, *self.instrument) ** 2)
             out += pseudo_voigt(x, x0, h, w, eta)
             if self.with_ka2:
                 out += pseudo_voigt(x, ka2_position(x0), KA2_RATIO * h, w, eta)

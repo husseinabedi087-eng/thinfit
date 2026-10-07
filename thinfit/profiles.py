@@ -19,6 +19,19 @@ def pseudo_voigt(x, x0, height, fwhm, eta):
     return height * (eta * lorentz + (1.0 - eta) * gauss)
 
 
+def split_pseudo_voigt(x, x0, height, fwhm_left, fwhm_right, eta):
+    """Asymmetric peak: left and right halves have their own half-widths."""
+    left = pseudo_voigt(x, x0, height, fwhm_left, eta)
+    right = pseudo_voigt(x, x0, height, fwhm_right, eta)
+    return np.where(x < x0, left, right)
+
+
+def caglioti_fwhm(two_theta_deg, u, v, w):
+    """Instrumental FWHM (deg) from the Caglioti relation FWHM^2 = U tan^2 + V tan + W."""
+    t = np.tan(np.deg2rad(two_theta_deg) / 2.0)
+    return np.sqrt(np.clip(u * t * t + v * t + w, 1e-12, None))
+
+
 def ka2_position(two_theta_ka1, lam1=CU_KA1, lam2=CU_KA2):
     """2-theta (deg) of the Ka2 component for a Ka1 peak at `two_theta_ka1` (deg)."""
     theta1 = np.deg2rad(two_theta_ka1) / 2.0

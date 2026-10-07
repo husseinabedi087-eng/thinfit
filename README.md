@@ -97,3 +97,22 @@ Budgets: 15 000 evaluations (pair, 11-D), 30 000 (whole pattern), 5 000 (edge).
   (or modelled with a Caglioti function) for real data.
 * Pilot statistics use 4–10 seeds; the paper needs 30 independent runs, Wilcoxon
   and Friedman tests, and a budget-sensitivity sweep.
+
+## Status and next steps (handover)
+
+Done and tested (22 tests): misspecification options in the generators
+(`synth.distorted_pattern`: glass hump, Caglioti instrument broadening, c-axis
+anisotropy of ZnO (00l), low-angle asymmetry; `synth.absorption_edge`: exciton,
+interference fringes, Rayleigh-like scattering, wrong Tauc exponent) and the
+matching remedies in the models (`bg_order`, `instrument=`, `split_00l=True`;
+`exciton=True`, `scatter=True`, `AbsorptionEdgeModel.bic`).
+
+Not yet run:
+1. Study 4 (XRD misspecification): scenarios clean / hump / instrument /
+   anisotropy / asymmetry / all combined; fit naive WH vs remedied WH with
+   CMA-ES+TRF (30 000 evaluations); report D, eps, PbS(400) and ZnO(103) FWHM
+   errors and reduced chi2 as a misfit detector.
+2. Study 5 (edge misspecification): tangent vs joint base vs joint extended model;
+   exponent choice by BIC when the true transition is indirect (m = 2).
+3. Full study: 30 seeds, Wilcoxon/Friedman tests, budget sweep.
+4. Real data: XRD and UV-Vis raw files of the PbS/ZnO samples.

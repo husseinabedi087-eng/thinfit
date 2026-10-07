@@ -80,3 +80,25 @@ def test_budget_is_respected():
 def test_scherrer_order_of_magnitude():
     # 0.2 deg FWHM at 34.4 deg -> about 42 nm
     assert scherrer_size_nm(34.42, 0.20) == pytest.approx(41.6, abs=1.0)
+
+
+@pytest.mark.parametrize("kw,remedy", [
+    ({}, {}),
+    ({"instrument": synth.LAB_INSTRUMENT}, {"instrument": synth.LAB_INSTRUMENT}),
+    ({"d_c_axis": 150.0}, {"split_00l": True}),
+    ({"d_c_axis": 150.0, "instrument": synth.LAB_INSTRUMENT},
+     {"split_00l": True, "instrument": synth.LAB_INSTRUMENT, "bg_order": 6}),
+])
+def test_remedied_model_reproduces_distorted_data(kw, remedy):
+    data = synth.distorted_pattern(seed=2, **kw)
+    model = synth.pattern_model(data, **remedy)
+    truth = synth.pattern_truth(data, model)
+    assert np.all(truth >= model.lower) and np.all(truth <= model.upper)
+    assert np.allclose(model.simulate(truth), data["clean"])
+
+
+def test_edge_extended_model_reproduces_exciton_and_scatter():
+    model, truth, clean = synth.absorption_edge(exciton=(0.25, -0.03, 0.04), scatter=0.1,
+                                                fit_exciton=True, fit_scatter=True, seed=0)
+    p = np.concatenate([truth, [0.25, truth[0] - 0.03, 0.04, 0.1]])
+    assert np.allclose(model.simulate(p), clean)
