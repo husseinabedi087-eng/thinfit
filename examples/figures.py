@@ -84,7 +84,7 @@ def fig_study3():
     e = e[e.method.isin(["Tangent (conventional)", "MS-TRF"])]
     e["group"] = e.method.map({"Tangent (conventional)": "Tangent", "MS-TRF": "Joint fit"})
     eus = sorted(e.eu_true.unique())
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.8))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.8), gridspec_kw={"wspace": 0.38})
     for ax, col, lab in ((a1, "eg_err_meV", "Eg error (meV)"), (a2, "eu_err_pct", "Urbach energy error (%)")):
         for j, (grp, c) in enumerate((("Tangent", S2), ("Joint fit", S1))):
             data = [e[(e.eu_true == u) & (e.group == grp)][col].dropna().values for u in eus]
@@ -209,18 +209,21 @@ def fig_study5():
     # E4 has no "extended" model; the m = 2 fit plays that role (correct exponent)
     d["series"] = d.fit_type.replace({"joint_m0.5": "joint_base", "joint_m2": "joint_extended"})
     groups = list(dict.fromkeys(d.group))
-    series = [("tangent", "Tangent (m = 1/2)", S2), ("joint_base", "Joint, base model", S1),
+    series = [("tangent", "Tangent (m = 1/2)", S2), ("tangent_m2", "Tangent (m = 2, E4)", INK2),
+              ("joint_base", "Joint, base model", S1),
               ("joint_extended", "Joint, extended model (E4: m = 2)", S3)]
+    series = [s for s in series if s[0] in set(d.series)]
     fig, axes = plt.subplots(3, 1, figsize=(7.2, 7.0), sharex=True, gridspec_kw={"hspace": 0.15})
     for ax, col, lab in ((axes[0], "eg_err_meV", "Eg error (meV)"),
                          (axes[1], "eu_err_pct", "Urbach energy error (%)")):
-        _paired_boxes(ax, d, groups, col, series, width=0.24)
+        _paired_boxes(ax, d, groups, col, series, width=0.18)
         ax.axhline(0, color=INK2, lw=0.8)
         ax.set_yscale("symlog", linthresh=10)
         _headroom(ax)
         ax.set_ylabel(lab)
     ax = axes[2]
-    _paired_boxes(ax, d, groups, "chi2_red", series[1:], width=0.24)
+    _paired_boxes(ax, d, groups, "chi2_red", [s for s in series if not s[0].startswith("tangent")],
+                  width=0.24)
     ax.axhline(1, color=INK2, lw=0.8)
     dof = int(round((d.chi2 / d.chi2_red).dropna().iloc[0]))
     thr = chi2_dist.isf(0.01, dof) / dof
@@ -235,7 +238,7 @@ def fig_study5():
         ax.set_xticks(range(len(groups)),
                       [g.replace(" ", "\n", 1) + (f"\nBIC picks m = 2\nin {sel.sum()}/{len(sel)}"
                                                   if g.startswith("E4") else "") for g in groups])
-    axes[0].legend(fontsize=7.5, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.02))
+    axes[0].legend(fontsize=7.5, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.02))
     fig.savefig(os.path.join(FIG, "fig6_study5_edge_misspec.png"), bbox_inches="tight")
     plt.close(fig)
 

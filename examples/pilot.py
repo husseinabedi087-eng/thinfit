@@ -28,6 +28,7 @@ from scipy.stats import chi2 as chi2_dist  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from thinfit import synth, run, metrics, classic_tauc, classic_urbach  # noqa: E402
+import envinfo  # noqa: E402
 
 XRD_METHODS = ["MS-TRF", "DE", "PSO", "GWO", "CMA-ES", "CMA-ES+TRF"]
 EDGE_METHODS = ["MS-TRF", "DE", "CMA-ES"]
@@ -56,33 +57,46 @@ def _xrd_row(model, truth, res, extra):
     return row
 
 
-def task_study1(args):
-    sep, seed, method, budget = args
-    model, truth, _ = synth.overlap_pair(separation_fwhm=sep, seed=seed)
+# One fit per call (fit_*), so a long run can store and resume fit by fit;
+# task_* wrap them for Pool.map with the argument tuples used by the pilot.
+def fit_study1(sep, seed, method, budget, objective_type="neyman"):
+    model, truth, _ = synth.overlap_pair(separation_fwhm=sep, seed=seed, objective_type=objective_type)
     res = run(method, model, budget, seed=seed)
     return _xrd_row(model, truth, res, dict(separation_fwhm=sep, seed=seed))
 
 
-def task_study2(args):
-    wm, seed, method, budget = args
-    model, truth, _ = synth.full_pattern(width_model=wm, seed=seed)
+def fit_study2(wm, seed, method, budget, objective_type="neyman"):
+    model, truth, _ = synth.full_pattern(width_model=wm, seed=seed, objective_type=objective_type)
     res = run(method, model, budget, seed=seed)
-    return _xrd_row(model, truth, res, dict(width_model=wm, dim=model.dim, seed=seed))
+    return _xrd_row(model, truth, res, dict(width_model=wm, dim=model.dim, seed=seed, budget=budget))
+
+
+TANGENT = "Tangent (conventional)"
+
+
+def fit_study3(eu, seed, method, budget):
+    model, truth, _ = synth.absorption_edge(eu=eu, seed=seed)
+    if method == TANGENT:
+        eg_c = classic_tauc(model.E, model.y, m=0.5)
+        eu_c = classic_urbach(model.E, model.y - model.y.min(), eg_c)
+        return dict(eu_true=eu, seed=seed, method=TANGENT, eg_fit=eg_c, eu_fit=eu_c,
+                    eg_true=truth[0], chi2=np.nan, evals=0)
+    res = run(method, model, budget, seed=seed)
+    return dict(eu_true=eu, seed=seed, method=res.method, eg_fit=res.x[0], eu_fit=res.x[1],
+                eg_true=truth[0], chi2=res.f, evals=res.evals, seconds=round(res.seconds, 2))
+
+
+def task_study1(args):
+    return fit_study1(*args)
+
+
+def task_study2(args):
+    return fit_study2(*args)
 
 
 def task_study3(args):
     eu, seed, budget = args
-    model, truth, _ = synth.absorption_edge(eu=eu, seed=seed)
-    rows = []
-    eg_c = classic_tauc(model.E, model.y, m=0.5)
-    eu_c = classic_urbach(model.E, model.y - model.y.min(), eg_c)
-    rows.append(dict(eu_true=eu, seed=seed, method="Tangent (conventional)", eg_fit=eg_c,
-                     eu_fit=eu_c, eg_true=truth[0], chi2=np.nan, evals=0))
-    for m in EDGE_METHODS:
-        res = run(m, model, budget, seed=seed)
-        rows.append(dict(eu_true=eu, seed=seed, method=res.method, eg_fit=res.x[0], eu_fit=res.x[1],
-                         eg_true=truth[0], chi2=res.f, evals=res.evals))
-    return rows
+    return [fit_study3(eu, seed, m, budget) for m in [TANGENT] + EDGE_METHODS]
 
 
 LAB = synth.LAB_INSTRUMENT
@@ -105,15 +119,14 @@ def _gof(chi2, n, dim):
     return chi2 / dof, float(chi2_dist.sf(chi2, dof))
 
 
-def task_study4(args):
-    scen, fit_type, seed, budget = args
+def fit_study4(scen, fit_type, seed, budget, method="CMA-ES+TRF", objective_type="neyman"):
     distort, fits = STUDY4[scen]
     data = synth.distorted_pattern(seed=seed, **distort)
-    model = synth.pattern_model(data, **fits[fit_type])
+    model = synth.pattern_model(data, objective_type=objective_type, **fits[fit_type])
     truth = synth.pattern_truth(data, model)
-    res = run("CMA-ES+TRF", model, budget, seed=seed)
+    res = run(method, model, budget, seed=seed)
     chi2_red, pval = _gof(res.f, len(model.y), model.dim)
-    row = dict(scenario=scen, fit_type=fit_type, seed=seed, dim=model.dim, chi2=res.f,
+    row = dict(scenario=scen, fit_type=fit_type, method=method, seed=seed, dim=model.dim, chi2=res.f,
                chi2_red=chi2_red, chi2_pvalue=pval, chi2_true=model.objective(truth),
                evals=res.evals, seconds=round(res.seconds, 2))
     ph = model.phase_params(res.x)
@@ -134,7 +147,12 @@ def task_study4(args):
     return row
 
 
-# scenario -> (generator options, {fit_type: model options}); every scenario also gets the tangent
+def task_study4(args):
+    return fit_study4(*args)
+
+
+# scenario -> (generator options, {fit_type: model options}); every scenario also gets the
+# tangent with m = 1/2 (the usual assumption); E4 (true m = 2) also gets a tangent with m = 2
 STUDY5 = {
     "E0 clean": ({}, {"joint_base": {}}),
     "E1 exciton": (dict(exciton=(0.25, -0.03, 0.04)),
@@ -145,35 +163,53 @@ STUDY5 = {
 }
 
 
-def task_study5(args):
-    scen, seed, budget = args
+TANGENTS = {"tangent": 0.5, "tangent_m2": 2.0}  # fit_type -> assumed Tauc exponent
+
+
+def study5_fit_types(scen):
+    tangents = ["tangent", "tangent_m2"] if scen.startswith("E4") else ["tangent"]
+    return tangents + list(STUDY5[scen][1])
+
+
+def fit_study5(scen, seed, fit_type, budget):
+    """One fit of study 5: a tangent analysis or a joint MS-TRF fit (same noisy data per seed)."""
     gen, fits = STUDY5[scen]
-    rows = []
-    base = dict(scenario=scen, seed=seed)
-    model, truth, _ = synth.absorption_edge(seed=seed, **gen)
+    model, truth, _ = synth.absorption_edge(seed=seed, **gen, **fits.get(fit_type, {}))
     eg_true, eu_true = truth[0], truth[1]
 
-    def errs(eg, eu):
-        return dict(eg_fit=eg, eg_true=eg_true, eg_err_meV=(eg - eg_true) * 1000, eu_fit=eu,
-                    eu_true=eu_true, eu_err_pct=(eu - eu_true) / eu_true * 100)
+    def row(eg, eu, **kw):
+        return dict(scenario=scen, seed=seed, fit_type=fit_type, eg_fit=eg, eg_true=eg_true,
+                    eg_err_meV=(eg - eg_true) * 1000, eu_fit=eu, eu_true=eu_true,
+                    eu_err_pct=(eu - eu_true) / eu_true * 100, **kw)
 
-    # conventional analysis assumes a direct gap (m = 1/2), as in study 3
-    eg_c = classic_tauc(model.E, model.y, m=0.5)
-    eu_c = classic_urbach(model.E, model.y - model.y.min(), eg_c)
-    rows.append(dict(base, fit_type="tangent", fit_m=0.5, **errs(eg_c, eu_c), evals=0))
-    for fit_type, opts in fits.items():
-        model, _, _ = synth.absorption_edge(seed=seed, **gen, **opts)  # same noise, same seed
-        res = run("MS-TRF", model, budget, seed=seed)
-        chi2_red, pval = _gof(res.f, len(model.y), model.dim)
-        rows.append(dict(base, fit_type=fit_type, fit_m=model.m, **errs(res.x[0], res.x[1]),
-                         dim=model.dim, chi2=res.f, chi2_red=chi2_red, chi2_pvalue=pval,
-                         bic=model.bic(res.x), evals=res.evals, seconds=round(res.seconds, 2)))
-    if scen.startswith("E4"):  # exponent selection: lower BIC wins
-        joint = [r for r in rows if r["fit_type"].startswith("joint")]
-        best = min(joint, key=lambda r: r["bic"])
-        for r in joint:
-            r["bic_selected"] = r is best
+    if fit_type in TANGENTS:
+        m = TANGENTS[fit_type]
+        eg_c = classic_tauc(model.E, model.y, m=m)
+        eu_c = classic_urbach(model.E, model.y - model.y.min(), eg_c)
+        return row(eg_c, eu_c, fit_m=m, evals=0)
+    res = run("MS-TRF", model, budget, seed=seed)
+    chi2_red, pval = _gof(res.f, len(model.y), model.dim)
+    return row(res.x[0], res.x[1], fit_m=model.m, dim=model.dim, chi2=res.f, chi2_red=chi2_red,
+               chi2_pvalue=pval, bic=model.bic(res.x), evals=res.evals, seconds=round(res.seconds, 2))
+
+
+def mark_bic_selection(rows):
+    """E4: flag, per seed, the joint fit (m = 1/2 or m = 2) with the lower BIC."""
+    best = {}
+    for r in rows:
+        if r["scenario"].startswith("E4") and r["fit_type"].startswith("joint"):
+            k = r["seed"]
+            if k not in best or r["bic"] < best[k]["bic"]:
+                best[k] = r
+    for r in rows:
+        if r["scenario"].startswith("E4") and r["fit_type"].startswith("joint"):
+            r["bic_selected"] = r is best[r["seed"]]
     return rows
+
+
+def task_study5(args):
+    scen, seed, budget = args
+    return mark_bic_selection([fit_study5(scen, seed, ft, budget) for ft in study5_fit_types(scen)])
 
 
 def add_best_known(rows, keys):
@@ -204,6 +240,7 @@ def write(rows, name):
 if __name__ == "__main__":
     study = sys.argv[1]
     n_seeds = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+    envinfo.record(OUT, " ".join(["pilot.py"] + sys.argv[1:]), N_PROCS)
     with Pool(N_PROCS) as pool:
         if study == "study1":
             budget = int(sys.argv[3]) if len(sys.argv) > 3 else 15000

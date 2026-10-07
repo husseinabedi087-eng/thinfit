@@ -102,3 +102,60 @@ def test_edge_extended_model_reproduces_exciton_and_scatter():
                                                 fit_exciton=True, fit_scatter=True, seed=0)
     p = np.concatenate([truth, [0.25, truth[0] - 0.03, 0.04, 0.1]])
     assert np.allclose(model.simulate(p), clean)
+
+
+# ---------------------------------------------------------------- Poisson deviance objective
+def _manual_deviance(m, y):
+    m = np.maximum(m, 1e-6)
+    ylog = np.where(y > 0, y * np.log(np.where(y > 0, y, 1.0) / m), 0.0)
+    return 2.0 * (m - y + ylog)
+
+
+def test_default_objective_is_neyman_and_unchanged():
+    model, truth, _ = synth.full_pattern(width_model="wh", seed=1)
+    assert model.objective_type == "neyman"
+    r = (model.simulate(truth) - model.y) / np.sqrt(np.maximum(model.y, 1.0))
+    assert model.objective(truth) == pytest.approx(float(r @ r), rel=1e-12)
+
+
+def test_deviance_matches_formula_including_zero_counts():
+    model, truth, _ = synth.overlap_pair(seed=4, objective_type="deviance")
+    model.y[::7] = 0.0  # force y = 0 bins, where y ln(y/m) must be 0
+    m = model.simulate(truth)
+    d = _manual_deviance(m, model.y)
+    r = model.residuals(truth)
+    assert np.all(np.isfinite(r))
+    assert model.objective(truth) == pytest.approx(d.sum(), rel=1e-12)
+    assert np.allclose(r ** 2, d)
+    assert np.all(np.sign(r[r != 0]) == np.sign((m - model.y)[r != 0]))
+
+
+def test_deviance_is_zero_when_model_equals_data():
+    model, truth, clean = synth.full_pattern(width_model="wh", seed=2, objective_type="deviance")
+    model.y = clean.copy()
+    assert model.objective(truth) == pytest.approx(0.0, abs=1e-8)
+
+
+def test_deviance_finite_for_negative_model():
+    model, truth, _ = synth.overlap_pair(seed=0, objective_type="deviance")
+    p = truth.copy()
+    p[-model.n_bg] = -500.0  # background far below zero
+    assert np.isfinite(model.objective(p)) and model.objective(p) > model.objective(truth)
+
+
+def test_deviance_calibrated_at_truth():
+    # At the true parameters nothing is fitted, so compare per data point (not per dof).
+    # One 2551-point pattern scatters by ~0.03, so average 20 datasets (sd of mean ~0.007).
+    dev, ney = [], []
+    for seed in range(20):
+        model, truth, _ = synth.full_pattern(width_model="wh", seed=seed, objective_type="deviance")
+        dev.append(model.objective(truth) / len(model.y))
+        model.objective_type = "neyman"
+        ney.append(model.objective(truth) / len(model.y))
+    assert np.mean(dev) == pytest.approx(1.0, abs=0.02)
+    assert np.mean(ney) - np.mean(dev) > 0.01  # Neyman's low-count bias, paired by dataset
+
+
+def test_unknown_objective_rejected():
+    with pytest.raises(ValueError):
+        synth.overlap_pair(objective_type="pearson")

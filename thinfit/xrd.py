@@ -26,6 +26,8 @@ from .profiles import (pseudo_voigt, ka2_position, chebyshev_background,
 
 PEAK_KEYS = ("x0", "height", "fwhm", "eta")
 WIDTH_MODELS = ("free", "shared_eta", "wh")
+OBJECTIVES = ("neyman", "deviance")
+MODEL_FLOOR = 1e-6  # counts; keeps ln(y/m) finite where a trial background dips below zero
 
 
 def wh_fwhm_deg(two_theta_deg, d_nm, eps, wavelength_nm=CU_KA1 / 10.0, k=0.9):
@@ -49,10 +51,13 @@ class XRDModel:
     strain_bounds: tuple = (0.0, 0.01)    # for "wh"
     instrument: tuple = None              # Caglioti (U, V, W) in deg^2, known from a standard
     labels: list = field(default=None)
+    objective_type: str = "neyman"        # "neyman" chi2 or Poisson "deviance"
 
     def __post_init__(self):
         if self.width_model not in WIDTH_MODELS:
             raise ValueError(f"width_model must be one of {WIDTH_MODELS}")
+        if self.objective_type not in OBJECTIVES:
+            raise ValueError(f"objective_type must be one of {OBJECTIVES}")
         self.x = np.asarray(self.x, float)
         self.y = np.asarray(self.y, float)
         self.n_peaks = len(self.windows)
@@ -146,15 +151,27 @@ class XRDModel:
         return out
 
     def residuals(self, p):
-        """Weighted residual vector (for least-squares solvers)."""
-        return (self.simulate(p) - self.y) / self.sigma
+        """Residual vector whose sum of squares is the objective (for least-squares solvers).
+
+        "neyman":   (m - y) / sqrt(max(y, 1))
+        "deviance": sign(m - y) sqrt(d_i), d_i = 2 (m - y + y ln(y / m)), y ln(y / m) = 0 at y = 0
+        """
+        m = self.simulate(p)
+        if self.objective_type == "neyman":
+            return (m - self.y) / self.sigma
+        m = np.maximum(m, MODEL_FLOOR)
+        y = self.y
+        ylog = np.where(y > 0, y * np.log(np.where(y > 0, y, 1.0) / m), 0.0)
+        d = 2.0 * (m - y + ylog)
+        return np.sign(m - y) * np.sqrt(np.maximum(d, 0.0))
 
     def objective(self, p):
-        """Chi-square; the scalar the metaheuristics minimize."""
+        """Neyman chi-square or Poisson deviance; the scalar the metaheuristics minimize."""
         r = self.residuals(p)
         return float(r @ r)
 
     def reduced_chi2(self, p):
+        """Objective per degree of freedom (chi2/dof, or deviance/dof)."""
         return self.objective(p) / max(len(self.y) - self.dim, 1)
 
     def peak_table(self, p):

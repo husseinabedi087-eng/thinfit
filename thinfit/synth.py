@@ -31,7 +31,8 @@ def _render(x, peaks, bg, x_min, x_max, with_ka2=True):
 
 def overlap_pair(separation_fwhm=1.0, fwhm=(0.20, 0.20), height=(400.0, 1200.0),
                  eta=(0.5, 0.5), width_model="free", bg_level=60.0, window_tol=0.30,
-                 position_jitter=0.08, step=0.02, center=62.69, half_range=2.0, seed=0):
+                 position_jitter=0.08, step=0.02, center=62.69, half_range=2.0, seed=0,
+                 objective_type="neyman"):
     """Two overlapping peaks from two phases: PbS(400) on the shoulder of ZnO(103).
 
     separation_fwhm: peak distance in units of the mean FWHM (smaller = harder).
@@ -50,7 +51,7 @@ def overlap_pair(separation_fwhm=1.0, fwhm=(0.20, 0.20), height=(400.0, 1200.0),
     y = rng.poisson(np.clip(clean, 0, None)).astype(float)
     windows = [(n - window_tol, n + window_tol) for n in nominal]
     model = XRDModel(x, y, windows, phases=[0, 1], width_model=width_model, bg_order=2,
-                     labels=["PbS(400)", "ZnO(103)"])
+                     labels=["PbS(400)", "ZnO(103)"], objective_type=objective_type)
     truth = model.pack(peaks, bg, phase_eta=list(eta))
     return model, truth, clean
 
@@ -58,7 +59,7 @@ def overlap_pair(separation_fwhm=1.0, fwhm=(0.20, 0.20), height=(400.0, 1200.0),
 def full_pattern(size_nm=(60.0, 30.0), strain=(1.0e-3, 2.0e-3), eta=(0.4, 0.6),
                  width_model="free", scale=3000.0, texture_002=8.0, pbs_fraction=0.5,
                  bg_level=80.0, window_tol=0.30, position_jitter=0.08, step=0.02,
-                 two_theta=(24.0, 75.0), seed=0):
+                 two_theta=(24.0, 75.0), seed=0, objective_type="neyman"):
     """Whole ZnO-nanorod + PbS pattern, 14 peaks; phase 0 = ZnO, phase 1 = PbS.
 
     True widths follow Williamson-Hall with the given size (nm) and strain per phase,
@@ -87,7 +88,7 @@ def full_pattern(size_nm=(60.0, 30.0), strain=(1.0e-3, 2.0e-3), eta=(0.4, 0.6),
     y = rng.poisson(np.clip(clean, 0, None)).astype(float)
     windows = [(n - window_tol, n + window_tol) for n in nominal]
     model = XRDModel(x, y, windows, phases=phases, width_model=width_model, bg_order=2,
-                     labels=labels)
+                     labels=labels, objective_type=objective_type)
     truth = model.pack(peaks, bg, phase_eta=list(eta), phase_d=list(size_nm),
                        phase_eps=list(strain))
     return model, truth, clean
@@ -182,7 +183,7 @@ def distorted_pattern(seed=0, hump=0.0, instrument=None, d_c_axis=None, asymmetr
                 size_nm=size_nm, strain=strain, d_c_axis=d_c_axis)
 
 
-def pattern_model(data, bg_order=2, instrument=None, split_00l=False):
+def pattern_model(data, bg_order=2, instrument=None, split_00l=False, objective_type="neyman"):
     """Williamson-Hall whole-pattern model for `distorted_pattern` data.
 
     split_00l puts ZnO (002)/(004) in their own WH phase (index 2), so the c-axis
@@ -192,7 +193,8 @@ def pattern_model(data, bg_order=2, instrument=None, split_00l=False):
     if split_00l:
         phases[data["is_00l"]] = 2
     return XRDModel(data["x"], data["y"], data["windows"], phases=phases, width_model="wh",
-                    bg_order=bg_order, instrument=instrument, labels=data["labels"])
+                    bg_order=bg_order, instrument=instrument, labels=data["labels"],
+                    objective_type=objective_type)
 
 
 def pattern_truth(data, model, bg_level=80.0, eta=(0.4, 0.6)):
