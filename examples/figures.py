@@ -7,6 +7,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from scipy.stats import chi2 as chi2_dist  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from thinfit import synth, run  # noqa: E402
@@ -129,10 +130,123 @@ def fig_study2():
     plt.close(fig)
 
 
+def _paired_boxes(ax, d, groups, col, series, scale=1.0, width=0.3):
+    """Boxes per x-group, one per series (key, label, colour); missing series leave a gap."""
+    n = len(series)
+    for j, (key, lab, c) in enumerate(series):
+        pos = np.arange(len(groups)) + (j - (n - 1) / 2) * (width + 0.04)
+        data = [d[(d.group == g) & (d.series == key)][col].dropna().values * scale for g in groups]
+        keep = [k for k, v in enumerate(data) if len(v)]
+        bp = ax.boxplot([data[k] for k in keep], positions=pos[keep], widths=width,
+                        patch_artist=True, medianprops={"color": INK, "lw": 1.2},
+                        flierprops={"ms": 3, "mec": c})
+        for b in bp["boxes"]:
+            b.set(facecolor=c, edgecolor=c, alpha=0.85)
+        ax.plot([], [], "s", color=c, label=lab)
+    ax.set_xlim(-0.6, len(groups) - 0.4)
+
+
+def _headroom(ax, factor=3.0):
+    """Symlog axes: leave room so boxes at the extremes are not clipped by the frame."""
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo * factor if lo < -10 else lo, hi * factor if hi > 10 else hi)
+
+
+def fig_study4():
+    path = os.path.join(RES, "study4.csv")
+    if not os.path.exists(path):
+        return
+    d = pd.read_csv(path).rename(columns={"scenario": "group", "fit_type": "series"})
+    groups = list(dict.fromkeys(d.group))
+    short = {"S0 clean": "S0\nclean", "S1 hump": "S1\nhump", "S2 instrument": "S2\ninstr.",
+             "S3 anisotropy": "S3\naniso.", "S4 asymmetry": "S4\nasym.", "S5 combined": "S5\nall"}
+    ticks = [short.get(g, g) for g in groups]
+    series = [("naive", "Naive WH model", S2), ("remedy", "Remedied WH model", S1)]
+    panels = [("ZnO_D_rel_err", "ZnO D error (%)"), ("PbS_D_rel_err", "PbS D error (%)"),
+              ("ZnO_eps_rel_err", "ZnO ε error (%)"), ("PbS_eps_rel_err", "PbS ε error (%)"),
+              ("ZnO(103)_fwhm_rel_err", "ZnO(103) sample\nFWHM error (%)"),
+              ("PbS(400)_fwhm_rel_err", "PbS(400) sample\nFWHM error (%)")]
+    fig, axes = plt.subplots(4, 2, figsize=(7.2, 8.4), sharex=True,
+                             gridspec_kw={"hspace": 0.18, "wspace": 0.32})
+    for ax, (col, lab) in zip(axes.flat, panels):
+        _paired_boxes(ax, d, groups, col, series, scale=100)
+        ax.axhline(0, color=INK2, lw=0.8)
+        ax.set_yscale("symlog", linthresh=10)
+        _headroom(ax)
+        ax.set_ylabel(lab)
+    s3 = d[(d.group == "S3 anisotropy") & (d.series == "naive")]
+    at_bound = int((s3.ZnO_D_fit >= 499.9).sum())
+    if at_bound:
+        k = groups.index("S3 anisotropy")
+        axes[0, 0].annotate(f"D at 500 nm\nbound ({at_bound}/{len(s3)})", (k - 0.17, 733),
+                            xytext=(k + 0.25, 60), fontsize=7, color=INK2, ha="left",
+                            arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.6})
+    ax = axes[3, 0]
+    _paired_boxes(ax, d, groups, "chi2_red", series)
+    # Poisson weights make a correct model sit above 1, so the reference is the largest
+    # reduced chi2 of the TRUE parameters on the clean datasets (no optimizer involved)
+    s0 = d[d.group.str.startswith("S0")]
+    thr = float((s0.chi2_true / (s0.chi2 / s0.chi2_red)).max())
+    ax.axhline(thr, color=INK2, lw=0.8, ls="--")
+    ax.text(-0.55, thr + 0.08, f"clean data, true parameters: max {thr:.2f}",
+            fontsize=7, color=INK2, ha="left", va="bottom")
+    ax.set_ylim(0.8, None)
+    ax.set_ylabel("Reduced χ²")
+    axes[3, 1].axis("off")
+    axes[3, 0].set_xticks(range(len(groups)), ticks, fontsize=8)
+    axes[2, 1].tick_params(labelbottom=True)
+    axes[2, 1].set_xticks(range(len(groups)), ticks, fontsize=8)
+    axes[0, 0].legend(fontsize=7.5, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.02))
+    fig.savefig(os.path.join(FIG, "fig5_study4_xrd_misspec.png"), bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_study5():
+    path = os.path.join(RES, "study5.csv")
+    if not os.path.exists(path):
+        return
+    d = pd.read_csv(path).rename(columns={"scenario": "group"})
+    # E4 has no "extended" model; the m = 2 fit plays that role (correct exponent)
+    d["series"] = d.fit_type.replace({"joint_m0.5": "joint_base", "joint_m2": "joint_extended"})
+    groups = list(dict.fromkeys(d.group))
+    series = [("tangent", "Tangent (m = 1/2)", S2), ("joint_base", "Joint, base model", S1),
+              ("joint_extended", "Joint, extended model (E4: m = 2)", S3)]
+    fig, axes = plt.subplots(3, 1, figsize=(7.2, 7.0), sharex=True, gridspec_kw={"hspace": 0.15})
+    for ax, col, lab in ((axes[0], "eg_err_meV", "Eg error (meV)"),
+                         (axes[1], "eu_err_pct", "Urbach energy error (%)")):
+        _paired_boxes(ax, d, groups, col, series, width=0.24)
+        ax.axhline(0, color=INK2, lw=0.8)
+        ax.set_yscale("symlog", linthresh=10)
+        _headroom(ax)
+        ax.set_ylabel(lab)
+    ax = axes[2]
+    _paired_boxes(ax, d, groups, "chi2_red", series[1:], width=0.24)
+    ax.axhline(1, color=INK2, lw=0.8)
+    dof = int(round((d.chi2 / d.chi2_red).dropna().iloc[0]))
+    thr = chi2_dist.isf(0.01, dof) / dof
+    ax.axhline(thr, color=INK2, lw=0.8, ls="--")
+    ax.text(-0.55, thr, f"p = 0.01 ({thr:.2f})", fontsize=7, color=INK2, va="bottom")
+    ax.set_yscale("log")
+    ax.set_yticks([1, 2, 5, 10], ["1", "2", "5", "10"])
+    ax.minorticks_off()
+    ax.set_ylabel("Reduced χ²")
+    sel = d[d.fit_type == "joint_m2"].bic_selected.astype(bool)
+    if len(sel):
+        ax.set_xticks(range(len(groups)),
+                      [g.replace(" ", "\n", 1) + (f"\nBIC picks m = 2\nin {sel.sum()}/{len(sel)}"
+                                                  if g.startswith("E4") else "") for g in groups])
+    axes[0].legend(fontsize=7.5, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.02))
+    fig.savefig(os.path.join(FIG, "fig6_study5_edge_misspec.png"), bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(FIG, exist_ok=True)
-    fig_overlap_example()
-    fig_study1()
-    fig_study3()
-    fig_study2()
+    if "--new" not in sys.argv:  # --new: only the misspecification figures
+        fig_overlap_example()
+        fig_study1()
+        fig_study3()
+        fig_study2()
+    fig_study4()
+    fig_study5()
     print("figures written to", FIG)
