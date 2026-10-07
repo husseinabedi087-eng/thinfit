@@ -137,12 +137,14 @@ def _paired_boxes(ax, d, groups, col, series, scale=1.0, width=0.3):
         pos = np.arange(len(groups)) + (j - (n - 1) / 2) * (width + 0.04)
         data = [d[(d.group == g) & (d.series == key)][col].dropna().values * scale for g in groups]
         keep = [k for k, v in enumerate(data) if len(v)]
+        ax.plot([], [], "s", color=c, label=lab)
+        if not keep:  # nothing finite in any group (e.g. Eu undefined for every seed)
+            continue
         bp = ax.boxplot([data[k] for k in keep], positions=pos[keep], widths=width,
                         patch_artist=True, medianprops={"color": INK, "lw": 1.2},
                         flierprops={"ms": 3, "mec": c})
         for b in bp["boxes"]:
             b.set(facecolor=c, edgecolor=c, alpha=0.85)
-        ax.plot([], [], "s", color=c, label=lab)
     ax.set_xlim(-0.6, len(groups) - 0.4)
 
 
@@ -191,7 +193,8 @@ def fig_study4():
     ax.text(-0.55, thr + 0.08, f"clean data, true parameters: max {thr:.2f}",
             fontsize=7, color=INK2, ha="left", va="bottom")
     ax.set_ylim(0.8, None)
-    ax.set_ylabel("Reduced χ²")
+    deviance = "objective_type" in d and (d.objective_type == "deviance").all()
+    ax.set_ylabel("Deviance / dof" if deviance else "Reduced χ²")
     axes[3, 1].axis("off")
     axes[3, 0].set_xticks(range(len(groups)), ticks, fontsize=8)
     axes[2, 1].tick_params(labelbottom=True)
@@ -240,6 +243,42 @@ def fig_study5():
                                                   if g.startswith("E4") else "") for g in groups])
     axes[0].legend(fontsize=7.5, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.02))
     fig.savefig(os.path.join(FIG, "fig6_study5_edge_misspec.png"), bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_budget_sweep():
+    """Study 2 at 10k / 30k / 60k evaluations (written by analyze_full.py as study2_sweep.csv)."""
+    path = os.path.join(RES, "study2_sweep.csv")
+    if not os.path.exists(path):
+        return
+    d = pd.read_csv(path)
+    methods = ["MS-TRF", "CMA-ES", "CMA-ES+TRF", "DE", "PSO", "GWO"]
+    colors = dict(zip(methods, [S1, "#7fb2ee", S3, S2, "#f4a582", INK2]))
+    wms = [("free", "Free widths"), ("shared_eta", "Shared η"), ("wh", "Williamson–Hall")]
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.6), sharex=True, sharey="row",
+                             gridspec_kw={"hspace": 0.2})
+    markers = dict(zip(methods, "osD^vx"))
+    span = (d.budget.max() - d.budget.min()) / 1000 or 1.0
+    for j, (wm, title) in enumerate(wms):
+        sub = d[d.width_model == wm]
+        for i, m in enumerate(methods):
+            g = sub[sub.method == m].groupby("budget")
+            if not len(g):
+                continue
+            # small sideways offset per method so coinciding lines (0 % or 100 %) stay visible
+            b = np.array(sorted(g.groups)) / 1000 + (i - 2.5) * 0.012 * span
+            kw = dict(marker=markers[m], ms=3.5, lw=1.2, color=colors[m])
+            axes[0, j].plot(b, g.reached_min.mean().values * 100, label=m, **kw)
+            axes[1, j].plot(b, g.recovered.mean().values * 100, **kw)
+        axes[0, j].set_title(title, fontsize=9, loc="left", color=INK)
+        axes[1, j].set_xlabel("Budget (k evaluations)")
+        axes[1, j].set_xticks(sorted(d.budget.unique() / 1000))
+    axes[0, 0].set_ylabel("Reached best-known\nminimum (%)")
+    axes[1, 0].set_ylabel("Recovered all\n14 peaks (%)")
+    for ax in axes.flat:
+        ax.set_ylim(-5, 105)
+    axes[0, 0].legend(fontsize=7.5, ncol=6, loc="lower left", bbox_to_anchor=(0, 1.12))
+    fig.savefig(os.path.join(FIG, "fig7_study2_budget.png"), bbox_inches="tight")
     plt.close(fig)
 
 

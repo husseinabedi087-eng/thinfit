@@ -22,6 +22,10 @@ examples/
   pilot.py        the five pilot studies -> results/*.csv
   figures.py      pilot figures -> figures/*.png
   summary.py      median [IQR] tables for studies 4 and 5
+  envinfo.py      run environment -> environment.txt
+  full_study.py   full study, crash-safe and resumable -> results/full/*.csv
+  analyze_full.py statistics, figures and README section for the full study
+run_full_study.ps1  launcher for the full study (Windows PowerShell)
 ```
 
 ## Running
@@ -197,25 +201,43 @@ matching remedies in the models (`bg_order`, `instrument=`, `split_00l=True`;
 `exciton=True`, `scatter=True`, `AbsorptionEdgeModel.bic`).
 
 Pilot studies 4 and 5 are done (findings 5–6, Fig. 5–6, `examples/summary.py`).
+The Poisson deviance objective is implemented and tested. The full-study scripts are
+ready and tested (see below); the full study has **not been run yet**.
 
 Next:
-1. Full study: 30 seeds for studies 1–5, Wilcoxon/Friedman tests, budget sweep
-   (10k / 30k / 60k evaluations) for study 2. Run-time estimate for this machine
-   (i7-10750H, 6 workers) below.
+1. Full study (30 seeds, studies 1–5, study-2 budget sweep), then
+   `examples/analyze_full.py` for Wilcoxon/Friedman tests (Holm), figures and README.
 2. Decide on remedies for asymmetry (e.g. split pseudo-Voigt with a 2θ-dependent
    asymmetry parameter) and interference fringes, or report them as known biases.
-3. Calibrate the χ² misfit threshold (simulated clean data), or switch weights.
+3. More conventional Tauc baselines (the max-slope tangent is undefined for m = 2).
 4. Real data: XRD and UV-Vis raw files of the PbS/ZnO samples.
 
-Full-study run time on this machine, from measured per-seed times (6 workers,
-1 BLAS thread each; 10k and 60k assumed linear in evaluations):
+### Running the full study
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run_full_study.ps1                       # Neyman chi2
+powershell -ExecutionPolicy Bypass -File .\run_full_study.ps1 -Objective deviance   # Poisson deviance
+```
+
+`run_full_study.ps1` puts `<conda-base>\Library\bin` on PATH, sets one BLAS/OpenMP thread
+per worker, and runs `examples/full_study.py` with the venv Python. It logs to
+`results\full_study.log` as well as the screen. Order: study 4 (CMA-ES+TRF **and**
+MS-TRF on every dataset), study 5, study 1, study 3, study 2 at 30k, then 10k and 60k.
+Every finished fit is appended to `results\full\<part>.csv` at once, and each finished
+part is committed to git. The run is resumable: run the same command again after an
+interruption and finished fits are skipped (tested with a hard kill of the process tree).
+Each run appends its environment to `results\full\environment.txt`.
+Then: `python examples\analyze_full.py` (statistics, `figures\full\`, README section).
+
+Run time on this machine, from measured per-fit times (6 workers, 1 BLAS thread each;
+10k and 60k assumed linear in evaluations; deviance about 4 % slower than Neyman):
 
 | part | fits | estimate |
 |---|---|---|
+| study 4, 30 seeds, 2 optimizers | 600 | ~2.0 h |
+| study 5, 30 seeds | 420 | ~1 min |
 | study 1, 30 seeds | 540 | ~5 min |
+| study 3, 30 seeds | 360 | ~1 min |
 | study 2, 30 seeds, 30k | 540 | ~1.7 h |
 | study 2 sweep, 10k + 60k | 1080 | ~0.6 h + ~3.3 h |
-| study 3, 30 seeds | 270 | ~1 min |
-| study 4, 30 seeds | 300 | ~55 min |
-| study 5, 30 seeds | 600 | ~1 min |
-| **total** | | **~6.5 h (plan for 7–8 h)** |
+| **total** | 3540 | **~7.6 h (plan for 8–9 h)** |
