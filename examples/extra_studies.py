@@ -113,6 +113,127 @@ def fit_study7(source, condition, seed, convention, m):
 STUDY7_COLUMNS = ["source", "condition", "seed", "convention", "m", "eg_fit", "eg_true", "eg_err_meV",
                   "eu_fit", "eu_true", "eu_err_pct", "n_points", "n_segments", "baseline_used"]
 
+# ---------------------------------------------------------------- study 8: semi-real overlap
+RRUFF = os.path.join(ROOT, "data", "rruff")
+# card positions (deg 2-theta, Cu Ka weighted mean) from the RRUFF DIF files
+GALENA = {"111": 26.04, "200": 30.15, "220": 43.12, "311": 51.04, "222": 53.48, "400": 62.59,
+          "331": 68.94, "420": 71.00, "422": 78.99, "511": 84.84}
+ZINCITE = {"100": 31.76, "002": 34.42, "101": 36.24, "102": 47.51, "110": 56.54, "103": 62.81,
+           "200": 66.30, "112": 67.88, "201": 69.00, "202": 76.87, "203": 89.50}
+STUDY8_SEPARATIONS = (0.5, 1.0, 2.0)   # in units of the mean reference FWHM
+STUDY8_METHODS = ["MS-TRF", "CMA-ES+TRF"]
+STUDY8_MODELS = ["free pair", "Caglioti-constrained pair"]
+STUDY8_BUDGET = 15000                  # as study 1
+STUDY8_RATIO = 3.0                     # ZnO(103) : PbS(400) peak height after thinning
+REF_BUDGET, REF_HALF, CAL_HALF, MIN_HEIGHT = 3000, 0.8, 0.5, 30.0
+_REF = None
+
+
+def study8_reference():
+    """Raw patterns, reference widths and per-phase Caglioti functions (computed once per process).
+
+    Reference fits and the width calibration use the 0.02 deg grid (pairs of 0.01 deg bins summed).
+    Target reflections: +-0.8 deg window; calibration reflections: +-0.5 deg window, height > 30
+    counts, the target reflection itself excluded. Single pseudo-Voigt + Ka2 + linear background,
+    deviance, MS-TRF, 3000 evaluations.
+    """
+    global _REF
+    if _REF is not None:
+        return _REF
+    import glob
+    from thinfit.semireal import load_rruff_xy, rebin_sum, fit_caglioti
+    ref = {}
+    for phase, cards, target in (("galena", GALENA, "400"), ("zincite", ZINCITE, "103")):
+        path = glob.glob(os.path.join(RRUFF, f"{phase.capitalize()}__*XY_RAW*.txt"))[0]
+        x_raw, y_raw = load_rruff_xy(path)
+        x, y = rebin_sum(x_raw, y_raw, 2)
+        peaks = []
+        for hkl, pos in cards.items():
+            hw = REF_HALF if hkl == target else CAL_HALF
+            if pos + hw > x.max():
+                continue
+            m = window_model(x, y, [(pos - 0.3, pos + 0.3)], pos, half_window=hw, objective_type=OBJECTIVE)
+            r = run("MS-TRF", m, REF_BUDGET, seed=0)
+            x0, h, w, eta = m.peak_params(r.x)[0]
+            peaks.append(dict(phase=phase, hkl=hkl, card=pos, x0=x0, height=h, fwhm=w, eta=eta,
+                              dev_red=m.reduced_chi2(r.x), n_points=len(m.y), target=hkl == target))
+        cal = [p for p in peaks if not p["target"] and p["height"] > MIN_HEIGHT]
+        uvw = fit_caglioti([p["x0"] for p in cal], [p["fwhm"] for p in cal])
+        tgt = [p for p in peaks if p["target"]][0]
+        ref[phase] = dict(x_raw=x_raw, y_raw=y_raw, peaks=peaks, caglioti=uvw, target=tgt,
+                          n_cal=len(cal), fwhm_pred=float(caglioti_fwhm(tgt["x0"], *uvw)))
+    ref["mean_fwhm"] = 0.5 * (ref["galena"]["target"]["fwhm"] + ref["zincite"]["target"]["fwhm"])
+    hg, hz = ref["galena"]["target"]["height"], ref["zincite"]["target"]["height"]
+    # thin the pattern whose target peak is too strong for the 1:3 (PbS:ZnO) ratio
+    ref["thin"] = ("zincite", STUDY8_RATIO * hg / hz) if hz > STUDY8_RATIO * hg else ("galena", hz / (STUDY8_RATIO * hg))
+    _REF = ref
+    return ref
+
+
+def study8_data(sep_factor, rep):
+    """Semi-real overlap: galena shifted by whole 0.01 deg steps, one pattern thinned, counts added,
+    then rebinned to 0.02 deg. Returns x, y (window +-2 deg around the pair), true positions, info."""
+    from thinfit.semireal import shift_counts, binomial_thin, rebin_sum
+    ref = study8_reference()
+    g, z = ref["galena"], ref["zincite"]
+    assert np.allclose(g["x_raw"], z["x_raw"])
+    sep = sep_factor * ref["mean_fwhm"]
+    steps = int(round(((z["target"]["x0"] - sep) - g["target"]["x0"]) / 0.01))
+    xs, yg = shift_counts(g["x_raw"], g["y_raw"], steps)
+    yz = z["y_raw"][np.isin(np.round(z["x_raw"], 4), np.round(xs, 4))]
+    rng = np.random.default_rng(rep)
+    which, p = ref["thin"]
+    if which == "zincite":
+        yz = binomial_thin(yz, p, rng)
+    else:
+        yg = binomial_thin(yg, p, rng)
+    x, y = rebin_sum(xs, yg + yz, 2)
+    pos_g = g["target"]["x0"] + steps * 0.01
+    pos_z = z["target"]["x0"]
+    center = 0.5 * (pos_g + pos_z)
+    sel = np.abs(x - center) <= 2.0
+    return x[sel], y[sel], (pos_g, pos_z), dict(steps=steps, sep_deg=pos_z - pos_g, thin=which, p=p)
+
+
+def fit_study8(sep_factor, rep, model_type, method, budget=STUDY8_BUDGET):
+    from thinfit.xrd import XRDModel
+    from thinfit.semireal import CagliotiPairModel
+    ref = study8_reference()
+    x, y, (pg, pz), info = study8_data(sep_factor, rep)
+    windows = [(pg - 0.3, pg + 0.3), (pz - 0.3, pz + 0.3)]
+    labels = ["PbS(400)", "ZnO(103)"]
+    if model_type == "free pair":
+        model = XRDModel(x, y, windows, width_model="free", bg_order=2, objective_type=OBJECTIVE, labels=labels)
+    else:
+        model = CagliotiPairModel(x, y, windows, bg_order=2, objective_type=OBJECTIVE, labels=labels,
+                                  caglioti=[ref["galena"]["caglioti"], ref["zincite"]["caglioti"]])
+    res = run(method, model, budget, seed=rep)
+    pk = model.peak_params(res.x)
+    # match fitted peaks to the truth in 2-theta order, as study 1 does (metrics.xrd_recovery):
+    # PbS(400) is the low-angle peak; a swap of the two labels is recorded, not counted as an error
+    swapped = bool(pk[0, 0] > pk[1, 0])
+    if swapped:
+        pk = pk[::-1]
+    wg, wz = ref["galena"]["target"]["fwhm"], ref["zincite"]["target"]["fwhm"]
+    err_g, err_z = (pk[0, 2] - wg) / wg, (pk[1, 2] - wz) / wz
+    perr_g, perr_z = abs(pk[0, 0] - pg), abs(pk[1, 0] - pz)
+    dev_red, pval = pilot._gof(res.f, len(model.y), model.dim)
+    return dict(sep_factor=sep_factor, sep_deg=info["sep_deg"], shift_steps=info["steps"], rep=rep,
+                model=model_type, method=method, n_points=len(model.y), dim=model.dim, dev=res.f,
+                dev_red=dev_red, dev_pvalue=pval,
+                PbS_fwhm_fit=pk[0, 2], PbS_fwhm_ref=wg, PbS_fwhm_err_pct=err_g * 100,
+                ZnO_fwhm_fit=pk[1, 2], ZnO_fwhm_ref=wz, ZnO_fwhm_err_pct=err_z * 100,
+                PbS_pos_err_deg=perr_g, ZnO_pos_err_deg=perr_z, PbS_eta=pk[0, 3], ZnO_eta=pk[1, 3],
+                recovered=bool(abs(err_g) < 0.05 and abs(err_z) < 0.05 and perr_g < 0.02 and perr_z < 0.02),
+                labels_swapped=swapped, thinned=info["thin"], thin_p=info["p"], evals=res.evals,
+                seconds=round(res.seconds, 2))
+
+
+STUDY8_COLUMNS = ["sep_factor", "sep_deg", "shift_steps", "rep", "model", "method", "n_points", "dim", "dev",
+                  "dev_red", "dev_pvalue", "PbS_fwhm_fit", "PbS_fwhm_ref", "PbS_fwhm_err_pct", "ZnO_fwhm_fit",
+                  "ZnO_fwhm_ref", "ZnO_fwhm_err_pct", "PbS_pos_err_deg", "ZnO_pos_err_deg", "PbS_eta",
+                  "ZnO_eta", "recovered", "labels_swapped", "thinned", "thin_p", "evals", "seconds"]
+
 
 def build_parts(seeds):
     parts = [fs._part("study6", "study6", STUDY6_BUDGET, ["scenario", "peak", "variant", "seed"],
@@ -123,7 +244,12 @@ def build_parts(seeds):
                       STUDY7_COLUMNS + fs.TAIL,
                       [((src, cond, conv, m, k), "fit_study7", (src, cond, k, conv, m), 0.01)
                        for k in seeds for src, cond, _, ms in study7_conditions()
-                       for m in ms for conv in CONVENTIONS])]
+                       for m in ms for conv in CONVENTIONS]),
+             fs._part("study8", "study8", STUDY8_BUDGET, ["sep_factor", "model", "method", "rep"],
+                      STUDY8_COLUMNS + fs.TAIL,
+                      [((s, mod, meth, k), "fit_study8", (s, k, mod, meth), 3.0)
+                       for k in seeds for s in STUDY8_SEPARATIONS for mod in STUDY8_MODELS
+                       for meth in STUDY8_METHODS])]
     return parts
 
 

@@ -246,3 +246,82 @@ T1 = the existing max-slope tangent (unchanged; it reproduces the study-3/5 tang
 | E4 indirect | T2 fixed-range (m = 2) | joint best (joint_m2) | abs Eu error (%) | 12 | 1.08e+03 | 14.8 | 1.05e+03 | 0.000488 | 0.000977 |
 | E4 indirect | T3 segmented (m = 2) | joint best (joint_m2) | abs Eg error (meV) | 30 | 132 | 2.17 | 129 | <1e-4 | <1e-4 |
 | E4 indirect | T3 segmented (m = 2) | joint best (joint_m2) | abs Eu error (%) | 29 | 345 | 14.8 | 326 | <1e-4 | <1e-4 |
+
+## Study 8: semi-real overlap from RRUFF raw profiles (zincite R050419, galena R070325)
+Mineral powders have large crystallites, so their peak widths are mostly instrumental: this study tests peak separation with real profiles (real shapes, asymmetry, Ka2, background and counting noise), not size or strain. Galena is the exception noted below: its widths vary with hkl and are about twice those of zincite. Truth: the FWHM of PbS(400) in the galena pattern alone and of ZnO(103) in the zincite pattern alone (single pseudo-Voigt + Ka2 + linear background, deviance). Overlaps: galena shifted by whole 0.01 deg steps so that the PbS(400)-ZnO(103) separation is 0.5, 1 and 2 x the mean reference FWHM; zincite binomially thinned to a 1:3 (PbS:ZnO) height ratio; counts added; rebinned to 0.02 deg by summing bin pairs; window +-2 deg. 30 replicates per separation (thinning seeds 0-29). Both models fitted with MS-TRF and CMA-ES+TRF, 15 000 evaluations, deviance; peaks matched to the truth in 2-theta order (as study 1). Recovered: both FWHM within +-5 % and positions within 0.02 deg. Misfit threshold: Monte Carlo 99th percentile of deviance/dof at the generating mean (replicate-0 free-pair fit), 2000 draws. The galena pattern is the same measured pattern in every replicate; only the zincite thinning varies, so replicates are not fully independent.
+
+### Reference fits on the real patterns (with Monte Carlo misfit thresholds)
+| phase | hkl | card | x0 | height | fwhm | eta | n | dev_red | threshold | flagged | role |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| galena | 111 | 26.04 | 26.03 | 859.9 | 0.1542 | 0.8694 | 50 | 1.069 | 1.734 | False | Caglioti |
+| galena | 200 | 30.15 | 30.15 | 1578 | 0.1115 | 0.8485 | 50 | 1.059 | 1.713 | False | Caglioti |
+| galena | 220 | 43.12 | 43.13 | 670.4 | 0.2128 | 1 | 50 | 0.9037 | 1.734 | False | Caglioti |
+| galena | 311 | 51.04 | 51.04 | 432.7 | 0.2363 | 1 | 50 | 1.268 | 1.734 | False | Caglioti |
+| galena | 222 | 53.48 | 53.48 | 161.3 | 0.2873 | 0.5508 | 50 | 0.9577 | 1.677 | False | Caglioti |
+| galena | 400 | 62.59 | 62.59 | 138.1 | 0.2154 | 0.8235 | 80 | 0.9738 | 1.518 | False | truth |
+| galena | 331 | 68.94 | 68.95 | 117.3 | 0.2969 | 1 | 50 | 0.9667 | 1.692 | False | Caglioti |
+| galena | 420 | 71 | 71 | 223 | 0.2971 | 1 | 50 | 1.343 | 1.732 | False | Caglioti |
+| galena | 422 | 78.99 | 78.99 | 133.8 | 0.374 | 1 | 50 | 0.7796 | 1.689 | False | Caglioti |
+| galena | 511 | 84.84 | 84.83 | 79.98 | 0.3018 | 0.7597 | 50 | 0.8919 | 1.711 | False | Caglioti |
+| zincite | 100 | 31.76 | 31.76 | 4234 | 0.07807 | 0.7855 | 50 | 1.777 | 1.753 | True | Caglioti |
+| zincite | 002 | 34.42 | 34.43 | 1477 | 0.08555 | 0.7426 | 50 | 1.353 | 1.713 | False | Caglioti |
+| zincite | 101 | 36.24 | 36.24 | 3243 | 0.08829 | 1 | 50 | 1.393 | 1.721 | False | Caglioti |
+| zincite | 102 | 47.51 | 47.52 | 366.8 | 0.1421 | 0.7784 | 50 | 0.5783 | 1.724 | False | Caglioti |
+| zincite | 110 | 56.54 | 56.54 | 2858 | 0.1026 | 0.8099 | 50 | 1.797 | 1.709 | True | Caglioti |
+| zincite | 103 | 62.81 | 62.81 | 629.5 | 0.1476 | 1 | 80 | 1.31 | 1.512 | False | truth |
+| zincite | 200 | 66.3 | 66.3 | 190.3 | 0.1445 | 0.9505 | 50 | 0.6832 | 1.721 | False | Caglioti |
+| zincite | 112 | 67.88 | 67.88 | 832.4 | 0.1246 | 1 | 50 | 1.354 | 1.748 | False | Caglioti |
+| zincite | 201 | 69 | 69.01 | 369.6 | 0.1675 | 0.6263 | 50 | 1.088 | 1.726 | False | Caglioti |
+| zincite | 202 | 76.87 | 76.86 | 53.51 | 0.2491 | 1 | 50 | 0.9991 | 1.695 | False | Caglioti |
+
+### Caglioti width functions per phase (from the other reflections) and their prediction at the target
+| phase | U | V | W | n_reflections | target | fwhm_reference | fwhm_caglioti | caglioti_error_pct |
+|---|---|---|---|---|---|---|---|---|
+| galena | -0.1671 | 0.3341 | -0.05596 | 9 | 400 | 0.2154 | 0.2922 | 35.65 |
+| zincite | 0.339 | -0.2819 | 0.06368 | 9 | 103 | 0.1476 | 0.1341 | -9.172 |
+
+### Misfit thresholds for the pair fits
+| sep_factor | model | n_points | dim | threshold |
+|---|---|---|---|---|
+| 0.5 | free pair | 200 | 11 | 1.33 |
+| 0.5 | Caglioti-constrained pair | 200 | 9 | 1.31 |
+| 1 | free pair | 200 | 11 | 1.32 |
+| 1 | Caglioti-constrained pair | 200 | 9 | 1.31 |
+| 2 | free pair | 200 | 11 | 1.32 |
+| 2 | Caglioti-constrained pair | 200 | 9 | 1.31 |
+
+### Results, better of the two optimizers per replicate (median [IQR])
+| sep_factor | model | n | PbS(400) FWHM err % | ZnO(103) FWHM err % | PbS pos err (deg) | ZnO pos err (deg) | deviance/dof | recovered | flagged | threshold |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | free pair | 30 | +16.2 [+11.8, +18.8] | +4.5 [+3.3, +6.0] | 0.029 [0.022, 0.034] | 0.002 [0.001, 0.003] | 1.036 [1.005, 1.063] | 0/30 | 0/30 | 1.325 |
+| 0.5 | Caglioti-constrained pair | 30 | +35.8 [+35.8, +35.8] | -9.2 [-9.2, -9.2] | 0.025 [0.022, 0.030] | 0.002 [0.001, 0.002] | 1.039 [1.001, 1.067] | 0/30 | 0/30 | 1.311 |
+| 1 | free pair | 30 | -15.6 [-18.5, -13.8] | +5.8 [+4.5, +8.2] | 0.009 [0.007, 0.011] | 0.002 [0.001, 0.003] | 1.052 [0.985, 1.113] | 3/30 | 0/30 | 1.321 |
+| 1 | Caglioti-constrained pair | 30 | +35.7 [+35.7, +35.7] | -9.1 [-9.1, -9.1] | 0.030 [0.027, 0.032] | 0.007 [0.006, 0.008] | 1.105 [1.053, 1.169] | 0/30 | 0/30 | 1.307 |
+| 2 | free pair | 30 | +2.7 [+1.1, +4.5] | +1.2 [+0.1, +2.5] | 0.002 [0.001, 0.003] | 0.001 [0.001, 0.001] | 1.060 [1.029, 1.091] | 23/30 | 0/30 | 1.322 |
+| 2 | Caglioti-constrained pair | 30 | +35.5 [+35.5, +35.5] | -9.2 [-9.2, -9.2] | 0.013 [0.011, 0.015] | 0.002 [0.002, 0.003] | 1.109 [1.087, 1.145] | 0/30 | 0/30 | 1.308 |
+
+### Per optimizer
+| sep_factor | model | method | reached_min | recovered | flagged | labels_swapped |
+|---|---|---|---|---|---|---|
+| 0.5 | free pair | CMA-ES+TRF | 18/30 | 0/30 | 1/30 | 21/30 |
+| 0.5 | free pair | MS-TRF | 30/30 | 0/30 | 0/30 | 14/30 |
+| 0.5 | Caglioti-constrained pair | CMA-ES+TRF | 30/30 | 0/30 | 0/30 | 0/30 |
+| 0.5 | Caglioti-constrained pair | MS-TRF | 30/30 | 0/30 | 0/30 | 0/30 |
+| 1 | free pair | CMA-ES+TRF | 15/30 | 3/30 | 3/30 | 12/30 |
+| 1 | free pair | MS-TRF | 30/30 | 3/30 | 0/30 | 17/30 |
+| 1 | Caglioti-constrained pair | CMA-ES+TRF | 26/30 | 0/30 | 4/30 | 4/30 |
+| 1 | Caglioti-constrained pair | MS-TRF | 30/30 | 0/30 | 0/30 | 0/30 |
+| 2 | free pair | CMA-ES+TRF | 21/30 | 17/30 | 9/30 | 3/30 |
+| 2 | free pair | MS-TRF | 30/30 | 23/30 | 0/30 | 0/30 |
+| 2 | Caglioti-constrained pair | CMA-ES+TRF | 30/30 | 0/30 | 0/30 | 0/30 |
+| 2 | Caglioti-constrained pair | MS-TRF | 30/30 | 0/30 | 0/30 | 0/30 |
+
+### Free vs Caglioti-constrained pair, absolute width errors (Wilcoxon paired by replicate, Holm)
+| sep_factor | metric | n | median_free | median_constrained | median_diff | p | p_holm |
+|---|---|---|---|---|---|---|---|
+| 0.5 | abs PbS(400) FWHM error (%) | 30 | 16.5 | 35.8 | -19.3 | <1e-4 | <1e-4 |
+| 0.5 | abs ZnO(103) FWHM error (%) | 30 | 4.54 | 9.18 | -4.63 | <1e-4 | <1e-4 |
+| 1 | abs PbS(400) FWHM error (%) | 30 | 15.6 | 35.7 | -20.1 | <1e-4 | <1e-4 |
+| 1 | abs ZnO(103) FWHM error (%) | 30 | 5.82 | 9.14 | -3.33 | <1e-4 | <1e-4 |
+| 2 | abs PbS(400) FWHM error (%) | 30 | 2.81 | 35.5 | -32.7 | <1e-4 | <1e-4 |
+| 2 | abs ZnO(103) FWHM error (%) | 30 | 1.64 | 9.16 | -7.53 | <1e-4 | <1e-4 |

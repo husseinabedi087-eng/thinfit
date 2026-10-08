@@ -70,3 +70,54 @@ def test_segmented_tangent_uses_baseline_on_flat_plus_line():
     eg, info = tauc_segmented(E, alpha, m=0.5)
     assert info["baseline"] and eg == pytest.approx(3.2, abs=0.01)
     # without the baseline line, the x-intercept would be 3.2 - 0.5/4 = 3.075 eV
+
+
+# ---------------------------------------------------------------- semi-real overlap (study 8)
+from thinfit.semireal import (rebin_sum, shift_counts, binomial_thin, fit_caglioti,  # noqa: E402
+                              CagliotiPairModel)
+from thinfit.profiles import caglioti_fwhm  # noqa: E402
+from thinfit.xrd import XRDModel  # noqa: E402
+
+
+def test_rebin_sum_keeps_total_counts():
+    x = np.arange(0, 10, 0.01)
+    y = np.arange(len(x), dtype=float)
+    xb, yb = rebin_sum(x, y, 2)
+    assert len(xb) == len(x) // 2 and yb.sum() == y.sum()
+    assert xb[0] == pytest.approx(0.005)
+
+
+def test_shift_counts_moves_by_whole_steps():
+    x = np.round(np.arange(0, 1, 0.01), 2)
+    y = np.arange(len(x), dtype=float)
+    xs, ys = shift_counts(x, y, 3)   # content moves 0.03 deg to higher angle
+    assert xs[0] == pytest.approx(0.03) and ys[0] == y[0] and len(xs) == len(ys)
+    xs, ys = shift_counts(x, y, -3)
+    assert xs[0] == pytest.approx(0.0) and ys[0] == y[3]
+
+
+def test_binomial_thinning_scales_the_poisson_mean():
+    rng = np.random.default_rng(0)
+    counts = rng.poisson(200.0, 200000)
+    thinned = binomial_thin(counts, 0.3, np.random.default_rng(1))
+    assert thinned.mean() == pytest.approx(60.0, rel=0.01)
+    assert thinned.var() == pytest.approx(60.0, rel=0.03)  # still Poisson: variance = mean
+
+
+def test_fit_caglioti_recovers_known_parameters():
+    uvw = (0.01, -0.005, 0.004)
+    tt = np.array([25.0, 31.0, 43.0, 51.0, 57.0, 68.0, 79.0])
+    u, v, w = fit_caglioti(tt, caglioti_fwhm(tt, *uvw))
+    assert (u, v, w) == pytest.approx(uvw, abs=1e-8)
+
+
+def test_caglioti_pair_model_reproduces_free_model():
+    data = synth.overlap_pair(seed=0)[0]
+    uvw = [(0.0, 0.0, 0.18 ** 2), (0.0, 0.0, 0.22 ** 2)]  # constant widths 0.18 and 0.22 deg
+    cm = CagliotiPairModel(data.x, data.y, data.windows, bg_order=2, caglioti=uvw)
+    fm = XRDModel(data.x, data.y, data.windows, width_model="free", bg_order=2)
+    assert cm.dim == 3 * 2 + 3 and len(cm.lower) == cm.dim == len(cm.upper)
+    p_c = np.array([62.6, 300.0, 0.4, 62.8, 900.0, 0.6, 60.0, -5.0, 2.0])
+    p_f = np.array([62.6, 300.0, 0.18, 0.4, 62.8, 900.0, 0.22, 0.6, 60.0, -5.0, 2.0])
+    assert np.allclose(cm.simulate(p_c), fm.simulate(p_f))
+    assert cm.peak_params(p_c)[:, 2] == pytest.approx([0.18, 0.22])

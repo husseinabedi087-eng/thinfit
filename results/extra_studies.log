@@ -149,3 +149,59 @@ study7  :     0 done,   810 to do
 --- study7 complete at 2026-10-08 19:29
   git: committed (Study 7: study7 complete (810 rows))
 ALL DONE in 0:00:06. Next: python examples/analyze_extra.py
+==============================================================================
+run started:   2026-10-08T19:35:39
+command:       extra_studies.py --only study8
+git commit:    dcd935e (uncommitted changes)
+python:        3.9.13 (.\.venv\Scripts\python.exe)
+platform:      Windows-10-10.0.26200-SP0
+cpu:           Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz; logical cores 12; worker processes 6
+threads:       OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1
+pip freeze:
+    cma==4.5.0
+    colorama==0.4.6
+    contourpy==1.3.0
+    cycler==0.12.1
+    exceptiongroup==1.3.1
+    fonttools==4.60.2
+    importlib_resources==6.5.2
+    iniconfig==2.1.0
+    kiwisolver==1.4.7
+    matplotlib==3.9.4
+    numpy==2.0.2
+    packaging==26.3
+    pandas==2.3.3
+    pillow==11.3.0
+    pluggy==1.6.0
+    Pygments==2.21.0
+    pyparsing==3.3.3
+    pytest==8.4.2
+    python-dateutil==2.9.0.post0
+    pytz==2026.5
+    scipy==1.13.1
+    six==1.17.0
+    tomli==2.5.0
+    typing_extensions==4.16.0
+    tzdata==2026.5
+    zipp==3.23.1
+==============================================================================
+study8  :     0 done,   360 to do
+--- study8 (360 fits) started 2026-10-08 19:35
+[19:36:13] study8   25/360  0.5 | free pair | MS-TRF | 2             fit   3.8 s | elapsed 0:00:32 | part ETA 0:07:19
+[19:36:31] study8   50/360  0.5 | free pair | CMA-ES+TRF | 4         fit   4.2 s | elapsed 0:00:50 | part ETA 0:05:10
+[19:36:48] study8   75/360  1.0 | free pair | MS-TRF | 6             fit   3.6 s | elapsed 0:01:07 | part ETA 0:04:14
+[19:37:04] study8  100/360  0.5 | Caglioti-constrained pair | MS-TRF | 8 fit   4.3 s | elapsed 0:01:23 | part ETA 0:03:37
+[19:37:22] study8  125/360  0.5 | Caglioti-constrained pair | CMA-ES+TRF | 10 fit   4.9 s | elapsed 0:01:41 | part ETA 0:03:10
+[19:37:39] study8  150/360  1.0 | free pair | CMA-ES+TRF | 12        fit   4.4 s | elapsed 0:01:58 | part ETA 0:02:46
+[19:37:59] study8  175/360  1.0 | Caglioti-constrained pair | MS-TRF | 14 fit   4.6 s | elapsed 0:02:18 | part ETA 0:02:26
+[19:38:18] study8  200/360  2.0 | free pair | MS-TRF | 16            fit   3.7 s | elapsed 0:02:37 | part ETA 0:02:05
+[19:38:35] study8  225/360  2.0 | free pair | MS-TRF | 18            fit   3.7 s | elapsed 0:02:54 | part ETA 0:01:44
+[19:38:52] study8  250/360  2.0 | free pair | CMA-ES+TRF | 20        fit   4.2 s | elapsed 0:03:11 | part ETA 0:01:24
+[19:39:09] study8  275/360  2.0 | Caglioti-constrained pair | MS-TRF | 22 fit   4.3 s | elapsed 0:03:28 | part ETA 0:01:04
+[19:39:27] study8  300/360  0.5 | free pair | MS-TRF | 25            fit   3.9 s | elapsed 0:03:46 | part ETA 0:00:45
+[19:39:43] study8  325/360  2.0 | Caglioti-constrained pair | CMA-ES+TRF | 26 fit   4.5 s | elapsed 0:04:02 | part ETA 0:00:26
+[19:40:02] study8  350/360  0.5 | Caglioti-constrained pair | MS-TRF | 29 fit   4.1 s | elapsed 0:04:21 | part ETA 0:00:07
+[19:40:08] study8  360/360  2.0 | Caglioti-constrained pair | CMA-ES+TRF | 29 fit   3.8 s | elapsed 0:04:27 | part ETA 0:00:00
+--- study8 complete at 2026-10-08 19:40
+  git: committed (Study 8: study8 complete (360 rows))
+ALL DONE in 0:04:28. Next: python examples/analyze_extra.py

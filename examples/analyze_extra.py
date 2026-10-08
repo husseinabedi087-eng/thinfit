@@ -256,6 +256,180 @@ def fig_study7(d, best, conds):
     plt.close(fig)
 
 
+# ======================================================================= Part C: Study 8
+def mc_threshold(mu, dim, n_draw=2000, seed0=100000):
+    """99th percentile of Poisson deviance / (N - dim) at the generating mean `mu`."""
+    rng = np.random.default_rng(seed0)
+    mu = np.maximum(np.asarray(mu, float), 1e-6)
+    vals = []
+    for _ in range(n_draw):
+        y = rng.poisson(mu).astype(float)
+        ylog = np.where(y > 0, y * np.log(np.where(y > 0, y, 1.0) / mu), 0.0)
+        vals.append(2.0 * np.sum(mu - y + ylog) / (len(mu) - dim))
+    return float(np.percentile(vals, 99))
+
+
+def part_c(md):
+    import extra_studies as E
+    from thinfit import run
+    from thinfit.xrd import XRDModel
+    from thinfit.semireal import CagliotiPairModel
+    from thinfit.scherrer import window_model
+    ref = E.study8_reference()
+    # reference fits on the real patterns, with their own Monte Carlo misfit thresholds
+    rrows = []
+    for phase in ("galena", "zincite"):
+        r = ref[phase]
+        from thinfit.semireal import rebin_sum
+        x, y = rebin_sum(r["x_raw"], r["y_raw"], 2)
+        for p in r["peaks"]:
+            hw = E.REF_HALF if p["target"] else E.CAL_HALF
+            m = window_model(x, y, [(p["card"] - 0.3, p["card"] + 0.3)], p["card"], half_window=hw)
+            res = run("MS-TRF", m, E.REF_BUDGET, seed=0)
+            thr = mc_threshold(m.simulate(res.x), m.dim)
+            rrows.append(dict(phase=phase, hkl=p["hkl"], card=p["card"], x0=p["x0"], height=p["height"],
+                              fwhm=p["fwhm"], eta=p["eta"], n=p["n_points"], dev_red=p["dev_red"],
+                              threshold=thr, flagged=p["dev_red"] > thr,
+                              role="truth" if p["target"] else ("Caglioti" if p["height"] > E.MIN_HEIGHT else "unused")))
+    rt = pd.DataFrame(rrows)
+    rt.to_csv(os.path.join(DST, "study8_reference_peaks.csv"), index=False)
+    cag = pd.DataFrame([dict(phase=ph, U=ref[ph]["caglioti"][0], V=ref[ph]["caglioti"][1],
+                             W=ref[ph]["caglioti"][2], n_reflections=ref[ph]["n_cal"],
+                             target=ref[ph]["target"]["hkl"], fwhm_reference=ref[ph]["target"]["fwhm"],
+                             fwhm_caglioti=ref[ph]["fwhm_pred"],
+                             caglioti_error_pct=(ref[ph]["fwhm_pred"] / ref[ph]["target"]["fwhm"] - 1) * 100)
+                        for ph in ("galena", "zincite")])
+    cag.to_csv(os.path.join(DST, "study8_caglioti.csv"), index=False)
+    # Monte Carlo thresholds for the pair fits (per separation and model), from replicate 0
+    thr_rows, examples = [], {}
+    for s in E.STUDY8_SEPARATIONS:
+        x, y, (pg, pz), info = E.study8_data(s, 0)
+        windows = [(pg - 0.3, pg + 0.3), (pz - 0.3, pz + 0.3)]
+        fm = XRDModel(x, y, windows, width_model="free", bg_order=2, objective_type="deviance")
+        cm = CagliotiPairModel(x, y, windows, bg_order=2, objective_type="deviance",
+                               caglioti=[ref["galena"]["caglioti"], ref["zincite"]["caglioti"]])
+        rf, rc = run("MS-TRF", fm, E.STUDY8_BUDGET, seed=0), run("MS-TRF", cm, E.STUDY8_BUDGET, seed=0)
+        mu = fm.simulate(rf.x)
+        for mod, dim in (("free pair", fm.dim), ("Caglioti-constrained pair", cm.dim)):
+            thr_rows.append(dict(sep_factor=s, model=mod, n_points=len(x), dim=dim, threshold=mc_threshold(mu, dim)))
+        examples[s] = (x, y, fm, rf.x, cm, rc.x, (pg, pz))
+    thr = pd.DataFrame(thr_rows)
+    thr.to_csv(os.path.join(DST, "study8_thresholds.csv"), index=False)
+    d = pd.read_csv(os.path.join(FULL, "study8.csv"))
+    d = d.merge(thr[["sep_factor", "model", "threshold"]], on=["sep_factor", "model"])
+    d["flagged"] = d.dev_red > d.threshold
+    d["dev_best"] = d.groupby(["sep_factor", "model", "rep"]).dev.transform("min")
+    d["reached_min"] = d.dev - d.dev_best <= 1.0
+    morder = {m: i for i, m in enumerate(E.STUDY8_MODELS)}
+    d = d.assign(_m=d.model.map(morder)).sort_values(["sep_factor", "_m", "method", "rep"]).drop(columns="_m")
+
+    def cnt(g, col):
+        return f"{int(g[col].sum())}/{len(g)}"
+    per_method = (d.groupby(["sep_factor", "model", "method"], sort=False)
+                  .apply(lambda g: pd.Series({"reached_min": cnt(g, "reached_min"), "recovered": cnt(g, "recovered"),
+                                              "flagged": cnt(g, "flagged"), "labels_swapped": cnt(g, "labels_swapped")}))
+                  .reset_index())
+    best = d.loc[d.groupby(["sep_factor", "model", "rep"]).dev.idxmin()]
+    best = best.assign(_m=best.model.map(morder)).sort_values(["sep_factor", "_m", "rep"]).drop(columns="_m")
+    tb = _table(best, ["sep_factor", "model"], {
+        "PbS(400) FWHM err %": ("PbS_fwhm_err_pct", pct1), "ZnO(103) FWHM err %": ("ZnO_fwhm_err_pct", pct1),
+        "PbS pos err (deg)": ("PbS_pos_err_deg", lambda v: f"{v:.3f}"),
+        "ZnO pos err (deg)": ("ZnO_pos_err_deg", lambda v: f"{v:.3f}"),
+        "deviance/dof": ("dev_red", lambda v: f"{v:.3f}")})
+    g_ = best.groupby(["sep_factor", "model"], sort=False)
+    tb["recovered"] = [cnt(g, "recovered") for _, g in g_]
+    tb["flagged"] = [cnt(g, "flagged") for _, g in g_]
+    tb["threshold"] = [f"{g.threshold.iloc[0]:.3f}" for _, g in g_]
+    tb.to_csv(os.path.join(DST, "study8_results.csv"), index=False)
+    per_method.to_csv(os.path.join(DST, "study8_per_method.csv"), index=False)
+    rows = []
+    for s in E.STUDY8_SEPARATIONS:
+        b = best[best.sep_factor == s]
+        for col, lab in (("PbS_fwhm_err_pct", "abs PbS(400) FWHM error (%)"),
+                         ("ZnO_fwhm_err_pct", "abs ZnO(103) FWHM error (%)")):
+            f = b[b.model == "free pair"].set_index("rep")[col].abs()
+            c = b[b.model == "Caglioti-constrained pair"].set_index("rep")[col].abs().reindex(f.index)
+            n, med, p = paired_wilcoxon(f.values, c.values)
+            rows.append(dict(sep_factor=s, metric=lab, n=n, median_free=f.median(), median_constrained=c.median(),
+                             median_diff=med, p=p))
+    w = pd.DataFrame(rows)
+    w["p_holm"] = holm(w.p.values)
+    w.to_csv(os.path.join(DST, "stats_study8_free_vs_constrained.csv"), index=False)
+    md += ["\n## Study 8: semi-real overlap from RRUFF raw profiles (zincite R050419, galena R070325)\n",
+           "Mineral powders have large crystallites, so their peak widths are mostly instrumental: this study "
+           "tests peak separation with real profiles (real shapes, asymmetry, Ka2, background and counting "
+           "noise), not size or strain. Galena is the exception noted below: its widths vary with hkl and "
+           "are about twice those of zincite. Truth: the FWHM of PbS(400) in the galena pattern alone and "
+           "of ZnO(103) in the zincite pattern alone (single pseudo-Voigt + Ka2 + linear background, "
+           "deviance). Overlaps: galena shifted by whole 0.01 deg steps so that the PbS(400)-ZnO(103) "
+           "separation is 0.5, 1 and 2 x the mean reference FWHM; zincite binomially thinned to a 1:3 "
+           "(PbS:ZnO) height ratio; counts added; rebinned to 0.02 deg by summing bin pairs; window "
+           "+-2 deg. 30 replicates per separation (thinning seeds 0-29). Both models fitted with MS-TRF "
+           "and CMA-ES+TRF, 15 000 evaluations, deviance; peaks matched to the truth in 2-theta order "
+           "(as study 1). Recovered: both FWHM within +-5 % and positions within 0.02 deg. Misfit "
+           "threshold: Monte Carlo 99th percentile of deviance/dof at the generating mean (replicate-0 "
+           "free-pair fit), 2000 draws. The galena pattern is the same measured pattern in every "
+           "replicate; only the zincite thinning varies, so replicates are not fully independent.\n\n",
+           "### Reference fits on the real patterns (with Monte Carlo misfit thresholds)\n", fmt(rt, "{:.4g}"),
+           "\n### Caglioti width functions per phase (from the other reflections) and their prediction at the target\n",
+           fmt(cag, "{:.4g}"),
+           "\n### Misfit thresholds for the pair fits\n", fmt(thr),
+           "\n### Results, better of the two optimizers per replicate (median [IQR])\n", fmt(tb),
+           "\n### Per optimizer\n", fmt(per_method),
+           "\n### Free vs Caglioti-constrained pair, absolute width errors (Wilcoxon paired by replicate, Holm)\n",
+           fmt(w)]
+    fig_study8(best, examples, thr)
+    return d, tb, w
+
+
+def fig_study8(best, examples, thr):
+    import extra_studies as E
+    from thinfit.profiles import pseudo_voigt, ka2_position, KA2_RATIO
+    fig = plt.figure(figsize=(7.2, 6.6))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.1, 1], hspace=0.45, wspace=0.32)
+    ax = fig.add_subplot(gs[0, :])
+    x, y, fm, pf, cm, pc, (pg, pz) = examples[1.0]
+
+    def comp(model, p, i):
+        x0, h, w, eta = model.peak_params(p)[i]
+        return pseudo_voigt(x, x0, h, w, eta) + pseudo_voigt(x, ka2_position(x0), KA2_RATIO * h, w, eta)
+    bg = fm.simulate(pf) - comp(fm, pf, 0) - comp(fm, pf, 1)
+    ax.plot(x, y, "o", ms=2.2, color="#a3a29d", label="RRUFF counts (galena shifted + thinned zincite)")
+    ax.plot(x, fm.simulate(pf), color=figures.INK, lw=1.3, label="Free-pair fit (total)")
+    order = np.argsort(fm.peak_params(pf)[:, 0])
+    for k, (lab, col) in zip(order, (("PbS(400)", figures.S2), ("ZnO(103)", figures.S1))):
+        ax.plot(x, bg + comp(fm, pf, k), color=col, lw=1.5, label=f"{lab}, free pair")
+    bgc = cm.simulate(pc) - comp(cm, pc, 0) - comp(cm, pc, 1)
+    for k, (lab, col) in enumerate((("PbS(400)", figures.S2), ("ZnO(103)", figures.S1))):
+        ax.plot(x, bgc + comp(cm, pc, k), color=col, lw=1.0, ls=":", label=f"{lab}, Caglioti-constrained")
+    ax.set_xlim(min(pg, pz) - 0.9, max(pg, pz) + 0.9)
+    ax.set_xlabel("2θ (deg)")
+    ax.set_ylabel("Counts (0.02° bins)")
+    ax.set_title("Separation = 1 × mean reference FWHM, replicate 0", fontsize=9, loc="left", color=figures.INK)
+    ax.legend(fontsize=7, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.1))
+    seps = list(E.STUDY8_SEPARATIONS)
+    dd = best.assign(group=best.sep_factor, series=best.model)
+    series = [("free pair", "Free pair", figures.S2),
+              ("Caglioti-constrained pair", "Caglioti-constrained pair", figures.S1)]
+    for j, (col, lab) in enumerate((("PbS_fwhm_err_pct", "PbS(400) FWHM error (%)"),
+                                    ("ZnO_fwhm_err_pct", "ZnO(103) FWHM error (%)"))):
+        a = fig.add_subplot(gs[1, j])
+        figures._paired_boxes(a, dd, seps, col, series, width=0.32)
+        # constrained widths are fixed by the Caglioti function (zero-height boxes): mark them
+        con = dd[dd.series == "Caglioti-constrained pair"].groupby("group")[col].median().reindex(seps)
+        a.plot(np.arange(len(seps)) + 0.18, con.values, "D", ms=5, color=figures.S1, zorder=5)
+        a.axhline(0, color=figures.INK2, lw=0.8)
+        a.axhspan(-5, 5, color=figures.GRID, alpha=0.6, lw=0, label="recovery band (±5 %)")
+        lo_, hi_ = a.get_ylim()
+        a.set_ylim(lo_ - 0.08 * (hi_ - lo_), hi_ + 0.08 * (hi_ - lo_))
+        a.set_xticks(range(len(seps)), [f"{s:g} FWHM" for s in seps])
+        a.set_ylabel(lab)
+        if j == 0:
+            a.legend(fontsize=7, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3)
+    fig.savefig(os.path.join(FIG, "fig10_semireal_overlap.png"), bbox_inches="tight")
+    plt.close(fig)
+
+
 # ======================================================================= main
 def main():
     ap = argparse.ArgumentParser()

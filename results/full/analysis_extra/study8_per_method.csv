@@ -1,0 +1,13 @@
+sep_factor,model,method,reached_min,recovered,flagged,labels_swapped
+0.5,free pair,CMA-ES+TRF,18/30,0/30,1/30,21/30
+0.5,free pair,MS-TRF,30/30,0/30,0/30,14/30
+0.5,Caglioti-constrained pair,CMA-ES+TRF,30/30,0/30,0/30,0/30
+0.5,Caglioti-constrained pair,MS-TRF,30/30,0/30,0/30,0/30
+1.0,free pair,CMA-ES+TRF,15/30,3/30,3/30,12/30
+1.0,free pair,MS-TRF,30/30,3/30,0/30,17/30
+1.0,Caglioti-constrained pair,CMA-ES+TRF,26/30,0/30,4/30,4/30
+1.0,Caglioti-constrained pair,MS-TRF,30/30,0/30,0/30,0/30
+2.0,free pair,CMA-ES+TRF,21/30,17/30,9/30,3/30
+2.0,free pair,MS-TRF,30/30,23/30,0/30,0/30
+2.0,Caglioti-constrained pair,CMA-ES+TRF,30/30,0/30,0/30,0/30
+2.0,Caglioti-constrained pair,MS-TRF,30/30,0/30,0/30,0/30
