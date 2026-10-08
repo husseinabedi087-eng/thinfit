@@ -17,6 +17,14 @@ HERE = os.path.join(os.path.dirname(__file__), "..")
 RES, FIG = os.path.join(HERE, "results"), os.path.join(HERE, "figures")
 S1, S2, S3 = "#2a78d6", "#eb6834", "#1baf7a"
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
+# Set by analyze_full.py for the full study (None: pilot behaviour)
+OBJECTIVE = "neyman"       # XRD objective, for labels and fig1
+THRESHOLD4 = None          # Monte Carlo misfit threshold for study 4 (objective/dof)
+THRESHOLDS5 = None         # {model dim (str): threshold} for study 5 (chi2/dof)
+
+
+def _obj():
+    return "deviance" if OBJECTIVE == "deviance" else "χ²"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
@@ -31,7 +39,7 @@ def _component(model, row, x):
 
 
 def fig_overlap_example():
-    model, truth, _ = synth.overlap_pair(separation_fwhm=1.0, seed=0)
+    model, truth, _ = synth.overlap_pair(separation_fwhm=1.0, seed=0, objective_type=OBJECTIVE)
     res = run("MS-TRF", model, 15000, seed=0)
     x = model.x
     bg = model.simulate(res.x) - sum(_component(model, r, x) for r in model.peak_params(res.x))
@@ -46,11 +54,11 @@ def fig_overlap_example():
     ax.set_ylabel("Intensity (counts)")
     ax.legend(fontsize=7.5, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.08))
     chi_fit, chi_true = model.objective(res.x), model.objective(truth)
-    ax.set_title(f"Overlap at 1 FWHM: fit χ² = {chi_fit:.1f} vs true χ² = {chi_true:.1f}",
+    ax.set_title(f"Overlap at 1 FWHM: {_obj()} {chi_fit:.1f} (fit) vs {chi_true:.1f} (truth)",
                  fontsize=9, color=INK, loc="left", y=1.0)
     axr.plot(x, model.residuals(res.x), color=INK2, lw=1)
     axr.axhline(0, color=INK2, lw=0.8)
-    axr.set_ylabel("Resid. (σ)")
+    axr.set_ylabel("Dev. resid." if OBJECTIVE == "deviance" else "Resid. (σ)")
     axr.set_xlabel("2θ (deg)")
     fig.savefig(os.path.join(FIG, "fig1_overlap_example.png"), bbox_inches="tight")
     plt.close(fig)
@@ -66,7 +74,7 @@ def fig_study1():
         g = d[d.separation_fwhm == s].groupby("method")
         reach = g.reached_min.mean().reindex(methods) * 100
         rec = g.recovered.mean().reindex(methods) * 100
-        ax.bar(idx - 0.2, reach, 0.38, color=S1, label="Reached best-known χ² (Δχ² ≤ 1)")
+        ax.bar(idx - 0.2, reach, 0.38, color=S1, label=f"Reached best-known {_obj()} (Δ ≤ 1)")
         ax.bar(idx + 0.2, rec, 0.38, color=S2, label="Recovered truth (FWHM ±5 %, 2θ ±0.02°)")
         ax.set_xticks(idx, methods, rotation=45, ha="right")
         ax.set_title(f"Separation = {s:g} FWHM", fontsize=9, loc="left", color=INK)
@@ -118,7 +126,7 @@ def fig_study2():
         dim = int(sub.dim.iloc[0])
         g = sub.groupby("method")
         ax.bar(idx - 0.2, g.reached_min.mean().reindex(methods) * 100, 0.38, color=S1,
-               label="Reached best-known χ² (Δχ² ≤ 1)")
+               label=f"Reached best-known {_obj()} (Δ ≤ 1)")
         ax.bar(idx + 0.2, g.recovered.mean().reindex(methods) * 100, 0.38,
                color=S2, label="Recovered all 14 peaks (FWHM ±5 %, 2θ ±0.02°)")
         ax.set_xticks(idx, methods, rotation=45, ha="right")
@@ -169,12 +177,13 @@ def fig_study4():
               ("ZnO(103)_fwhm_rel_err", "ZnO(103) sample\nFWHM error (%)"),
               ("PbS(400)_fwhm_rel_err", "PbS(400) sample\nFWHM error (%)")]
     fig, axes = plt.subplots(4, 2, figsize=(7.2, 8.4), sharex=True,
-                             gridspec_kw={"hspace": 0.18, "wspace": 0.32})
+                             gridspec_kw={"hspace": 0.18, "wspace": 0.42})
     for ax, (col, lab) in zip(axes.flat, panels):
         _paired_boxes(ax, d, groups, col, series, scale=100)
         ax.axhline(0, color=INK2, lw=0.8)
-        ax.set_yscale("symlog", linthresh=10)
-        _headroom(ax)
+        if (d[col].abs() * 100).max() > 50:  # symlog only where errors span decades
+            ax.set_yscale("symlog", linthresh=10)
+            _headroom(ax)
         ax.set_ylabel(lab)
     s3 = d[(d.group == "S3 anisotropy") & (d.series == "naive")]
     at_bound = int((s3.ZnO_D_fit >= 499.9).sum())
@@ -185,13 +194,14 @@ def fig_study4():
                             arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.6})
     ax = axes[3, 0]
     _paired_boxes(ax, d, groups, "chi2_red", series)
-    # Poisson weights make a correct model sit above 1, so the reference is the largest
-    # reduced chi2 of the TRUE parameters on the clean datasets (no optimizer involved)
-    s0 = d[d.group.str.startswith("S0")]
-    thr = float((s0.chi2_true / (s0.chi2 / s0.chi2_red)).max())
+    if THRESHOLD4 is not None:  # full study: Monte Carlo 99th percentile on clean data
+        thr, text = THRESHOLD4, f"misfit threshold {THRESHOLD4:.3f} (99th pct., clean data)"
+    else:  # pilot: largest value of the TRUE parameters on the clean datasets
+        s0 = d[d.group.str.startswith("S0")]
+        thr = float((s0.chi2_true / (s0.chi2 / s0.chi2_red)).max())
+        text = f"clean data, true parameters: max {thr:.2f}"
     ax.axhline(thr, color=INK2, lw=0.8, ls="--")
-    ax.text(-0.55, thr + 0.08, f"clean data, true parameters: max {thr:.2f}",
-            fontsize=7, color=INK2, ha="left", va="bottom")
+    ax.text(-0.55, thr + 0.08, text, fontsize=7, color=INK2, ha="left", va="bottom")
     ax.set_ylim(0.8, None)
     deviance = "objective_type" in d and (d.objective_type == "deviance").all()
     ax.set_ylabel("Deviance / dof" if deviance else "Reduced χ²")
@@ -228,10 +238,15 @@ def fig_study5():
     _paired_boxes(ax, d, groups, "chi2_red", [s for s in series if not s[0].startswith("tangent")],
                   width=0.24)
     ax.axhline(1, color=INK2, lw=0.8)
-    dof = int(round((d.chi2 / d.chi2_red).dropna().iloc[0]))
-    thr = chi2_dist.isf(0.01, dof) / dof
+    if THRESHOLDS5:  # full study: Monte Carlo 99th percentiles (4-7 parameter models)
+        lo, hi = min(THRESHOLDS5.values()), max(THRESHOLDS5.values())
+        thr, text = lo, f"misfit threshold {lo:.2f}-{hi:.2f} (99th pct., clean data)"
+    else:
+        dof = int(round((d.chi2 / d.chi2_red).dropna().iloc[0]))
+        thr = chi2_dist.isf(0.01, dof) / dof
+        text = f"p = 0.01 ({thr:.2f})"
     ax.axhline(thr, color=INK2, lw=0.8, ls="--")
-    ax.text(-0.55, thr, f"p = 0.01 ({thr:.2f})", fontsize=7, color=INK2, va="bottom")
+    ax.text(-0.55, thr, text, fontsize=7, color=INK2, va="bottom")
     ax.set_yscale("log")
     ax.set_yticks([1, 2, 5, 10], ["1", "2", "5", "10"])
     ax.minorticks_off()

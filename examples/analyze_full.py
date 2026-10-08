@@ -15,6 +15,7 @@ import argparse
 import contextlib
 import io
 import itertools
+import json
 import os
 import sys
 
@@ -50,16 +51,25 @@ def holm(p):
     return out
 
 
-def paired_wilcoxon(a, b):
-    """Two-sided Wilcoxon signed-rank on paired samples; (n pairs, median of a - b, p)."""
+CHI2_TIE = 1e-3  # chi2/deviance units: smaller paired differences are optimizer round-off, not a difference
+
+
+def paired_wilcoxon(a, b, tie_tol=0.0):
+    """Two-sided Wilcoxon signed-rank on paired samples; (n pairs, median of a - b, p).
+
+    Differences with |a - b| < tie_tol count as ties (zero) and are dropped by the test, so
+    1e-11 round-off between two optimizers that reached the same minimum is not "significant".
+    """
     a, b = np.asarray(a, float), np.asarray(b, float)
     ok = ~(np.isnan(a) | np.isnan(b))
-    a, b = a[ok], b[ok]
-    diff = a - b
-    if len(diff) < 2 or np.all(diff == 0):
-        return len(diff), float(np.median(diff)) if len(diff) else np.nan, np.nan if len(diff) < 2 else 1.0
+    diff = a[ok] - b[ok]
+    diff[np.abs(diff) < tie_tol] = 0.0
+    if len(diff) < 2:
+        return len(diff), float(np.median(diff)) if len(diff) else np.nan, np.nan
+    if np.count_nonzero(diff) == 0:
+        return len(diff), 0.0, 1.0
     try:
-        p = float(wilcoxon(a, b).pvalue)
+        p = float(wilcoxon(diff).pvalue)  # zero_method "wilcox": ties dropped
     except ValueError:
         p = np.nan
     return len(diff), float(np.median(diff)), p
@@ -91,11 +101,14 @@ def method_tests(d, cond, value, label):
     fr, pw = [], []
     for c, g in d.groupby(cond, sort=False):
         wide = g.pivot_table(index="seed", columns="method", values=value).reindex(columns=METHODS)
+        tol = CHI2_TIE if value == "delta_chi2" else 0.0
+        if tol:
+            wide = wide.where(wide.abs() >= tol, 0.0)  # round-off below the tie tolerance = tie
         n, stat, p = friedman(wide)
         fr.append({cond: c, "metric": label, "n_seeds": n, "chi2_F": stat, "p": p})
         rows = []
         for m1, m2 in itertools.combinations([m for m in METHODS if m in wide], 2):
-            n, med, p = paired_wilcoxon(wide[m1], wide[m2])
+            n, med, p = paired_wilcoxon(wide[m1], wide[m2], tie_tol=tol)
             rows.append({cond: c, "metric": label, "a": m1, "b": m2, "n": n,
                          "median_a": wide[m1].median(), "median_b": wide[m2].median(),
                          "median_diff": med, "p": p})
@@ -105,6 +118,12 @@ def method_tests(d, cond, value, label):
     fr = pd.DataFrame(fr)
     fr["p_holm"] = holm(fr.p.values)  # across conditions and metrics of this study
     return fr, pd.DataFrame(pw)
+
+
+def _by_method(d, cond, cond_order=None, methods=METHODS):
+    """Rows sorted by condition, then in a fixed method order (fits finish in any order)."""
+    d = d.assign(_c=d[cond].map((cond_order or sorted(d[cond].unique())).index), _m=d.method.map(methods.index))
+    return d.sort_values(["_c", "_m", "seed"], kind="stable").drop(columns=["_c", "_m"]).reset_index(drop=True)
 
 
 def analyze_study1(src, dst):
@@ -197,7 +216,7 @@ def analyze_study4(src, dst):
     for (scen, ft), g in raw.groupby(["scenario", "fit_type"], sort=False):
         wide = g.pivot_table(index="seed", columns="method", values="chi2")
         if {"CMA-ES+TRF", "MS-TRF"} <= set(wide.columns):
-            n, med, p = paired_wilcoxon(wide["CMA-ES+TRF"], wide["MS-TRF"])
+            n, med, p = paired_wilcoxon(wide["CMA-ES+TRF"], wide["MS-TRF"], tie_tol=CHI2_TIE)
             rows.append(dict(scenario=scen, fit_type=ft, n=n, median_chi2_diff_cma_minus_ms=med, p=p))
     wo = pd.DataFrame(rows)
     if len(wo):
@@ -215,7 +234,10 @@ def _ordered(d, scenarios, seed=True):
 def analyze_study5(src, dst):
     d = pd.read_csv(os.path.join(src, "study5.csv"))
     d = pd.DataFrame(pilot.mark_bic_selection(d.to_dict("records")))
-    d = _ordered(d, list(pilot.STUDY5))
+    fit_order = ["tangent", "tangent_m2", "joint_base", "joint_extended", "joint_m0.5", "joint_m2"]
+    d = d.assign(_s=d.scenario.map(list(pilot.STUDY5).index), _f=d.fit_type.map(fit_order.index))
+    d = d.sort_values(["_s", "_f", "seed"], kind="stable").drop(columns=["_s", "_f"]).reset_index(drop=True)
+    d["abs_eg"] = d.eg_err_meV.abs()
     d.to_csv(os.path.join(dst, "study5.csv"), index=False)
     pairs = {"E4": [("tangent", "tangent_m2"), ("joint_m0.5", "joint_m2"), ("tangent_m2", "joint_m2")]}
     default = [("tangent", "joint_base"), ("joint_base", "joint_extended"), ("tangent", "joint_extended")]
@@ -258,30 +280,60 @@ def main():
     ap.add_argument("--figures", default=os.path.join(ROOT, "figures", "full"))
     ap.add_argument("--readme", default=os.path.join(ROOT, "README.md"))
     ap.add_argument("--no-readme", action="store_true")
+    ap.add_argument("--thresholds", default="",
+                    help="thresholds.json from calibrate_threshold.py (default: <in>/thresholds.json)")
     a = ap.parse_args()
     src = os.path.abspath(a.src)
     dst = os.path.join(src, "analysis")
     os.makedirs(dst, exist_ok=True)
     os.makedirs(a.figures, exist_ok=True)
+    thr_path = a.thresholds or os.path.join(src, "thresholds.json")
+    if not os.path.exists(thr_path):
+        sys.exit(f"ERROR: {thr_path} not found; run examples/calibrate_threshold.py first.")
+    with open(thr_path) as fh:
+        thr = json.load(fh)
+    thr4, thr5 = thr["study4"]["threshold"], {k: v["threshold"] for k, v in thr["study5"].items()}
     have = {n: os.path.exists(os.path.join(src, f"{n}.csv"))
             for n in ("study1", "study3", "study4", "study5", "study2_30k", "study2_10k", "study2_60k")}
-    md = ["# Full study: statistics\n",
+    md = ["# Full study: statistics\n\n",
           "Wilcoxon signed-rank tests are two-sided and paired by seed; Friedman tests compare all "
           "methods with seeds as blocks. p_holm: Holm-corrected within each table "
-          "(per condition for pairwise method comparisons). delta_chi2: objective minus the lowest "
-          "value any method reached on that dataset; reached_min: delta_chi2 <= 1.\n"]
+          "(per condition for pairwise method comparisons). median_diff (effect size): median of the "
+          "paired differences a - b. delta_chi2: objective minus the lowest value any method reached on "
+          "that dataset; reached_min: delta_chi2 <= 1. Paired differences in chi2 or delta_chi2 smaller "
+          f"than {CHI2_TIE:g} (optimizer round-off between fits that reached the same minimum) count as "
+          "ties: the Wilcoxon test drops them and the Friedman test ranks them as ties.\n\n",
+          f"Misfit thresholds (Monte Carlo, {thr['n_patterns']} clean patterns, seeds "
+          f"{thr['seeds'][0]}-{thr['seeds'][1]}, objective/dof at the TRUE parameters, 99th percentile): "
+          f"study 4 ({thr['study4']['objective']}) {thr4:.4f} (mean {thr['study4']['mean']:.4f}, "
+          f"sd {thr['study4']['sd']:.4f}); study 5 (Gaussian chi2) "
+          + ", ".join(f"{v:.4f} for {k} parameters" for k, v in thr5.items()) + ".\n"]
 
     def save(df, name):
         if df is not None and len(df):
             df.to_csv(os.path.join(dst, name), index=False)
+
+    def rates(g, col):
+        return f"{int(g[col].sum())}/{len(g)}"
 
     if have["study4"]:
         best, fail, w, wo = analyze_study4(src, dst)
         save(fail, "stats_study4_cma_failures.csv")
         save(w, "stats_study4_naive_vs_remedy.csv")
         save(wo, "stats_study4_optimizers.csv")
+        best = best.assign(flagged=best.chi2_red > thr4, at_bound=summary.at_bound(best))
+        flags = (best.groupby(["scenario", "fit_type"], sort=False)
+                 .apply(lambda g: pd.Series({"n": len(g), "flagged": rates(g, "flagged"),
+                                             "at_bound": rates(g, "at_bound"),
+                                             "median_dev_per_dof": g.chi2_red.median()}))
+                 .reset_index())
+        save(flags, "stats_study4_flags.csv")
+        s0 = best[best.scenario.str.startswith("S0")]
         md += ["\n## Study 4: XRD misspecification (better of CMA-ES+TRF and MS-TRF per dataset)\n",
+               f"False-alarm rate of the threshold {thr4:.4f} on the clean S0 fits: "
+               f"{int(s0.flagged.sum())}/{len(s0)}.\n\n",
                "### CMA-ES+TRF failures (delta_chi2 > 1 against the better of the two)\n", fmt(fail),
+               "\n### Misfit flags and parameters at a bound\n", fmt(flags),
                "\n### Naive vs remedied fit, absolute errors (Wilcoxon, Holm across all rows)\n", fmt(w),
                "\n### CMA-ES+TRF vs MS-TRF, objective on the same datasets\n", fmt(wo)]
     if have["study5"]:
@@ -293,21 +345,50 @@ def main():
         d1, f1, w1 = analyze_study1(src, dst)
         save(f1, "stats_study1_friedman.csv")
         save(w1, "stats_study1_wilcoxon.csv")
-        succ = (d1.groupby(["separation_fwhm", "method"]).agg(reached_min=("reached_min", "mean"),
-                recovered=("recovered", "mean"), median_max_fwhm_err=("max_fwhm_rel_err", "median"))
+        succ = (_by_method(d1, "separation_fwhm").groupby(["separation_fwhm", "method"], sort=False)
+                .apply(lambda g: pd.Series({"n": len(g), "reached_min": rates(g, "reached_min"),
+                                            "recovered": rates(g, "recovered"),
+                                            "median_max_fwhm_err": g.max_fwhm_rel_err.median(),
+                                            "median_seconds": g.seconds.median()}))
                 .reset_index())
+        save(succ, "study1_success.csv")
         md += ["\n## Study 1: overlapping pair\n", fmt(succ), "\n### Friedman across methods\n", fmt(f1),
                "\n### Pairwise Wilcoxon (Holm within separation and metric)\n", fmt(w1)]
     if have["study3"]:
         d3, w3 = analyze_study3(src, dst)
         save(w3, "stats_study3.csv")
-        md += ["\n## Study 3: absorption edge\n", "### Pairwise Wilcoxon on absolute errors\n", fmt(w3)]
+        d3 = _by_method(d3, "eu_true", methods=[pilot.TANGENT] + pilot.EDGE_METHODS)
+        dist3 = summary._table(d3.assign(eg_err_meV=(d3.eg_fit - d3.eg_true) * 1000,
+                                         eu_err_pct=(d3.eu_fit - d3.eu_true) / d3.eu_true * 100),
+                               ["eu_true", "method"],
+                               {"Eg err (meV)": ("eg_err_meV", lambda v: f"{v:+.1f}"),
+                                "|Eg err| (meV)": ("abs_eg_meV", lambda v: f"{v:.1f}"),
+                                "Eu err (%)": ("eu_err_pct", lambda v: f"{v:+.1f}")})
+        dist3["Eu defined"] = [f"{int(g.eu_fit.notna().sum())}/{len(g)}"
+                               for _, g in d3.groupby(["eu_true", "method"], sort=False)]
+        save(dist3, "study3_errors.csv")
+        md += ["\n## Study 3: absorption edge\n", "### Error distributions, median [IQR]\n", fmt(dist3),
+               "\n### Pairwise Wilcoxon on absolute errors\n", fmt(w3)]
     if any(have[k] for k in ("study2_30k", "study2_10k", "study2_60k")):
         d2, f2, w2, bt = analyze_study2(src, dst)
         save(f2, "stats_study2_friedman.csv")
         save(w2, "stats_study2_wilcoxon.csv")
         save(bt, "study2_budget_table.csv")
-        md += ["\n## Study 2: whole pattern\n", "### Budget sweep\n", fmt(bt),
+        succ2 = (_by_method(d2, "width_model", ["free", "shared_eta", "wh"]).groupby(["width_model", "method"], sort=False)
+                 .apply(lambda g: pd.Series({"n": len(g), "reached_min": rates(g, "reached_min"),
+                                             "recovered": rates(g, "recovered"),
+                                             "median_max_fwhm_err": g.max_fwhm_rel_err.median(),
+                                             "median_seconds": g.seconds.median()}))
+                 .reset_index())
+        save(succ2, "study2_success.csv")
+        sweep = bt.pivot_table(index=["width_model", "method"], columns="budget",
+                               values=["reached_min", "recovered"]) * 100
+        sweep.columns = [f"{m} {int(b) // 1000}k (%)" for m, b in sweep.columns]
+        sweep = sweep.reset_index()
+        save(sweep, "study2_budget_change.csv")
+        md += ["\n## Study 2: whole pattern\n", "### Success at the main budget (30k)\n", fmt(succ2),
+               "\n### Budget sweep: change from 10k to 30k to 60k\n", fmt(sweep, "{:.0f}"),
+               "\n### Budget sweep, full table\n", fmt(bt),
                "\n### Friedman across methods (main budget)\n", fmt(f2),
                "\n### Pairwise Wilcoxon (Holm within width model and metric)\n", fmt(w2)]
 
@@ -316,14 +397,16 @@ def main():
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         if have["study4"]:
-            summary.study4()
+            summary.study4(threshold=thr4, title="better of CMA-ES+TRF and MS-TRF per dataset, 30k evals")
         if have["study5"]:
-            summary.study5()
+            summary.study5(thresholds=thr5)
     print(buf.getvalue())
     md += ["\n## Summary tables (median [IQR])\n", "```\n" + buf.getvalue() + "```\n"]
 
     # figures, all from the full-study data
     figures.RES, figures.FIG = dst, os.path.abspath(a.figures)
+    figures.OBJECTIVE = thr["study4"]["objective"]
+    figures.THRESHOLD4, figures.THRESHOLDS5 = thr4, thr5
     figures.fig_overlap_example()
     for fn in (figures.fig_study1, figures.fig_study3, figures.fig_study2, figures.fig_study4,
                figures.fig_study5, figures.fig_budget_sweep):
@@ -344,9 +427,12 @@ def main():
 
 def update_readme(path, src, fig_dir):
     rel = lambda p: os.path.relpath(p, os.path.dirname(os.path.abspath(path))).replace("\\", "/")  # noqa: E731
+    summary_md = os.path.join(src, "SUMMARY.md")
     block = (f"{BEGIN}\n## Full study (30 seeds)\n\n"
-             f"Auto-generated by `examples/analyze_full.py`; interpretation still to be written.\n"
-             f"All tables: [`{rel(os.path.join(src, 'analysis', 'report.md'))}`]"
+             + (f"Findings, key numbers and all tables: [`{rel(summary_md)}`]({rel(summary_md)}).\n"
+                if os.path.exists(summary_md) else
+                "Auto-generated by `examples/analyze_full.py`; interpretation still to be written.\n")
+             + f"Tables only: [`{rel(os.path.join(src, 'analysis', 'report.md'))}`]"
              f"({rel(os.path.join(src, 'analysis', 'report.md'))}); "
              f"figures: `{rel(fig_dir)}/`; run environment: "
              f"`{rel(os.path.join(src, 'environment.txt'))}`.\n{END}\n")
