@@ -76,11 +76,54 @@ STUDY6_COLUMNS = ["scenario", "seed", "peak", "variant", "n_points", "dim", "x0_
                   "dev_red", "dev_pvalue", "evals", "seconds"]
 
 
+# ---------------------------------------------------------------- study 7: Tauc conventions
+CONVENTIONS = ["T1 max-slope", "T2 fixed-range", "T3 segmented"]
+STUDY3_EU = (0.03, 0.08, 0.15)
+
+
+def study7_conditions():
+    """(source, condition, generator kwargs, exponents to try)."""
+    out = [("study3", f"Eu {int(round(eu * 1000))} meV", dict(eu=eu), (0.5,)) for eu in STUDY3_EU]
+    for scen, (gen, _) in pilot.STUDY5.items():
+        out.append(("study5", scen, gen, (0.5, 2.0) if scen.startswith("E4") else (0.5,)))
+    return out
+
+
+def fit_study7(source, condition, seed, convention, m):
+    """One tangent analysis of one regenerated study-3/5 spectrum (no optimizer)."""
+    from thinfit.absorption import classic_tauc, classic_urbach, tauc_fixed_range, tauc_segmented
+    gen = {c: g for s, c, g, _ in study7_conditions()}[condition]
+    model, truth, _ = synth.absorption_edge(seed=seed, **gen)
+    E, y = model.E, model.y
+    extra = {"n_points": np.nan, "n_segments": np.nan, "baseline_used": np.nan}
+    if convention.startswith("T1"):
+        eg = classic_tauc(E, y, m=m)  # the existing convention, unchanged
+    elif convention.startswith("T2"):
+        eg, extra["n_points"] = tauc_fixed_range(E, y, m=m)
+    else:
+        eg, info = tauc_segmented(E, y, m=m)
+        extra.update(n_points=info["tauc_points"], n_segments=info["n_segments"],
+                     baseline_used=info["baseline"])
+    eu = classic_urbach(E, y - y.min(), eg) if np.isfinite(eg) else np.nan  # window relative to own Eg
+    return dict(source=source, condition=condition, seed=seed, convention=convention, m=m,
+                eg_fit=eg, eg_true=truth[0], eg_err_meV=(eg - truth[0]) * 1000, eu_fit=eu,
+                eu_true=truth[1], eu_err_pct=(eu - truth[1]) / truth[1] * 100, **extra)
+
+
+STUDY7_COLUMNS = ["source", "condition", "seed", "convention", "m", "eg_fit", "eg_true", "eg_err_meV",
+                  "eu_fit", "eu_true", "eu_err_pct", "n_points", "n_segments", "baseline_used"]
+
+
 def build_parts(seeds):
     parts = [fs._part("study6", "study6", STUDY6_BUDGET, ["scenario", "peak", "variant", "seed"],
                       STUDY6_COLUMNS + fs.TAIL,
                       [((sc, pk, var, k), "fit_study6", (sc, k, pk, var), 0.3)
-                       for k in seeds for sc in pilot.STUDY4 for pk, var in STUDY6_PEAKS])]
+                       for k in seeds for sc in pilot.STUDY4 for pk, var in STUDY6_PEAKS]),
+             fs._part("study7", "study7", 0, ["source", "condition", "convention", "m", "seed"],
+                      STUDY7_COLUMNS + fs.TAIL,
+                      [((src, cond, conv, m, k), "fit_study7", (src, cond, k, conv, m), 0.01)
+                       for k in seeds for src, cond, _, ms in study7_conditions()
+                       for m in ms for conv in CONVENTIONS])]
     return parts
 
 

@@ -128,3 +128,121 @@ Single reflection in a +-0.8 deg window, pseudo-Voigt + Ka2 + linear background,
 | S5 combined | PbS(400) | b | remedy | 30 | 67 | 1.89 | 63.9 | <1e-4 | <1e-4 |
 | S5 combined | PbS(400) + ZnO(103) | a | remedy | 30 | 51.6 | 1.89 | 49.6 | <1e-4 | <1e-4 |
 | S5 combined | PbS(400) + ZnO(103) | b | remedy | 28 | 51.2 | 1.89 | 49.3 | <1e-4 | <1e-4 |
+
+## Study 7: further Tauc conventions vs the joint fit
+T1 = the existing max-slope tangent (unchanged; it reproduces the study-3/5 tangent values exactly). T2 = fixed-range: straight line through the Tauc points between 20 % and 70 % of the value at the highest energy, after subtracting the spectrum minimum. T3 = segmented with baseline: Savitzky-Golay smoothing (window 11, order 2), recursive split into linear segments (R^2 >= 0.990; split at the point farthest from the end-to-end chord; segments shorter than 10 points are not split further), steepest segment with >= 10 points as the Tauc line, the segment just below it as baseline, Eg at their crossing (x-intercept without a baseline). **T2 and T3 are our own implementations inspired by Suram et al. (2016) and Makula et al. (2018), not reproductions of their procedures.** Urbach energy for every convention: the existing ln(alpha) window relative to that convention's own Eg. m = 1/2 except E4, where each convention is run with m = 1/2 and m = 2.
+
+### Errors, median [IQR]
+| condition | method | n | Eg err (meV) | |Eg err| (meV) | Eu err (%) | Eg defined | Eu defined |
+|---|---|---|---|---|---|---|---|
+| Eu 30 meV | T1 max-slope | 30 | +0.4 [-14.1, +18.5] | 17.9 [6.3, 37.7] | +998.8 [+727.1, +2017.3] | 30/30 | 28/30 |
+| Eu 30 meV | T2 fixed-range | 30 | -13.7 [-16.4, -10.8] | 13.7 [10.8, 16.4] | +1965.9 [+1303.3, +3551.9] | 30/30 | 25/30 |
+| Eu 30 meV | T3 segmented | 30 | -9.6 [-10.8, -8.9] | 9.6 [8.9, 10.8] | +1909.5 [+1231.6, +4486.1] | 30/30 | 27/30 |
+| Eu 30 meV | joint best (MS-TRF) | 30 | -0.0 [-0.8, +0.7] | 0.8 [0.4, 1.2] | -1.4 [-4.6, +3.4] | 30/30 | 30/30 |
+| Eu 80 meV | T1 max-slope | 30 | +0.4 [-14.1, +18.5] | 17.9 [6.3, 37.7] | +85.0 [+67.1, +113.9] | 30/30 | 30/30 |
+| Eu 80 meV | T2 fixed-range | 30 | -12.9 [-15.7, -10.8] | 12.9 [10.8, 15.7] | +108.6 [+78.5, +133.0] | 30/30 | 30/30 |
+| Eu 80 meV | T3 segmented | 30 | +5.1 [+3.3, +7.8] | 5.1 [3.3, 7.8] | +84.6 [+67.7, +104.6] | 30/30 | 30/30 |
+| Eu 80 meV | joint best (MS-TRF) | 30 | +0.1 [-1.2, +1.0] | 1.1 [0.3, 1.4] | -0.3 [-1.6, +1.1] | 30/30 | 30/30 |
+| Eu 150 meV | T1 max-slope | 30 | +0.4 [-14.1, +18.5] | 17.9 [6.3, 37.7] | +24.6 [+17.2, +33.0] | 30/30 | 30/30 |
+| Eu 150 meV | T2 fixed-range | 30 | -11.9 [-14.0, -10.0] | 11.9 [10.0, 14.0] | +30.6 [+18.2, +39.4] | 30/30 | 30/30 |
+| Eu 150 meV | T3 segmented | 30 | +27.6 [+23.2, +29.7] | 27.6 [23.2, 29.7] | +21.6 [+15.2, +29.0] | 30/30 | 30/30 |
+| Eu 150 meV | joint best (MS-TRF) | 30 | +0.2 [-1.3, +0.7] | 1.3 [0.3, 1.8] | +0.1 [-0.7, +0.6] | 30/30 | 30/30 |
+| E0 clean | T1 max-slope | 30 | +0.4 [-14.1, +18.5] | 17.9 [6.3, 37.7] | +85.0 [+67.1, +113.9] | 30/30 | 30/30 |
+| E0 clean | T2 fixed-range | 30 | -12.9 [-15.7, -10.8] | 12.9 [10.8, 15.7] | +108.6 [+78.5, +133.0] | 30/30 | 30/30 |
+| E0 clean | T3 segmented | 30 | +5.1 [+3.3, +7.8] | 5.1 [3.3, 7.8] | +84.6 [+67.7, +104.6] | 30/30 | 30/30 |
+| E0 clean | joint base (joint_base) | 30 | +0.1 [-1.2, +1.0] | 1.1 [0.3, 1.4] | -0.3 [-1.6, +1.1] | 30/30 | 30/30 |
+| E0 clean | joint best (joint_base) | 30 | +0.1 [-1.2, +1.0] | 1.1 [0.3, 1.4] | -0.3 [-1.6, +1.1] | 30/30 | 30/30 |
+| E1 exciton | T1 max-slope | 30 | +0.3 [-24.5, +18.5] | 22.7 [6.9, 43.4] | +0.8 [-12.0, +34.1] | 30/30 | 30/30 |
+| E1 exciton | T2 fixed-range | 30 | -12.9 [-15.7, -10.8] | 12.9 [10.8, 15.7] | +16.3 [+9.3, +23.7] | 30/30 | 30/30 |
+| E1 exciton | T3 segmented | 30 | +48.8 [+47.6, +53.0] | 48.8 [47.6, 53.0] | -16.6 [-18.1, -12.4] | 30/30 | 30/30 |
+| E1 exciton | joint base (joint_base) | 30 | -46.3 [-54.5, -42.8] | 46.3 [42.8, 54.5] | +58.4 [+43.4, +68.6] | 30/30 | 30/30 |
+| E1 exciton | joint best (joint_extended) | 30 | +0.1 [-0.9, +1.2] | 1.0 [0.5, 1.8] | -0.7 [-4.2, +3.8] | 30/30 | 30/30 |
+| E2 fringes | T1 max-slope | 30 | +53.6 [+48.4, +65.3] | 53.6 [48.4, 65.3] | +200.3 [+171.6, +219.1] | 30/30 | 30/30 |
+| E2 fringes | T2 fixed-range | 30 | +30.8 [+27.2, +35.0] | 30.8 [27.2, 35.0] | +249.0 [+227.5, +278.1] | 30/30 | 30/30 |
+| E2 fringes | T3 segmented | 30 | +26.8 [+23.6, +29.5] | 26.8 [23.6, 29.5] | +258.7 [+251.5, +283.8] | 30/30 | 30/30 |
+| E2 fringes | joint base (joint_base) | 30 | +13.4 [+12.0, +14.2] | 13.4 [12.0, 14.2] | +71.7 [+70.0, +72.6] | 30/30 | 30/30 |
+| E2 fringes | joint best (joint_base) | 30 | +13.4 [+12.0, +14.2] | 13.4 [12.0, 14.2] | +71.7 [+70.0, +72.6] | 30/30 | 30/30 |
+| E3 scatter | T1 max-slope | 30 | +105.3 [+79.2, +116.6] | 105.3 [79.2, 116.6] | +78.2 [+68.2, +97.8] | 30/30 | 30/30 |
+| E3 scatter | T2 fixed-range | 30 | +11.0 [+6.8, +13.0] | 11.0 [6.8, 13.0] | +173.1 [+152.5, +182.2] | 30/30 | 30/30 |
+| E3 scatter | T3 segmented | 30 | +33.5 [+28.6, +36.7] | 33.5 [28.6, 36.7] | +149.4 [+128.0, +158.3] | 30/30 | 30/30 |
+| E3 scatter | joint base (joint_base) | 30 | +8.2 [+7.0, +9.0] | 8.2 [7.0, 9.0] | +63.5 [+62.2, +64.4] | 30/30 | 30/30 |
+| E3 scatter | joint best (joint_extended) | 30 | -0.0 [-0.9, +0.9] | 0.9 [0.3, 1.3] | +0.6 [-1.5, +2.2] | 30/30 | 30/30 |
+| E4 indirect | T1 max-slope | 30 | +555.1 [+550.9, +558.4] | 555.1 [550.9, 558.4] | +193.2 [+188.9, +203.1] | 30/30 | 30/30 |
+| E4 indirect | T1 max-slope (m = 2) | 30 | -87.4 [-222.8, -62.6] | 87.4 [62.6, 222.8] | +1090.9 [+436.2, +2395.5] | 30/30 | 11/30 |
+| E4 indirect | T2 fixed-range | 30 | +494.7 [+492.3, +499.4] | 494.7 [492.3, 499.4] | +159.2 [+155.0, +161.7] | 30/30 | 30/30 |
+| E4 indirect | T2 fixed-range (m = 2) | 30 | -67.6 [-83.8, -62.7] | 67.6 [62.7, 83.8] | +1079.3 [+434.5, +1840.4] | 30/30 | 12/30 |
+| E4 indirect | T3 segmented | 30 | +653.8 [+550.7, +677.4] | 653.8 [550.7, 677.4] | +255.6 [+185.6, +273.3] | 30/30 | 30/30 |
+| E4 indirect | T3 segmented (m = 2) | 30 | +132.3 [+108.9, +142.6] | 132.3 [108.9, 142.6] | +344.7 [+293.4, +597.4] | 30/30 | 29/30 |
+| E4 indirect | joint base (joint_m0.5) | 30 | +499.2 [+494.8, +501.3] | 499.2 [494.8, 501.3] | +188.3 [+184.9, +192.8] | 30/30 | 30/30 |
+| E4 indirect | joint best (joint_m2) | 30 | -0.3 [-2.0, +2.1] | 2.2 [1.0, 3.6] | +1.2 [-18.6, +11.4] | 30/30 | 30/30 |
+
+### T2 points used and T3 segmentation (medians)
+| condition | m | T2 median points | baseline_used | median_segments | median_tauc_points |
+|---|---|---|---|---|---|
+| Eu 30 meV | 0.5 | 41 | 30/30 | 21 | 81 |
+| Eu 80 meV | 0.5 | 41 | 30/30 | 21 | 79 |
+| Eu 150 meV | 0.5 | 40 | 30/30 | 20 | 78 |
+| E0 clean | 0.5 | 41 | 30/30 | 21 | 79 |
+| E1 exciton | 0.5 | 41 | 30/30 | 21 | 74 |
+| E2 fringes | 0.5 | 36 | 30/30 | 20 | 79 |
+| E3 scatter | 0.5 | 42 | 30/30 | 20 | 79 |
+| E4 indirect | 0.5 | 18 | 30/30 | 29 | 13 |
+| E4 indirect | 2 | 46 | 30/30 | 23 | 68.5 |
+
+### Each convention vs the joint fit (absolute errors; Wilcoxon paired by seed, Holm across the table)
+| condition | convention | vs | metric | n | median_convention | median_joint | median_diff | p | p_holm |
+|---|---|---|---|---|---|---|---|---|---|
+| Eu 30 meV | T1 max-slope | joint best (MS-TRF) | abs Eg error (meV) | 30 | 17.9 | 0.789 | 16.7 | <1e-4 | <1e-4 |
+| Eu 30 meV | T1 max-slope | joint best (MS-TRF) | abs Eu error (%) | 28 | 999 | 4.17 | 994 | <1e-4 | <1e-4 |
+| Eu 30 meV | T2 fixed-range | joint best (MS-TRF) | abs Eg error (meV) | 30 | 13.7 | 0.789 | 12.9 | <1e-4 | <1e-4 |
+| Eu 30 meV | T2 fixed-range | joint best (MS-TRF) | abs Eu error (%) | 25 | 1.97e+03 | 4.17 | 1.96e+03 | <1e-4 | <1e-4 |
+| Eu 30 meV | T3 segmented | joint best (MS-TRF) | abs Eg error (meV) | 30 | 9.57 | 0.789 | 8.96 | <1e-4 | <1e-4 |
+| Eu 30 meV | T3 segmented | joint best (MS-TRF) | abs Eu error (%) | 27 | 1.91e+03 | 4.17 | 1.91e+03 | <1e-4 | <1e-4 |
+| Eu 80 meV | T1 max-slope | joint best (MS-TRF) | abs Eg error (meV) | 30 | 17.9 | 1.12 | 16.7 | <1e-4 | <1e-4 |
+| Eu 80 meV | T1 max-slope | joint best (MS-TRF) | abs Eu error (%) | 30 | 85 | 1.24 | 84.3 | <1e-4 | <1e-4 |
+| Eu 80 meV | T2 fixed-range | joint best (MS-TRF) | abs Eg error (meV) | 30 | 12.9 | 1.12 | 11.7 | <1e-4 | <1e-4 |
+| Eu 80 meV | T2 fixed-range | joint best (MS-TRF) | abs Eu error (%) | 30 | 109 | 1.24 | 108 | <1e-4 | <1e-4 |
+| Eu 80 meV | T3 segmented | joint best (MS-TRF) | abs Eg error (meV) | 30 | 5.14 | 1.12 | 4.53 | <1e-4 | <1e-4 |
+| Eu 80 meV | T3 segmented | joint best (MS-TRF) | abs Eu error (%) | 30 | 84.6 | 1.24 | 84 | <1e-4 | <1e-4 |
+| Eu 150 meV | T1 max-slope | joint best (MS-TRF) | abs Eg error (meV) | 30 | 17.9 | 1.32 | 16.5 | <1e-4 | <1e-4 |
+| Eu 150 meV | T1 max-slope | joint best (MS-TRF) | abs Eu error (%) | 30 | 24.6 | 0.707 | 22.8 | <1e-4 | <1e-4 |
+| Eu 150 meV | T2 fixed-range | joint best (MS-TRF) | abs Eg error (meV) | 30 | 11.9 | 1.32 | 10.6 | <1e-4 | <1e-4 |
+| Eu 150 meV | T2 fixed-range | joint best (MS-TRF) | abs Eu error (%) | 30 | 30.6 | 0.707 | 28.8 | <1e-4 | <1e-4 |
+| Eu 150 meV | T3 segmented | joint best (MS-TRF) | abs Eg error (meV) | 30 | 27.6 | 1.32 | 26 | <1e-4 | <1e-4 |
+| Eu 150 meV | T3 segmented | joint best (MS-TRF) | abs Eu error (%) | 30 | 21.6 | 0.707 | 20.9 | <1e-4 | <1e-4 |
+| E0 clean | T1 max-slope | joint best (joint_base) | abs Eg error (meV) | 30 | 17.9 | 1.12 | 16.7 | <1e-4 | <1e-4 |
+| E0 clean | T1 max-slope | joint best (joint_base) | abs Eu error (%) | 30 | 85 | 1.24 | 84.3 | <1e-4 | <1e-4 |
+| E0 clean | T2 fixed-range | joint best (joint_base) | abs Eg error (meV) | 30 | 12.9 | 1.12 | 11.7 | <1e-4 | <1e-4 |
+| E0 clean | T2 fixed-range | joint best (joint_base) | abs Eu error (%) | 30 | 109 | 1.24 | 108 | <1e-4 | <1e-4 |
+| E0 clean | T3 segmented | joint best (joint_base) | abs Eg error (meV) | 30 | 5.14 | 1.12 | 4.53 | <1e-4 | <1e-4 |
+| E0 clean | T3 segmented | joint best (joint_base) | abs Eu error (%) | 30 | 84.6 | 1.24 | 84 | <1e-4 | <1e-4 |
+| E1 exciton | T1 max-slope | joint best (joint_extended) | abs Eg error (meV) | 30 | 22.7 | 1.03 | 21.2 | <1e-4 | <1e-4 |
+| E1 exciton | T1 max-slope | joint best (joint_extended) | abs Eu error (%) | 30 | 17.7 | 4.02 | 13.8 | <1e-4 | <1e-4 |
+| E1 exciton | T2 fixed-range | joint best (joint_extended) | abs Eg error (meV) | 30 | 12.9 | 1.03 | 11.6 | <1e-4 | <1e-4 |
+| E1 exciton | T2 fixed-range | joint best (joint_extended) | abs Eu error (%) | 30 | 17.9 | 4.02 | 13.9 | <1e-4 | <1e-4 |
+| E1 exciton | T3 segmented | joint best (joint_extended) | abs Eg error (meV) | 30 | 48.8 | 1.03 | 48 | <1e-4 | <1e-4 |
+| E1 exciton | T3 segmented | joint best (joint_extended) | abs Eu error (%) | 30 | 16.6 | 4.02 | 13 | <1e-4 | <1e-4 |
+| E2 fringes | T1 max-slope | joint best (joint_base) | abs Eg error (meV) | 30 | 53.6 | 13.4 | 41.2 | <1e-4 | <1e-4 |
+| E2 fringes | T1 max-slope | joint best (joint_base) | abs Eu error (%) | 30 | 200 | 71.7 | 125 | <1e-4 | <1e-4 |
+| E2 fringes | T2 fixed-range | joint best (joint_base) | abs Eg error (meV) | 30 | 30.8 | 13.4 | 18.7 | <1e-4 | <1e-4 |
+| E2 fringes | T2 fixed-range | joint best (joint_base) | abs Eu error (%) | 30 | 249 | 71.7 | 175 | <1e-4 | <1e-4 |
+| E2 fringes | T3 segmented | joint best (joint_base) | abs Eg error (meV) | 30 | 26.8 | 13.4 | 13.6 | <1e-4 | <1e-4 |
+| E2 fringes | T3 segmented | joint best (joint_base) | abs Eu error (%) | 30 | 259 | 71.7 | 186 | <1e-4 | <1e-4 |
+| E3 scatter | T1 max-slope | joint best (joint_extended) | abs Eg error (meV) | 30 | 105 | 0.903 | 104 | <1e-4 | <1e-4 |
+| E3 scatter | T1 max-slope | joint best (joint_extended) | abs Eu error (%) | 30 | 78.2 | 2.1 | 75.8 | <1e-4 | <1e-4 |
+| E3 scatter | T2 fixed-range | joint best (joint_extended) | abs Eg error (meV) | 30 | 11 | 0.903 | 10.2 | <1e-4 | <1e-4 |
+| E3 scatter | T2 fixed-range | joint best (joint_extended) | abs Eu error (%) | 30 | 173 | 2.1 | 169 | <1e-4 | <1e-4 |
+| E3 scatter | T3 segmented | joint best (joint_extended) | abs Eg error (meV) | 30 | 33.5 | 0.903 | 32.3 | <1e-4 | <1e-4 |
+| E3 scatter | T3 segmented | joint best (joint_extended) | abs Eu error (%) | 30 | 149 | 2.1 | 147 | <1e-4 | <1e-4 |
+| E4 indirect | T1 max-slope | joint best (joint_m2) | abs Eg error (meV) | 30 | 555 | 2.17 | 553 | <1e-4 | <1e-4 |
+| E4 indirect | T1 max-slope | joint best (joint_m2) | abs Eu error (%) | 30 | 193 | 14.8 | 179 | <1e-4 | <1e-4 |
+| E4 indirect | T2 fixed-range | joint best (joint_m2) | abs Eg error (meV) | 30 | 495 | 2.17 | 492 | <1e-4 | <1e-4 |
+| E4 indirect | T2 fixed-range | joint best (joint_m2) | abs Eu error (%) | 30 | 159 | 14.8 | 142 | <1e-4 | <1e-4 |
+| E4 indirect | T3 segmented | joint best (joint_m2) | abs Eg error (meV) | 30 | 654 | 2.17 | 650 | <1e-4 | <1e-4 |
+| E4 indirect | T3 segmented | joint best (joint_m2) | abs Eu error (%) | 30 | 256 | 14.8 | 234 | <1e-4 | <1e-4 |
+| E4 indirect | T1 max-slope (m = 2) | joint best (joint_m2) | abs Eg error (meV) | 30 | 87.4 | 2.17 | 86.1 | <1e-4 | <1e-4 |
+| E4 indirect | T1 max-slope (m = 2) | joint best (joint_m2) | abs Eu error (%) | 11 | 1.09e+03 | 14.8 | 1.09e+03 | 0.000977 | 0.000977 |
+| E4 indirect | T2 fixed-range (m = 2) | joint best (joint_m2) | abs Eg error (meV) | 30 | 67.6 | 2.17 | 66.6 | <1e-4 | <1e-4 |
+| E4 indirect | T2 fixed-range (m = 2) | joint best (joint_m2) | abs Eu error (%) | 12 | 1.08e+03 | 14.8 | 1.05e+03 | 0.000488 | 0.000977 |
+| E4 indirect | T3 segmented (m = 2) | joint best (joint_m2) | abs Eg error (meV) | 30 | 132 | 2.17 | 129 | <1e-4 | <1e-4 |
+| E4 indirect | T3 segmented (m = 2) | joint best (joint_m2) | abs Eu error (%) | 29 | 345 | 14.8 | 326 | <1e-4 | <1e-4 |
