@@ -1,0 +1,77 @@
+==============================================================================
+run started:   2026-10-08T19:24:27
+command:       extra_studies.py --only study6
+git commit:    a666d51
+python:        3.9.13 (.\.venv\Scripts\python.exe)
+platform:      Windows-10-10.0.26200-SP0
+cpu:           Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz; logical cores 12; worker processes 6
+threads:       OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1
+pip freeze:
+    cma==4.5.0
+    colorama==0.4.6
+    contourpy==1.3.0
+    cycler==0.12.1
+    exceptiongroup==1.3.1
+    fonttools==4.60.2
+    importlib_resources==6.5.2
+    iniconfig==2.1.0
+    kiwisolver==1.4.7
+    matplotlib==3.9.4
+    numpy==2.0.2
+    packaging==26.3
+    pandas==2.3.3
+    pillow==11.3.0
+    pluggy==1.6.0
+    Pygments==2.21.0
+    pyparsing==3.3.3
+    pytest==8.4.2
+    python-dateutil==2.9.0.post0
+    pytz==2026.5
+    scipy==1.13.1
+    six==1.17.0
+    tomli==2.5.0
+    typing_extensions==4.16.0
+    tzdata==2026.5
+    zipp==3.23.1
+==============================================================================
+study6  :     0 done,   900 to do
+--- study6 (900 fits) started 2026-10-08 19:24
+[19:24:37] study6   25/900  S4 asymmetry | PbS(400) | aware | 0      fit   0.6 s | elapsed 0:00:04 | part ETA 0:02:28
+[19:24:40] study6   50/900  S4 asymmetry | PbS(200) | single | 1     fit   0.5 s | elapsed 0:00:06 | part ETA 0:01:57
+[19:24:43] study6   75/900  S2 instrument | PbS(400) | aware | 2     fit   0.8 s | elapsed 0:00:09 | part ETA 0:01:47
+[19:24:46] study6  100/900  S2 instrument | ZnO(002) | single | 3    fit   0.7 s | elapsed 0:00:12 | part ETA 0:01:41
+[19:24:48] study6  125/900  S0 clean | PbS(400) | aware | 4          fit   0.7 s | elapsed 0:00:15 | part ETA 0:01:35
+[19:24:51] study6  150/900  S5 combined | PbS(400) | aware | 4       fit   0.9 s | elapsed 0:00:18 | part ETA 0:01:31
+[19:24:54] study6  175/900  S4 asymmetry | PbS(400) | single | 5     fit   0.7 s | elapsed 0:00:20 | part ETA 0:01:26
+[19:24:57] study6  200/900  S3 anisotropy | PbS(400) | aware | 6     fit   0.9 s | elapsed 0:00:23 | part ETA 0:01:23
+[19:25:00] study6  225/900  S2 instrument | PbS(400) | aware | 7     fit   0.8 s | elapsed 0:00:26 | part ETA 0:01:20
+[19:25:03] study6  250/900  S1 hump | PbS(400) | aware | 8           fit   1.1 s | elapsed 0:00:30 | part ETA 0:01:18
+[19:25:06] study6  275/900  S0 clean | PbS(400) | aware | 9          fit   0.8 s | elapsed 0:00:33 | part ETA 0:01:15
+[19:25:09] study6  300/900  S5 combined | PbS(400) | single | 9      fit   0.7 s | elapsed 0:00:35 | part ETA 0:01:11
+[19:25:12] study6  325/900  S5 combined | ZnO(101) | single | 10     fit   0.4 s | elapsed 0:00:38 | part ETA 0:01:08
+[19:25:14] study6  350/900  S4 asymmetry | ZnO(002) | single | 11    fit   0.7 s | elapsed 0:00:41 | part ETA 0:01:05
+[19:25:17] study6  375/900  S2 instrument | PbS(400) | single | 12   fit   0.7 s | elapsed 0:00:43 | part ETA 0:01:01
+[19:25:20] study6  400/900  S2 instrument | ZnO(101) | single | 13   fit   0.5 s | elapsed 0:00:46 | part ETA 0:00:58
+[19:25:22] study6  425/900  S0 clean | PbS(400) | aware | 14         fit   0.7 s | elapsed 0:00:48 | part ETA 0:00:54
+[19:25:25] study6  450/900  S5 combined | PbS(400) | single | 14     fit   0.7 s | elapsed 0:00:51 | part ETA 0:00:51
+[19:25:27] study6  475/900  S4 asymmetry | PbS(400) | aware | 15     fit   0.5 s | elapsed 0:00:54 | part ETA 0:00:48
+[19:25:30] study6  500/900  S4 asymmetry | ZnO(002) | single | 16    fit   0.7 s | elapsed 0:00:56 | part ETA 0:00:45
+[19:25:33] study6  525/900  S2 instrument | PbS(400) | single | 17   fit   0.7 s | elapsed 0:00:59 | part ETA 0:00:42
+[19:25:35] study6  550/900  S2 instrument | ZnO(002) | single | 18   fit   0.6 s | elapsed 0:01:02 | part ETA 0:00:39
+[19:25:38] study6  575/900  S0 clean | PbS(400) | aware | 19         fit   0.8 s | elapsed 0:01:04 | part ETA 0:00:36
+[19:25:41] study6  600/900  S5 combined | PbS(400) | aware | 19      fit   0.6 s | elapsed 0:01:07 | part ETA 0:00:33
+[19:25:43] study6  625/900  S4 asymmetry | PbS(400) | aware | 20     fit   0.7 s | elapsed 0:01:10 | part ETA 0:00:30
+[19:25:46] study6  650/900  S3 anisotropy | PbS(400) | single | 21   fit   0.7 s | elapsed 0:01:12 | part ETA 0:00:28
+[19:25:49] study6  675/900  S3 anisotropy | ZnO(002) | single | 22   fit   0.5 s | elapsed 0:01:15 | part ETA 0:00:25
+[19:25:52] study6  700/900  S2 instrument | ZnO(002) | single | 23   fit   0.7 s | elapsed 0:01:18 | part ETA 0:00:22
+[19:25:54] study6  725/900  S0 clean | PbS(400) | aware | 24         fit   0.7 s | elapsed 0:01:21 | part ETA 0:00:19
+[19:25:58] study6  750/900  S5 combined | PbS(400) | aware | 24      fit   0.8 s | elapsed 0:01:24 | part ETA 0:00:16
+[19:26:01] study6  775/900  S4 asymmetry | PbS(400) | aware | 25     fit   0.8 s | elapsed 0:01:27 | part ETA 0:00:14
+[19:26:03] study6  800/900  S3 anisotropy | PbS(400) | aware | 26    fit   0.7 s | elapsed 0:01:30 | part ETA 0:00:11
+[19:26:07] study6  825/900  S2 instrument | PbS(400) | aware | 27    fit   0.8 s | elapsed 0:01:33 | part ETA 0:00:08
+[19:26:09] study6  850/900  S1 hump | PbS(400) | aware | 28          fit   0.8 s | elapsed 0:01:36 | part ETA 0:00:05
+[19:26:12] study6  875/900  S0 clean | PbS(400) | aware | 29         fit   0.8 s | elapsed 0:01:39 | part ETA 0:00:02
+[19:26:15] study6  900/900  S5 combined | PbS(400) | aware | 29      fit   0.7 s | elapsed 0:01:42 | part ETA 0:00:00
+--- study6 complete at 2026-10-08 19:26
+  git: committed (Study 6: study6 complete (900 rows))
+ALL DONE in 0:01:43. Next: python examples/analyze_extra.py
