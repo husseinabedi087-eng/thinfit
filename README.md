@@ -17,7 +17,10 @@ thinfit/
   synth.py        synthetic data with known ground truth (PbS/ZnO reference cards)
   optimizers.py   MS-TRF, DE, PSO, GWO, CMA-ES, hybrids; identical evaluation budget
   metrics.py      Δχ² to best-known minimum, parameter recovery, Scherrer size
+  scherrer.py     single-window peak model + Scherrer size (study 6)
+  semireal.py     measured-pattern overlaps: rebin, shift, thinning, Caglioti widths (study 8)
 tests/            unit tests (pytest)
+data/rruff/       RRUFF raw powder profiles (zincite R050419, galena R070325) + README
 examples/
   pilot.py        the five pilot studies -> results/*.csv
   figures.py      pilot figures -> figures/*.png
@@ -26,6 +29,9 @@ examples/
   full_study.py   full study, crash-safe and resumable -> results/full/*.csv
   calibrate_threshold.py  Monte Carlo misfit thresholds -> results/full/thresholds.json
   analyze_full.py statistics, figures and README section for the full study
+  extra_studies.py   studies 6-8, crash-safe and resumable -> results/full/study6-8.csv
+  analyze_extra.py   tables, tests and fig8-fig10 for studies 6-8
+  rruff_fetch.py     fetch single members of the RRUFF bulk archives (HTTP range requests)
 run_full_study.ps1  launcher for the full study (Windows PowerShell)
 ```
 
@@ -175,6 +181,31 @@ Findings, key numbers and all tables: [`results/full/SUMMARY.md`](results/full/S
 Tables only: [`results/full/analysis/report.md`](results/full/analysis/report.md); figures: `figures/full/`; run environment: `results/full/environment.txt`.
 <!-- FULL-STUDY:END -->
 
+## Additional studies 6–8 (30 seeds)
+
+Key numbers, what changed relative to the main findings, caveats and all tables:
+[`results/full/SUMMARY_additional.md`](results/full/SUMMARY_additional.md). Figures:
+`figures/full/fig8`–`fig10`.
+
+* **Study 6, single-peak Scherrer baseline** on the study-4 datasets: ZnO(002), ZnO(101),
+  PbS(200) and PbS(400) (alone and with ZnO(103)). Uncorrected and instrument-corrected
+  widths are compared with the study-4 WH fits. For isolated reflections the whole Scherrer
+  error (−31 to −57 %) comes from ignoring microstrain (by construction). Overlap adds
+  −19 to −21 % for PbS(400) fitted alone.
+* **Study 7, further Tauc conventions:** T2 fixed range (20–70 %) and T3 segmented with
+  baseline, our own implementations inspired by Suram et al. (2016) and Makula et al.
+  (2018). They cut the tangent's Eg scatter but keep biases of −14 to +28 meV. The joint fit
+  is better in all 54 comparisons.
+* **Study 8, semi-real overlap** from RRUFF raw profiles (`data/rruff/README.md`):
+  free-pair recovery is 0/30, 3/30 and 23/30 at 0.5, 1 and 2 FWHM. A Caglioti width
+  constraint from galena's other reflections mispredicts PbS(400) by +35.6 % and makes the
+  fit worse.
+
+```powershell
+.venv\Scripts\python.exe examples\extra_studies.py --only study6,study7,study8
+.venv\Scripts\python.exe examples\analyze_extra.py
+```
+
 ## Known limitations
 
 * Studies 4–5 cover a first set of misspecifications. No remedy exists yet for
@@ -192,10 +223,13 @@ Tables only: [`results/full/analysis/report.md`](results/full/analysis/report.md
 * Results are not bit-for-bit portable across environments (pilot study 2 vs study 4,
   seed 0). Package versions are recorded with every run; the reached-minimum criterion
   uses MS-TRF as the reference optimizer.
-* The conventional Tauc baseline is one convention (tangent at maximum slope,
-  17-point window). It is undefined for m = 2 (study 5, E4). The paper should include
-  several conventions, including a hand-chosen wide linear range.
-* All data are synthetic; no real PbS/ZnO patterns or spectra have been fitted yet.
+* Three tangent conventions are compared (study 7). T2 and T3 are our own implementations
+  inspired by published procedures, not reproductions. None handles m = 2 well.
+* Except for the semi-real overlap (study 8, two RRUFF mineral patterns), all data are
+  synthetic. No real PbS/ZnO thin-film patterns or spectra have been fitted yet. In study 8
+  the galena widths depend on hkl, so a smooth width-vs-angle constraint mispredicts them.
+* The misfit test does not detect real profile-shape errors at a few hundred counts
+  (study 8: 0/180 best pair fits flagged).
 
 ## Status and next steps (handover)
 
@@ -212,12 +246,15 @@ run of 7 h 16 min. Results are in `results/full/`, with findings, key numbers an
 in [`results/full/SUMMARY.md`](results/full/SUMMARY.md) and figures in `figures/full/`.
 The misfit thresholds are Monte Carlo 99th percentiles on 2,000 clean patterns
 (`examples/calibrate_threshold.py`).
+**Additional studies 6–8 are done** (Scherrer baseline, Tauc conventions, semi-real RRUFF
+overlap): [`results/full/SUMMARY_additional.md`](results/full/SUMMARY_additional.md),
+figures 8–10. 40 tests pass.
 
 Next:
 1. Decide on remedies for asymmetry (e.g. split pseudo-Voigt with a 2θ-dependent
    asymmetry parameter) and interference fringes, or report them as known biases.
-2. More conventional Tauc baselines (the max-slope tangent is undefined for m = 2).
-3. Real data: XRD and UV-Vis raw files of the PbS/ZnO samples.
+2. Real data: XRD and UV-Vis raw files of the PbS/ZnO samples. Check the width constraint
+   on each phase before using it (study 8).
 
 ### Running the full study
 
