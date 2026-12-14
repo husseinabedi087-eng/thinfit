@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+paper_package/
+paper_package.zip
+paper_package_v2/paper_package_v2/

@@ -25,7 +25,7 @@ import full_study as fs  # noqa: E402  (CsvAppender, load_done, Tee, hms, git_co
 import numpy as np  # noqa: E402
 from multiprocessing import Pool  # noqa: E402
 
-from thinfit import synth, run  # noqa: E402
+from thinfit import synth, run, stream_seeds  # noqa: E402
 from thinfit.profiles import caglioti_fwhm  # noqa: E402
 from thinfit.metrics import scherrer_size_nm  # noqa: E402
 from thinfit.scherrer import window_model, scherrer_size  # noqa: E402
@@ -39,10 +39,11 @@ STUDY6_BUDGET = 3000
 STUDY6_HALF_WINDOW = 0.8
 
 
-def fit_study6(scen, seed, peak, variant, budget=STUDY6_BUDGET):
+def fit_study6(scen, seed, peak, variant, budget=STUDY6_BUDGET, independent_streams=True, details=None):
     """One reflection of one study-4 dataset, fitted alone (or with its neighbour), Scherrer size."""
     distort, _ = pilot.STUDY4[scen]
-    data = synth.distorted_pattern(seed=seed, **distort)
+    data_seed, opt_seed = stream_seeds(seed, independent_streams)
+    data = synth.distorted_pattern(seed=data_seed, **distort)
     inst = distort.get("instrument")
     labels = [peak] + (["ZnO(103)"] if variant == "aware" else [])
     idx = [data["labels"].index(lab) for lab in labels]
@@ -51,7 +52,8 @@ def fit_study6(scen, seed, peak, variant, budget=STUDY6_BUDGET):
     card = float(np.mean(data["windows"][i]))  # windows are card position +- 0.3 deg
     model = window_model(data["x"], data["y"], windows, card, half_window=STUDY6_HALF_WINDOW,
                          objective_type=OBJECTIVE, labels=labels)
-    res = run("MS-TRF", model, budget, seed=seed)
+    res = run("MS-TRF", model, budget, seed=opt_seed)
+    pilot.fit_details(details, res, model, budget)
     x0, h, w, eta = model.peak_params(res.x)[0]
     w_inst = float(caglioti_fwhm(x0, *inst)) if inst else 0.0
     d_true = (data["d_c_axis"] if data["is_00l"][i] and data["d_c_axis"] else
@@ -66,14 +68,14 @@ def fit_study6(scen, seed, peak, variant, budget=STUDY6_BUDGET):
                 D_true=d_true, D_a=d_a, D_b=d_b,
                 D_a_err_pct=(d_a - d_true) / d_true * 100, D_b_err_pct=(d_b - d_true) / d_true * 100,
                 D_strain_only=d_strain, D_strain_only_err_pct=(d_strain - d_true) / d_true * 100,
-                dev=res.f, dev_red=chi2_red, dev_pvalue=pval, evals=res.evals,
+                dev=res.f, dev_red=chi2_red, dev_pvalue=pval, evals=res.evals, evals_used=res.evals,
                 seconds=round(res.seconds, 2))
 
 
 STUDY6_COLUMNS = ["scenario", "seed", "peak", "variant", "n_points", "dim", "x0_fit", "x0_true",
                   "fwhm_fit", "fwhm_true_sample", "fwhm_inst", "eta_fit", "D_true", "D_a", "D_b",
                   "D_a_err_pct", "D_b_err_pct", "D_strain_only", "D_strain_only_err_pct", "dev",
-                  "dev_red", "dev_pvalue", "evals", "seconds"]
+                  "dev_red", "dev_pvalue", "evals", "evals_used", "seconds"]
 
 
 # ---------------------------------------------------------------- study 7: Tauc conventions
@@ -170,7 +172,7 @@ def study8_reference():
     return ref
 
 
-def study8_data(sep_factor, rep):
+def study8_data(sep_factor, rep, data_seed=None):
     """Semi-real overlap: galena shifted by whole 0.01 deg steps, one pattern thinned, counts added,
     then rebinned to 0.02 deg. Returns x, y (window +-2 deg around the pair), true positions, info."""
     from thinfit.semireal import shift_counts, binomial_thin, rebin_sum
@@ -181,7 +183,7 @@ def study8_data(sep_factor, rep):
     steps = int(round(((z["target"]["x0"] - sep) - g["target"]["x0"]) / 0.01))
     xs, yg = shift_counts(g["x_raw"], g["y_raw"], steps)
     yz = z["y_raw"][np.isin(np.round(z["x_raw"], 4), np.round(xs, 4))]
-    rng = np.random.default_rng(rep)
+    rng = np.random.default_rng(rep if data_seed is None else data_seed)
     which, p = ref["thin"]
     if which == "zincite":
         yz = binomial_thin(yz, p, rng)
@@ -195,11 +197,13 @@ def study8_data(sep_factor, rep):
     return x[sel], y[sel], (pos_g, pos_z), dict(steps=steps, sep_deg=pos_z - pos_g, thin=which, p=p)
 
 
-def fit_study8(sep_factor, rep, model_type, method, budget=STUDY8_BUDGET):
+def fit_study8(sep_factor, rep, model_type, method, budget=STUDY8_BUDGET, independent_streams=True,
+               details=None):
     from thinfit.xrd import XRDModel
     from thinfit.semireal import CagliotiPairModel
     ref = study8_reference()
-    x, y, (pg, pz), info = study8_data(sep_factor, rep)
+    data_seed, opt_seed = stream_seeds(rep, independent_streams)
+    x, y, (pg, pz), info = study8_data(sep_factor, rep, data_seed)
     windows = [(pg - 0.3, pg + 0.3), (pz - 0.3, pz + 0.3)]
     labels = ["PbS(400)", "ZnO(103)"]
     if model_type == "free pair":
@@ -207,7 +211,8 @@ def fit_study8(sep_factor, rep, model_type, method, budget=STUDY8_BUDGET):
     else:
         model = CagliotiPairModel(x, y, windows, bg_order=2, objective_type=OBJECTIVE, labels=labels,
                                   caglioti=[ref["galena"]["caglioti"], ref["zincite"]["caglioti"]])
-    res = run(method, model, budget, seed=rep)
+    res = run(method, model, budget, seed=opt_seed)
+    pilot.fit_details(details, res, model, budget)
     pk = model.peak_params(res.x)
     # match fitted peaks to the truth in 2-theta order, as study 1 does (metrics.xrd_recovery):
     # PbS(400) is the low-angle peak; a swap of the two labels is recorded, not counted as an error
@@ -225,20 +230,21 @@ def fit_study8(sep_factor, rep, model_type, method, budget=STUDY8_BUDGET):
                 ZnO_fwhm_fit=pk[1, 2], ZnO_fwhm_ref=wz, ZnO_fwhm_err_pct=err_z * 100,
                 PbS_pos_err_deg=perr_g, ZnO_pos_err_deg=perr_z, PbS_eta=pk[0, 3], ZnO_eta=pk[1, 3],
                 recovered=bool(abs(err_g) < 0.05 and abs(err_z) < 0.05 and perr_g < 0.02 and perr_z < 0.02),
-                labels_swapped=swapped, thinned=info["thin"], thin_p=info["p"], evals=res.evals,
+                labels_swapped=swapped, thinned=info["thin"], thin_p=info["p"], evals=res.evals, evals_used=res.evals,
                 seconds=round(res.seconds, 2))
 
 
 STUDY8_COLUMNS = ["sep_factor", "sep_deg", "shift_steps", "rep", "model", "method", "n_points", "dim", "dev",
                   "dev_red", "dev_pvalue", "PbS_fwhm_fit", "PbS_fwhm_ref", "PbS_fwhm_err_pct", "ZnO_fwhm_fit",
                   "ZnO_fwhm_ref", "ZnO_fwhm_err_pct", "PbS_pos_err_deg", "ZnO_pos_err_deg", "PbS_eta",
-                  "ZnO_eta", "recovered", "labels_swapped", "thinned", "thin_p", "evals", "seconds"]
+                  "ZnO_eta", "recovered", "labels_swapped", "thinned", "thin_p", "evals", "evals_used",
+                  "seconds"]
 
 
 def build_parts(seeds):
     parts = [fs._part("study6", "study6", STUDY6_BUDGET, ["scenario", "peak", "variant", "seed"],
                       STUDY6_COLUMNS + fs.TAIL,
-                      [((sc, pk, var, k), "fit_study6", (sc, k, pk, var), 0.3)
+                      [((sc, pk, var, k), "fit_study6", (sc, k, pk, var, STUDY6_BUDGET, False), 0.3)
                        for k in seeds for sc in pilot.STUDY4 for pk, var in STUDY6_PEAKS]),
              fs._part("study7", "study7", 0, ["source", "condition", "convention", "m", "seed"],
                       STUDY7_COLUMNS + fs.TAIL,
@@ -247,7 +253,7 @@ def build_parts(seeds):
                        for m in ms for conv in CONVENTIONS]),
              fs._part("study8", "study8", STUDY8_BUDGET, ["sep_factor", "model", "method", "rep"],
                       STUDY8_COLUMNS + fs.TAIL,
-                      [((s, mod, meth, k), "fit_study8", (s, k, mod, meth), 3.0)
+                      [((s, mod, meth, k), "fit_study8", (s, k, mod, meth, STUDY8_BUDGET, False), 3.0)
                        for k in seeds for s in STUDY8_SEPARATIONS for mod in STUDY8_MODELS
                        for meth in STUDY8_METHODS])]
     return parts

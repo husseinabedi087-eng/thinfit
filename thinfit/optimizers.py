@@ -25,6 +25,8 @@ class Problem:
         self.best_f = np.inf
         self.best_u = None
         self.history = []  # (evals, best_f) whenever best improves
+        # bookkeeping only (no random draws, no evaluations): restarts and CMA-ES populations
+        self.info = {"ms_trf_restarts": 0, "trf_runs": 0, "cma_popsizes": []}
 
     def decode(self, u):
         return self.lo + np.clip(u, 0.0, 1.0) * (self.hi - self.lo)
@@ -66,6 +68,22 @@ class Result:
     evals: int
     seconds: float
     history: list = field(repr=False)
+    info: dict = field(default_factory=dict, repr=False)  # restarts, CMA-ES populations
+
+
+def stream_seeds(k, independent_streams=True):
+    """(data seed, optimizer seed) for replicate k.
+
+    independent_streams=True: the two children of np.random.SeedSequence(k).spawn(2)
+    (child 0 = data, child 1 = optimizer), so the data and the optimizer draw from
+    independent streams. False: both are the integer k, the original behaviour, in which
+    np.random.default_rng(k) gives the data and the optimizer the *same* stream (the first
+    optimizer draws then equal the first data draws). Kept to reproduce earlier results.
+    """
+    if independent_streams:
+        data, opt = np.random.SeedSequence(int(k)).spawn(2)
+        return data, opt
+    return int(k), int(k)
 
 
 def _run(name, algo, model, max_evals, seed, **kw):
@@ -77,17 +95,19 @@ def _run(name, algo, model, max_evals, seed, **kw):
     except BudgetExhausted:
         pass
     return Result(name, prob.decode(prob.best_u), prob.best_f, prob.evals,
-                  time.perf_counter() - t0, prob.history)
+                  time.perf_counter() - t0, prob.history, prob.info)
 
 
 # ----------------------------------------------------------------- local
 def _trf_from(prob, u0):
+    prob.info["trf_runs"] += 1
     least_squares(prob.r, u0, bounds=(0.0, 1.0), method="trf", x_scale="jac",
                   max_nfev=prob.max_evals, ftol=1e-12, xtol=1e-12, gtol=1e-12)
 
 
 def _multistart_trf(prob, rng):
     while True:
+        prob.info["ms_trf_restarts"] += 1  # counts every start, incl. the last one cut by the budget
         _trf_from(prob, rng.random(prob.dim))
 
 
@@ -161,6 +181,7 @@ def _cmaes(prob, rng, sigma0=0.3, popsize=None):
         opts["popsize"] = popsize
     while True:  # restart with doubled population (IPOP) until the budget is spent
         es = cma.CMAEvolutionStrategy(rng.random(prob.dim), sigma0, opts)
+        prob.info["cma_popsizes"].append(int(es.popsize))  # one entry per (re)start
         while not es.stop():
             sols = es.ask()
             es.tell(sols, [prob.f(s) for s in sols])
@@ -190,7 +211,12 @@ ALGORITHMS = {
 
 
 def run(method, model, max_evals, seed=0, **kw):
-    """Run `method` ("DE", "PSO", ... or "DE+TRF" for the hybrid) on `model`."""
+    """Run `method` ("DE", "PSO", ... or "DE+TRF" for the hybrid) on `model`.
+
+    seed: an int or a np.random.SeedSequence (e.g. the optimizer child of stream_seeds).
+    Result.info holds the MS-TRF restart count, the number of TRF runs and the CMA-ES
+    population size of each (re)start; Result.evals is the number of evaluations used.
+    """
     if method.endswith("+TRF"):
         base = ALGORITHMS[method[:-4]]
         return _run(method, _hybrid, model, max_evals, seed, global_algo=base, **kw)
