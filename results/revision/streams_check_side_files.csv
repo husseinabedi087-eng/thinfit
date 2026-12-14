@@ -1,0 +1,7 @@
+study,condition,"MS-TRF restarts median [min, max]",MS-TRF evals per restart (median),"CMA-ES+TRF evals_used median [min, max]",CMA-ES+TRF budget used (median %),CMA-ES+TRF IPOP restarts (median),CMA-ES IPOP restarts median [max]; largest pop.
+study1,0.5,"25 [5, 40]",600,"12036 [12021, 12459]",80.2,1,2 [2]; 22
+study1,1.0,"32 [5, 46]",469,"12023 [12020, 12543]",80.2,1,2 [2]; 22
+study1,2.0,"42 [28, 53]",361,"12021 [12020, 12382]",80.1,2,2 [3]; 44
+study2_30k,free,"12 [7, 16]",2500,"25116 [24600, 25682]",83.7,1,1 [1]; 16
+study2_30k,shared_eta,"19 [13, 22]",1579,"24480 [24192, 29328]",81.6,1,1 [1]; 15
+study2_30k,wh,"21 [16, 25]",1429,"24495 [24115, 26394]",81.7,1,1 [1]; 14
