@@ -19,13 +19,13 @@ FULL_STUDY1 = os.path.join(ROOT, "results", "full", "study1.csv")
 @pytest.mark.skipif(not os.path.exists(FULL_STUDY1), reason="results/full/study1.csv not present")
 @pytest.mark.parametrize("method", pilot.XRD_METHODS)
 def test_legacy_streams_reproduce_full_study1_seed0(method):
-    """independent_streams=False reproduces the stored study-1 row (separation 1 FWHM, seed 0) exactly."""
+    """Shared stream + legacy methods reproduce the stored study-1 row (1 FWHM, seed 0) exactly."""
     with open(FULL_STUDY1, newline="", encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh)
                 if r["seed"] == "0" and r["separation_fwhm"] == "1.0" and r["method"] == method]
     assert len(rows) == 1
     old = rows[0]
-    new = pilot.fit_study1(1.0, 0, method, 15000, "deviance", independent_streams=False)
+    new = pilot.fit_study1(1.0, 0, method, 15000, "deviance", independent_streams=False, legacy_methods=True)
     for col in ("chi2", "chi2_true", "chi2_red", "max_fwhm_rel_err", "max_pos_err_deg",
                 "PbS(400)_fwhm_rel_err", "ZnO(103)_fwhm_rel_err"):
         assert new[col] == float(old[col]), col  # exact, not approximate
@@ -83,14 +83,15 @@ def test_details_record(method):
         p = details["cma_popsizes"]
         assert details["cma_restarts"] == len(p) >= 1
         assert all(b == 2 * a for a, b in zip(p[:-1], p[1:]))  # IPOP doubling
-    if method == "CMA-ES+TRF":
-        assert details["trf_runs"] == 1
+    if method == "CMA-ES+TRF":  # one TRF from the CMA-ES best, then TRF restarts until the budget is spent
+        assert details["trf_runs"] == 1 + details["ms_trf_restarts"] and details["evals_used"] == 3000
     if method == "DE":
         assert details["ms_trf_restarts"] == 0 and details["cma_restarts"] == 0
 
 
-def test_hybrid_reports_evals_used_below_budget():
-    row = pilot.fit_study1(1.0, 0, "CMA-ES+TRF", 15000, "deviance", independent_streams=False)
+def test_legacy_hybrid_reports_evals_used_below_budget():
+    row = pilot.fit_study1(1.0, 0, "CMA-ES+TRF", 15000, "deviance", independent_streams=False,
+                           legacy_methods=True)
     assert row["evals_used"] == row["evals"] < 15000  # stops when its single TRF run converges
 
 

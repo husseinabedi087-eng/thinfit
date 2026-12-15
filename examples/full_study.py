@@ -58,7 +58,7 @@ def build_parts(seeds, objective, scale):
 
     parts = []
     bud = b(30000)
-    t = [((sc, ft, m, k), "fit_study4", (sc, ft, k, bud, m, objective, False), cost("study4", bud))
+    t = [((sc, ft, m, k), "fit_study4", (sc, ft, k, bud, m, objective, False, True), cost("study4", bud))
          for k in seeds for sc, (_, fits) in pilot.STUDY4.items() for ft in fits for m in STUDY4_METHODS]
     parts.append(_part("study4", "study4", bud, ["scenario", "fit_type", "method", "seed"],
                        ["scenario", "fit_type", "method", "seed", "dim", "chi2", "chi2_red",
@@ -69,7 +69,7 @@ def build_parts(seeds, objective, scale):
                        + [f"{lab}_{q}" for lab in ("PbS(400)", "ZnO(103)")
                           for q in ("fwhm_fit", "fwhm_true", "fwhm_rel_err")] + TAIL, t))
     bud = b(8000)
-    t = [((sc, ft, k), "fit_study5", (sc, k, ft, bud, False),
+    t = [((sc, ft, k), "fit_study5", (sc, k, ft, bud, False, True),
           cost("study5", bud, cheap=ft.startswith("tangent")))
          for k in seeds for sc in pilot.STUDY5 for ft in pilot.study5_fit_types(sc)]
     parts.append(_part("study5", "study5", bud, ["scenario", "fit_type", "seed"],
@@ -77,12 +77,12 @@ def build_parts(seeds, objective, scale):
                         "eu_true", "eu_err_pct", "fit_m", "dim", "chi2", "chi2_red", "chi2_pvalue",
                         "bic", "evals", "evals_used", "seconds"] + TAIL, t))
     bud = b(15000)
-    t = [((s, m, k), "fit_study1", (s, k, m, bud, objective, False), cost("study1", bud))
+    t = [((s, m, k), "fit_study1", (s, k, m, bud, objective, False, True), cost("study1", bud))
          for k in seeds for s in SEPARATIONS for m in pilot.XRD_METHODS]
     parts.append(_part("study1", "study1", bud, ["separation_fwhm", "method", "seed"],
                        ["separation_fwhm", "seed", "method"] + XRD_COMMON + TAIL, t))
     bud = b(5000)
-    t = [((eu, m, k), "fit_study3", (eu, k, m, bud, False),
+    t = [((eu, m, k), "fit_study3", (eu, k, m, bud, False, True),
           cost("study3", bud, cheap=m == pilot.TANGENT))
          for k in seeds for eu in URBACH for m in [pilot.TANGENT] + pilot.EDGE_METHODS]
     parts.append(_part("study3", "study3", bud, ["eu_true", "method", "seed"],
@@ -90,7 +90,7 @@ def build_parts(seeds, objective, scale):
                         "evals_used", "seconds"] + TAIL, t))
     for label, nominal in (("30k", 30000), ("10k", 10000), ("60k", 60000)):
         bud = b(nominal)
-        t = [((wm, m, k), "fit_study2", (wm, k, m, bud, objective, False), cost("study2", bud))
+        t = [((wm, m, k), "fit_study2", (wm, k, m, bud, objective, False, True), cost("study2", bud))
              for k in seeds for wm in WIDTH_MODELS for m in pilot.XRD_METHODS]
         parts.append(_part(f"study2_{label}", "study2", bud, ["width_model", "method", "seed"],
                            ["width_model", "dim", "seed", "method"]

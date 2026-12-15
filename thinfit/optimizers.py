@@ -26,7 +26,7 @@ class Problem:
         self.best_u = None
         self.history = []  # (evals, best_f) whenever best improves
         # bookkeeping only (no random draws, no evaluations): restarts and CMA-ES populations
-        self.info = {"ms_trf_restarts": 0, "trf_runs": 0, "cma_popsizes": []}
+        self.info = {"ms_trf_restarts": 0, "trf_runs": 0, "cma_popsizes": [], "cma_seeds": []}
 
     def decode(self, u):
         return self.lo + np.clip(u, 0.0, 1.0) * (self.hi - self.lo)
@@ -173,23 +173,44 @@ def _gwo(prob, rng, pack=30, iters_hint=None):
         t += 1
 
 
-def _cmaes(prob, rng, sigma0=0.3, popsize=None):
+def _cmaes(prob, rng, sigma0=0.3, popsize=None, legacy=False):
+    """IPOP-CMA-ES (pycma) on the unit cube until the budget is spent.
+
+    Each (re)start uses a uniform x0 from `rng` and doubles the population. pycma's own seed:
+    legacy=True reuses the first seed for every restart (the original behaviour, kept to
+    reproduce results/full); legacy=False draws a fresh seed from `rng` for every restart
+    (the first draw is unchanged, so the first CMA-ES run is identical in both modes).
+    """
     import cma
     opts = {"bounds": [0.0, 1.0], "seed": int(rng.integers(1, 2**31 - 1)),
             "verbose": -9, "maxfevals": prob.max_evals, "tolfun": 1e-14, "tolx": 1e-14}
     if popsize:
         opts["popsize"] = popsize
+    first = True
     while True:  # restart with doubled population (IPOP) until the budget is spent
+        if not first and not legacy:
+            opts["seed"] = int(rng.integers(1, 2**31 - 1))
+        first = False
         es = cma.CMAEvolutionStrategy(rng.random(prob.dim), sigma0, opts)
         prob.info["cma_popsizes"].append(int(es.popsize))  # one entry per (re)start
+        prob.info["cma_seeds"].append(int(opts["seed"]))
         while not es.stop():
             sols = es.ask()
             es.tell(sols, [prob.f(s) for s in sols])
         opts["popsize"] = 2 * es.popsize
 
 
-def _hybrid(prob, rng, global_algo, global_share=0.8, **kw):
-    """Global search on part of the budget, then bounded TRF from the best point."""
+def _hybrid(prob, rng, global_algo, global_share=0.8, legacy=False, **kw):
+    """Global search on part of the budget, then bounded TRF from the best point.
+
+    legacy=False: when that TRF run converges, the remaining budget goes to further TRF
+    restarts from uniform random points (as in MS-TRF), so the method uses exactly its
+    budget; the best point over everything is returned. legacy=True: stop after the first
+    TRF run (the original behaviour, kept to reproduce results/full), which usually leaves
+    part of the budget unused.
+    """
+    if global_algo is _cmaes:
+        kw["legacy"] = legacy
     full = prob.max_evals
     prob.max_evals = int(global_share * full)
     try:
@@ -198,6 +219,8 @@ def _hybrid(prob, rng, global_algo, global_share=0.8, **kw):
         pass
     prob.max_evals = full
     _trf_from(prob, prob.best_u)
+    if not legacy:
+        _multistart_trf(prob, rng)  # runs until BudgetExhausted; counted as ms_trf_restarts
 
 
 ALGORITHMS = {
@@ -210,14 +233,20 @@ ALGORITHMS = {
 }
 
 
-def run(method, model, max_evals, seed=0, **kw):
+def run(method, model, max_evals, seed=0, legacy=False, **kw):
     """Run `method` ("DE", "PSO", ... or "DE+TRF" for the hybrid) on `model`.
 
     seed: an int or a np.random.SeedSequence (e.g. the optimizer child of stream_seeds).
-    Result.info holds the MS-TRF restart count, the number of TRF runs and the CMA-ES
-    population size of each (re)start; Result.evals is the number of evaluations used.
+    legacy: True reproduces the original hybrids (stop after the first TRF run) and CMA-ES
+    (one pycma seed for all IPOP restarts), as used for results/full; it has no effect on
+    MS-TRF, DE, PSO or GWO.
+    Result.info holds the MS-TRF restart count (for a non-legacy hybrid: the TRF restarts
+    after the first local run), the number of TRF runs, and the CMA-ES population size and
+    pycma seed of each (re)start; Result.evals is the number of evaluations used.
     """
     if method.endswith("+TRF"):
         base = ALGORITHMS[method[:-4]]
-        return _run(method, _hybrid, model, max_evals, seed, global_algo=base, **kw)
+        return _run(method, _hybrid, model, max_evals, seed, global_algo=base, legacy=legacy, **kw)
+    if ALGORITHMS[method] is _cmaes:
+        kw["legacy"] = legacy
     return _run(method, ALGORITHMS[method], model, max_evals, seed, **kw)

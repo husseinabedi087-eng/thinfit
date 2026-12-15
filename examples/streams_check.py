@@ -1,6 +1,7 @@
-"""Old (results/full, shared data/optimizer stream) vs new (results/revision, independent
-streams) for study 1 and study 2 at 30k. Writes results/revision/streams_check_tables.md and
-streams_check_*.csv. Read-only for results/full.
+"""Old (results/full, shared data/optimizer stream) vs new (results/revision/streams_only,
+independent streams, original methods) for study 1 and study 2 at 30k. Writes
+results/revision/streams_only/streams_check_tables.md and streams_check_*.csv. Read-only for
+results/full.
 
 Reached minimum: delta <= 1 against the best objective any method reached on the same dataset.
   * "30k-only" reference: best over the six methods at 30k (the only definition the new run
@@ -23,7 +24,7 @@ sys.path.insert(0, HERE)
 import details_io  # noqa: E402
 from analyze_full import add_best_known, method_tests, holm, fmt, METHODS, CHI2_TIE  # noqa: E402
 
-FULL, REV = os.path.join(ROOT, "results", "full"), os.path.join(ROOT, "results", "revision")
+FULL, REV = os.path.join(ROOT, "results", "full"), os.path.join(ROOT, "results", "revision", "streams_only")
 OUT = os.path.join(REV, "streams_check_tables.md")
 
 
