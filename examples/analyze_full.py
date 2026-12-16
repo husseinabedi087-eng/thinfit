@@ -406,6 +406,7 @@ def main():
     # figures, all from the full-study data
     figures.RES, figures.FIG = dst, os.path.abspath(a.figures)
     figures.OBJECTIVE = thr["study4"]["objective"]
+    figures.INDEPENDENT_STREAMS = bool(thr.get("independent_streams", False))  # fig1 example data
     figures.THRESHOLD4, figures.THRESHOLDS5 = thr4, thr5
     figures.fig_overlap_example()
     for fn in (figures.fig_study1, figures.fig_study3, figures.fig_study2, figures.fig_study4,

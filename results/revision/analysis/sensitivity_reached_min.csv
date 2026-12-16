@@ -1,0 +1,73 @@
+study,condition,method,abs 1,abs 2,abs 5,abs 10,rel 1e-4
+study1,sep 0.5,MS-TRF,29.0,30.0,30.0,30.0,29.0
+study1,sep 0.5,CMA-ES+TRF,29.0,29.0,30.0,30.0,21.0
+study1,sep 0.5,CMA-ES,17.0,19.0,22.0,28.0,13.0
+study1,sep 0.5,DE,2.0,4.0,10.0,15.0,0.0
+study1,sep 0.5,PSO,1.0,2.0,11.0,16.0,1.0
+study1,sep 0.5,GWO,0.0,0.0,0.0,0.0,0.0
+study1,sep 1.0,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study1,sep 1.0,CMA-ES+TRF,29.0,29.0,29.0,30.0,29.0
+study1,sep 1.0,CMA-ES,20.0,21.0,23.0,24.0,19.0
+study1,sep 1.0,DE,0.0,1.0,6.0,12.0,0.0
+study1,sep 1.0,PSO,4.0,4.0,6.0,8.0,3.0
+study1,sep 1.0,GWO,0.0,0.0,0.0,0.0,0.0
+study1,sep 2.0,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study1,sep 2.0,CMA-ES+TRF,30.0,30.0,30.0,30.0,30.0
+study1,sep 2.0,CMA-ES,25.0,25.0,25.0,25.0,25.0
+study1,sep 2.0,DE,1.0,3.0,11.0,18.0,0.0
+study1,sep 2.0,PSO,8.0,8.0,8.0,8.0,8.0
+study1,sep 2.0,GWO,0.0,0.0,0.0,0.0,0.0
+study2_10k,free,MS-TRF,29.0,29.0,29.0,29.0,29.0
+study2_10k,free,CMA-ES+TRF,25.0,25.0,25.0,25.0,25.0
+study2_10k,free,CMA-ES,0.0,0.0,0.0,0.0,0.0
+study2_10k,free,DE,0.0,0.0,0.0,0.0,0.0
+study2_10k,free,PSO,0.0,0.0,0.0,0.0,0.0
+study2_10k,free,GWO,0.0,0.0,0.0,0.0,0.0
+study2_10k,shared_eta,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study2_10k,shared_eta,CMA-ES+TRF,24.0,24.0,24.0,24.0,24.0
+study2_10k,shared_eta,CMA-ES,0.0,0.0,0.0,0.0,0.0
+study2_10k,shared_eta,DE,0.0,0.0,0.0,0.0,0.0
+study2_10k,shared_eta,PSO,0.0,0.0,0.0,0.0,0.0
+study2_10k,shared_eta,GWO,0.0,0.0,0.0,0.0,0.0
+study2_10k,wh,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study2_10k,wh,CMA-ES+TRF,30.0,30.0,30.0,30.0,29.0
+study2_10k,wh,CMA-ES,0.0,0.0,0.0,0.0,0.0
+study2_10k,wh,DE,0.0,0.0,0.0,0.0,0.0
+study2_10k,wh,PSO,0.0,0.0,0.0,0.0,0.0
+study2_10k,wh,GWO,0.0,0.0,0.0,0.0,0.0
+study2_30k,free,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study2_30k,free,CMA-ES+TRF,28.0,28.0,28.0,28.0,28.0
+study2_30k,free,CMA-ES,0.0,0.0,0.0,0.0,0.0
+study2_30k,free,DE,0.0,0.0,0.0,0.0,0.0
+study2_30k,free,PSO,0.0,0.0,0.0,0.0,0.0
+study2_30k,free,GWO,0.0,0.0,0.0,0.0,0.0
+study2_30k,shared_eta,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study2_30k,shared_eta,CMA-ES+TRF,29.0,29.0,29.0,29.0,29.0
+study2_30k,shared_eta,CMA-ES,12.0,12.0,13.0,17.0,10.0
+study2_30k,shared_eta,DE,0.0,0.0,0.0,0.0,0.0
+study2_30k,shared_eta,PSO,0.0,0.0,0.0,0.0,0.0
+study2_30k,shared_eta,GWO,0.0,0.0,0.0,0.0,0.0
+study2_30k,wh,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study2_30k,wh,CMA-ES+TRF,30.0,30.0,30.0,30.0,30.0
+study2_30k,wh,CMA-ES,11.0,11.0,12.0,13.0,10.0
+study2_30k,wh,DE,0.0,0.0,0.0,0.0,0.0
+study2_30k,wh,PSO,0.0,0.0,0.0,0.0,0.0
+study2_30k,wh,GWO,0.0,0.0,0.0,0.0,0.0
+study2_60k,free,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study2_60k,free,CMA-ES+TRF,29.0,29.0,29.0,29.0,29.0
+study2_60k,free,CMA-ES,2.0,9.0,16.0,22.0,0.0
+study2_60k,free,DE,0.0,0.0,0.0,0.0,0.0
+study2_60k,free,PSO,0.0,0.0,0.0,0.0,0.0
+study2_60k,free,GWO,0.0,0.0,0.0,0.0,0.0
+study2_60k,shared_eta,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study2_60k,shared_eta,CMA-ES+TRF,30.0,30.0,30.0,30.0,30.0
+study2_60k,shared_eta,CMA-ES,18.0,18.0,18.0,19.0,18.0
+study2_60k,shared_eta,DE,0.0,0.0,0.0,0.0,0.0
+study2_60k,shared_eta,PSO,0.0,0.0,0.0,0.0,0.0
+study2_60k,shared_eta,GWO,0.0,0.0,0.0,0.0,0.0
+study2_60k,wh,MS-TRF,30.0,30.0,30.0,30.0,30.0
+study2_60k,wh,CMA-ES+TRF,30.0,30.0,30.0,30.0,30.0
+study2_60k,wh,CMA-ES,22.0,22.0,22.0,22.0,22.0
+study2_60k,wh,DE,0.0,0.0,0.0,0.0,0.0
+study2_60k,wh,PSO,0.0,0.0,0.0,0.0,0.0
+study2_60k,wh,GWO,0.0,0.0,0.0,0.0,0.0

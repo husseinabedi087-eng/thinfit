@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from scipy.stats import chi2 as chi2_dist  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from thinfit import synth, run  # noqa: E402
+from thinfit import synth, run, stream_seeds  # noqa: E402
 from thinfit.profiles import pseudo_voigt, ka2_position, KA2_RATIO  # noqa: E402
 
 HERE = os.path.join(os.path.dirname(__file__), "..")
@@ -21,6 +21,7 @@ INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 OBJECTIVE = "neyman"       # XRD objective, for labels and fig1
 THRESHOLD4 = None          # Monte Carlo misfit threshold for study 4 (objective/dof)
 THRESHOLDS5 = None         # {model dim (str): threshold} for study 5 (chi2/dof)
+INDEPENDENT_STREAMS = False  # fig1 example: data/optimizer seeds as in results/revision (True) or results/full
 
 
 def _obj():
@@ -39,8 +40,9 @@ def _component(model, row, x):
 
 
 def fig_overlap_example():
-    model, truth, _ = synth.overlap_pair(separation_fwhm=1.0, seed=0, objective_type=OBJECTIVE)
-    res = run("MS-TRF", model, 15000, seed=0)
+    data_seed, opt_seed = stream_seeds(0, INDEPENDENT_STREAMS)
+    model, truth, _ = synth.overlap_pair(separation_fwhm=1.0, seed=data_seed, objective_type=OBJECTIVE)
+    res = run("MS-TRF", model, 15000, seed=opt_seed)
     x = model.x
     bg = model.simulate(res.x) - sum(_component(model, r, x) for r in model.peak_params(res.x))
     fig, (ax, axr) = plt.subplots(2, 1, figsize=(5.2, 4.4), sharex=True,

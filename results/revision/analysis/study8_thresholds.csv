@@ -1,0 +1,7 @@
+sep_factor,model,n_points,dim,threshold
+0.5,free pair,200,11,1.315688623846483
+0.5,Caglioti-constrained pair,200,9,1.3019117796177242
+1.0,free pair,200,11,1.3260656328525349
+1.0,Caglioti-constrained pair,200,9,1.3121801288436077
+2.0,free pair,200,11,1.318161050266263
+2.0,Caglioti-constrained pair,200,9,1.3043583167556214

@@ -1,0 +1,11 @@
+scenario,fit_type,n,median_chi2_diff_cma_minus_ms,p,p_holm
+S0 clean,naive,30,0.0,1.0,1.0
+S1 hump,naive,30,0.0,1.0,1.0
+S1 hump,remedy,30,0.0,0.31731050786291415,1.0
+S2 instrument,naive,30,0.0,1.0,1.0
+S2 instrument,remedy,30,0.0,1.0,1.0
+S3 anisotropy,naive,30,0.0,0.17971249487899976,1.0
+S3 anisotropy,remedy,30,0.0,0.31731050786291415,1.0
+S4 asymmetry,naive,30,0.0,0.31731050786291415,1.0
+S5 combined,naive,30,0.0,0.06788915486182899,0.6788915486182899
+S5 combined,remedy,30,0.0,1.0,1.0
