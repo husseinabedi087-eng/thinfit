@@ -1,0 +1,22 @@
+{
+  "seed": 2,
+  "objective": "deviance",
+  "objective_fit": 185.6880189888111,
+  "objective_true": 198.90579587013352,
+  "fwhm_rel_err": {
+    "PbS(400)": -0.049300947475167556,
+    "ZnO(103)": 0.04883065978549905
+  },
+  "evals_used": 15000,
+  "selection": "Study 1, 1 FWHM, MS-TRF 15 000 evals: replicate whose worst-peak FWHM error is closest to the median over the seeds (ties: lower seed)",
+  "independent_streams": true,
+  "n_seeds": 30,
+  "median_max_fwhm_rel_err": 0.0491487662897767,
+  "csv_max_fwhm_rel_err": 0.0493009474751675,
+  "runner_up": {
+    "seed": 23,
+    "max_fwhm_rel_err": 0.0489965851043859,
+    "dist_to_median": 0.00015218118539080117
+  },
+  "dist_to_median": 0.00015218118539080117
+}

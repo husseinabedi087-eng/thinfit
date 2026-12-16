@@ -408,7 +408,10 @@ def main():
     figures.OBJECTIVE = thr["study4"]["objective"]
     figures.INDEPENDENT_STREAMS = bool(thr.get("independent_streams", False))  # fig1 example data
     figures.THRESHOLD4, figures.THRESHOLDS5 = thr4, thr5
-    figures.fig_overlap_example()
+    if figures.INDEPENDENT_STREAMS and os.path.exists(os.path.join(src, "study1.csv")):
+        figures.fig1_median_case(os.path.join(src, "study1.csv"))  # revision: median case, not seed 0
+    else:
+        figures.fig_overlap_example()
     for fn in (figures.fig_study1, figures.fig_study3, figures.fig_study2, figures.fig_study4,
                figures.fig_study5, figures.fig_budget_sweep):
         try:

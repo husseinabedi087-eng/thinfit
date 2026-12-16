@@ -22,6 +22,7 @@ OBJECTIVE = "neyman"       # XRD objective, for labels and fig1
 THRESHOLD4 = None          # Monte Carlo misfit threshold for study 4 (objective/dof)
 THRESHOLDS5 = None         # {model dim (str): threshold} for study 5 (chi2/dof)
 INDEPENDENT_STREAMS = False  # fig1 example: data/optimizer seeds as in results/revision (True) or results/full
+FIG1_SEED = 0              # replicate shown in fig1 (fig1_median_case picks the median case)
 
 
 def _obj():
@@ -40,7 +41,8 @@ def _component(model, row, x):
 
 
 def fig_overlap_example():
-    data_seed, opt_seed = stream_seeds(0, INDEPENDENT_STREAMS)
+    """Study 1 at 1 FWHM, replicate FIG1_SEED, MS-TRF at 15 000 evaluations; returns the fit summary."""
+    data_seed, opt_seed = stream_seeds(FIG1_SEED, INDEPENDENT_STREAMS)
     model, truth, _ = synth.overlap_pair(separation_fwhm=1.0, seed=data_seed, objective_type=OBJECTIVE)
     res = run("MS-TRF", model, 15000, seed=opt_seed)
     x = model.x
@@ -64,6 +66,42 @@ def fig_overlap_example():
     axr.set_xlabel("2θ (deg)")
     fig.savefig(os.path.join(FIG, "fig1_overlap_example.png"), bbox_inches="tight")
     plt.close(fig)
+    errs = {lab: float(rf[2] / rt[2] - 1.0) for lab, rf, rt in
+            zip(("PbS(400)", "ZnO(103)"), model.peak_params(res.x), model.peak_params(truth))}
+    return dict(seed=int(FIG1_SEED), objective=OBJECTIVE, objective_fit=float(chi_fit),
+                objective_true=float(chi_true), fwhm_rel_err=errs, evals_used=int(res.evals))
+
+
+def median_case_seed(study1_csv, method="MS-TRF", sep=1.0):
+    """Replicate whose worst-peak FWHM error (max_fwhm_rel_err) is closest to the median over the
+    seeds (ties: lower seed). Returns (seed, table of all seeds, median)."""
+    d = pd.read_csv(study1_csv)
+    g = d[(d.method == method) & (d.separation_fwhm == sep)][["seed", "max_fwhm_rel_err"]].copy()
+    med = float(g.max_fwhm_rel_err.median())
+    g["dist_to_median"] = (g.max_fwhm_rel_err - med).abs()
+    g = g.sort_values(["dist_to_median", "seed"]).reset_index(drop=True)
+    return int(g.seed.iloc[0]), g, med
+
+
+def fig1_median_case(study1_csv):
+    """fig1 for the median-case replicate; writes FIG/fig1_overlap_example.json with seed and errors."""
+    import json
+    global FIG1_SEED
+    seed, table, med = median_case_seed(study1_csv)
+    FIG1_SEED = seed
+    info = fig_overlap_example()
+    row = table[table.seed == seed].iloc[0]
+    info.update(selection="Study 1, 1 FWHM, MS-TRF 15 000 evals: replicate whose worst-peak FWHM error "
+                          "is closest to the median over the seeds (ties: lower seed)",
+                independent_streams=bool(INDEPENDENT_STREAMS), n_seeds=int(len(table)),
+                median_max_fwhm_rel_err=med, csv_max_fwhm_rel_err=float(row.max_fwhm_rel_err),
+                runner_up=dict(seed=int(table.seed.iloc[1]),
+                               max_fwhm_rel_err=float(table.max_fwhm_rel_err.iloc[1]),
+                               dist_to_median=float(table.dist_to_median.iloc[1])),
+                dist_to_median=float(row.dist_to_median))
+    with open(os.path.join(FIG, "fig1_overlap_example.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(info, fh, indent=2)
+    return info
 
 
 def fig_study1():
