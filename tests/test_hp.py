@@ -150,3 +150,14 @@ def test_fill_report_replaces_only_marked_blocks(tmp_path):
         analyze_hp.fill_report(str(p), {"t": "| a |", "missing": "x"})
     assert p.read_text(encoding="utf-8") == "intro\n<!-- BEGIN t -->\n| a |\n<!-- END t -->\nprose\n"
     assert analyze_hp._d(5e-12) == "<0.001" and analyze_hp._d(123456.0) == "1.23e5"
+
+
+def test_add_best_known_with_extra_fits():
+    import analyze_full as af
+    d = pd.DataFrame(dict(separation_fwhm=[0.5, 0.5, 1.0], seed=[2, 2, 2], chi2=[184.3, 185.4, 170.0]))
+    extra = pd.DataFrame(dict(separation_fwhm=[0.5], seed=[2], chi2_extra=[183.05]))
+    out = af.add_best_known(d, ["separation_fwhm", "seed"], extra)
+    assert np.allclose(out.delta_chi2, [1.25, 2.35, 0.0])
+    assert out.reached_min.tolist() == [False, False, True]
+    same = af.add_best_known(d, ["separation_fwhm", "seed"])
+    assert np.allclose(same.delta_chi2, [0.0, 1.1, 0.0])

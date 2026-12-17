@@ -6,12 +6,18 @@ units) and Delta <= 1e-4 x best objective (relative). For each criterion: counts
 and method, the method ranking (total count over conditions, ties share a rank), and whether
 DE, PSO and GWO stay at 0/30.
 
-Usage: python examples/threshold_sensitivity.py [--in results/revision] [--out <in>/analysis]
+The best-known minimum also includes the hyperparameter-study test fits (<in>/hp/test.csv) when
+present, as in analyze_full.py; --no-hp-best leaves them out.
+Usage: python examples/threshold_sensitivity.py [--in results/revision] [--out <in>/analysis] [--no-hp-best]
 """
 import argparse
 import os
+import sys
 
+import numpy as np
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 METHODS = ["MS-TRF", "CMA-ES+TRF", "CMA-ES", "DE", "PSO", "GWO"]
@@ -19,13 +25,23 @@ CRITERIA = [("abs 1", 1.0, None), ("abs 2", 2.0, None), ("abs 5", 5.0, None), ("
             ("rel 1e-4", None, 1e-4)]
 
 
-def load(src):
+def _with_extra(d, keys, best, extra):
+    if extra is None:
+        return best
+    return np.fmin(best.values, d[keys].merge(extra, on=keys, how="left").chi2_extra.values)
+
+
+def load(src, hp_best=True):
+    from analyze_full import hp_best_known
+    extra = hp_best_known(src) if hp_best else None
     s1 = pd.read_csv(os.path.join(src, "study1.csv"))
     s1["best"] = s1.groupby(["separation_fwhm", "seed"]).chi2.transform("min")
+    s1["best"] = _with_extra(s1, ["separation_fwhm", "seed"], s1["best"], extra and extra["study1"])
     s1["study"], s1["condition"] = "study1", "sep " + s1.separation_fwhm.astype(str)
     parts = [pd.read_csv(os.path.join(src, f"study2_{b}.csv")) for b in ("10k", "30k", "60k")]
     s2 = pd.concat(parts, ignore_index=True)
     s2["best"] = s2.groupby(["width_model", "seed"]).chi2.transform("min")
+    s2["best"] = _with_extra(s2, ["width_model", "seed"], s2["best"], extra and extra["study2"])
     s2["study"] = "study2_" + (s2.budget // 1000).astype(str) + "k"
     s2["condition"] = s2.width_model
     d = pd.concat([s1, s2], ignore_index=True)[["study", "condition", "method", "seed", "chi2", "best"]]
@@ -61,10 +77,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="src", default=os.path.join(ROOT, "results", "revision"))
     ap.add_argument("--out", default="")
+    ap.add_argument("--no-hp-best", action="store_true")
     a = ap.parse_args()
     out = a.out or os.path.join(a.src, "analysis")
     os.makedirs(out, exist_ok=True)
-    d = load(a.src)
+    d = load(a.src, not a.no_hp_best)
     c = counts(d)
     wide = c.pivot_table(index=["study", "condition", "method"], columns="criterion", values="reached",
                          sort=False)[[n for n, _, _ in CRITERIA]].reset_index()
