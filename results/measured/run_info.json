@@ -1,0 +1,61 @@
+{
+  "runs": [
+    {
+      "cases": "A,B,C,D,E",
+      "boot": 200,
+      "quick": false,
+      "budgets": {
+        "budget_xrd": 30000,
+        "budget_boot": 10000,
+        "budget_edge": 8000,
+        "budget_edge_boot": 3000,
+        "starts_pair": 300,
+        "starts_whole": 60,
+        "nfev_whole": 15000,
+        "budget_e": 15000
+      },
+      "workers": 6,
+      "seconds": 1166,
+      "independent_streams": true,
+      "note": "full run (from measured_cases.log)"
+    },
+    {
+      "cases": "C,D",
+      "boot": 200,
+      "quick": false,
+      "budgets": {
+        "budget_xrd": 30000,
+        "budget_boot": 10000,
+        "budget_edge": 8000,
+        "budget_edge_boot": 3000,
+        "starts_pair": 300,
+        "starts_whole": 60,
+        "nfev_whole": 15000,
+        "budget_e": 15000
+      },
+      "workers": 6,
+      "seconds": 261.4,
+      "independent_streams": true,
+      "note": "re-run to record chi2_red; C and D values reproduced exactly"
+    },
+    {
+      "cases": "A2",
+      "boot": 200,
+      "quick": false,
+      "budgets": {
+        "budget_xrd": 30000,
+        "budget_boot": 10000,
+        "budget_edge": 8000,
+        "budget_edge_boot": 3000,
+        "starts_pair": 300,
+        "starts_whole": 60,
+        "nfev_whole": 15000,
+        "budget_e": 15000
+      },
+      "workers": 6,
+      "seconds": 35.4,
+      "independent_streams": true,
+      "finished": "2026-12-17 13:41:09"
+    }
+  ]
+}
