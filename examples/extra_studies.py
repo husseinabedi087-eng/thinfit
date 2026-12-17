@@ -177,17 +177,21 @@ def study8_reference():
     return ref
 
 
-def study8_data(sep_factor, rep, data_seed=None):
+def study8_data(sep_factor, rep, data_seed=None, raw=None):
     """Semi-real overlap: galena shifted by whole 0.01 deg steps, one pattern thinned, counts added,
-    then rebinned to 0.02 deg. Returns x, y (window +-2 deg around the pair), true positions, info."""
+    then rebinned to 0.02 deg. Returns x, y (window +-2 deg around the pair), true positions, info.
+
+    raw: optional (galena counts, zincite counts) on the raw grid, replacing the RRUFF counts
+    (used by the step 6 study to draw new measurements of the two reference patterns)."""
     from thinfit.semireal import shift_counts, binomial_thin, rebin_sum
     ref = study8_reference()
     g, z = ref["galena"], ref["zincite"]
     assert np.allclose(g["x_raw"], z["x_raw"])
+    yg_raw, yz_raw = (g["y_raw"], z["y_raw"]) if raw is None else raw
     sep = sep_factor * ref["mean_fwhm"]
     steps = int(round(((z["target"]["x0"] - sep) - g["target"]["x0"]) / 0.01))
-    xs, yg = shift_counts(g["x_raw"], g["y_raw"], steps)
-    yz = z["y_raw"][np.isin(np.round(z["x_raw"], 4), np.round(xs, 4))]
+    xs, yg = shift_counts(g["x_raw"], yg_raw, steps)
+    yz = yz_raw[np.isin(np.round(z["x_raw"], 4), np.round(xs, 4))]
     rng = np.random.default_rng(rep if data_seed is None else data_seed)
     which, p = ref["thin"]
     if which == "zincite":
@@ -203,12 +207,14 @@ def study8_data(sep_factor, rep, data_seed=None):
 
 
 def fit_study8(sep_factor, rep, model_type, method, budget=STUDY8_BUDGET, independent_streams=True,
-               legacy_methods=False, details=None):
+               legacy_methods=False, details=None, raw=None, seeds=None):
+    """One Study 8 fit. raw (counts replacing the RRUFF patterns) and seeds ((data seed, optimizer
+    seed) replacing stream_seeds(rep)) are only used by the step 6 study; defaults keep Study 8."""
     from thinfit.xrd import XRDModel
     from thinfit.semireal import CagliotiPairModel
     ref = study8_reference()
-    data_seed, opt_seed = stream_seeds(rep, independent_streams)
-    x, y, (pg, pz), info = study8_data(sep_factor, rep, data_seed)
+    data_seed, opt_seed = stream_seeds(rep, independent_streams) if seeds is None else seeds
+    x, y, (pg, pz), info = study8_data(sep_factor, rep, data_seed, raw=raw)
     windows = [(pg - 0.3, pg + 0.3), (pz - 0.3, pz + 0.3)]
     labels = ["PbS(400)", "ZnO(103)"]
     if model_type == "free pair":
