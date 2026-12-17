@@ -140,3 +140,13 @@ def test_selection_rule():
     de = s[s.family == "DE"].config.tolist()
     assert de[:3] == ["DE_p20_F0.8_CR0.9", "DE_p50_F0.5_CR0.9", "DE_p50_F0.8_CR0.9"]
     assert int(s[s.config == "DE_p50_F0.5_CR0.9"].reached_total.iloc[0]) == 4
+
+
+def test_fill_report_replaces_only_marked_blocks(tmp_path):
+    import analyze_hp
+    p = tmp_path / "r.md"
+    p.write_text("intro\n<!-- BEGIN t -->\nold\n<!-- END t -->\nprose\n", encoding="utf-8")
+    for _ in range(2):  # idempotent
+        analyze_hp.fill_report(str(p), {"t": "| a |", "missing": "x"})
+    assert p.read_text(encoding="utf-8") == "intro\n<!-- BEGIN t -->\n| a |\n<!-- END t -->\nprose\n"
+    assert analyze_hp._d(5e-12) == "<0.001" and analyze_hp._d(123456.0) == "1.23e5"
