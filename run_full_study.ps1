@@ -24,8 +24,9 @@ param(
 $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot
 
-# Anaconda's OpenSSL/MKL DLLs live here; the venv's base interpreter is <conda-base>\python.exe
-$env:PATH = "<conda-base>\Library\bin;" + $env:PATH
+# If the venv was created from an Anaconda/Miniconda Python, its OpenSSL/MKL DLLs live in
+# <conda base>\Library\bin: set THINFIT_DLL_DIR to that folder (not needed for python.org builds).
+if ($env:THINFIT_DLL_DIR) { $env:PATH = $env:THINFIT_DLL_DIR + ";" + $env:PATH }
 # one BLAS/OpenMP thread per worker process (6 workers on 6 physical cores)
 $env:OPENBLAS_NUM_THREADS = "1"
 $env:OMP_NUM_THREADS = "1"

@@ -521,8 +521,7 @@ def main():
     t8, _ = s8_tables(a.src, out_dir)
     tables.update({**t2, **t3, **t8})
     rep = os.path.join(a.src, "UNCERTAINTY_REPORT.md")
-    if os.path.exists(rep):
-        fill_report(rep, tables)
+    fill_report(rep, tables)
     figure(d, bs, pr, base, os.path.join(a.figures, "fig_uncertainty.png"))
     return tables
 

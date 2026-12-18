@@ -35,13 +35,7 @@ weighted mean. The profiles contain the unresolved Kα1/Kα2 doublet.
 In peak-free regions the variance of first differences / 2 equals the mean within
 0.92–1.06, as for Poisson counts. Galena maximum 963 counts, zincite maximum 2,319 counts.
 
-**SHA-256**
-```
-6e5e0d31f743a2cf12b4d9a54f0bfde8a2b53f27a99cb26d8737016e45602a68  Galena__R070325-1__Powder__Xray_Data_XY_RAW__...txt
-573cd6a827d5e0b92c5db2be0ab4b6735b6f9c3758b2bf99db01d4d7635df10e  Zincite__R050419-1__Powder__Xray_Data_XY_RAW__...txt
-4f3218cf4f6b0287e4fe2ce4de0d8cafa304b0534ec90020a01851938de3d85b  Galena__R070325-1__Powder__DIF_File__...txt
-b9d1af038ad6f02308529d71acd84a2e39f18d652db72de8a0568bfb6fbd1e77  Zincite__R050419-1__Powder__DIF_File__...txt
-```
+**SHA-256:** in `SHA256SUMS` (one line per file, `sha256sum -c` format).
 
 **Terms of use.** No terms-of-use page was found on rruff.net on the download date
 (`/terms-of-use/` and `/about/terms-of-use/` return 404). The "About" page
@@ -54,4 +48,17 @@ contributors where applicable, and gives this citation:
 
 The DIF files also cite Downs et al. (1993), American Mineralogist 78, 1104–1107 (XPOW).
 Sample sources named in the headers: Marcus Origlieri (zincite), James Shigley (galena).
-Check the current RRUFF terms before redistributing these files.
+
+**Not redistributed.** Because no redistribution terms could be confirmed (rruff.net returned
+HTTP 403 to automated requests on 2026-12-18 and the 2026-10-08 check found no terms page), the
+four RRUFF files are **not included in the public repository**; only this description, the
+checksums and the fetch script are. Get them with
+
+```
+python examples/rruff_fetch.py study8
+```
+
+which downloads the four members into this folder (about 190 kB of a 100 MB archive pair)
+and checks each against `SHA256SUMS`. If RRUFF has updated an archive member, the check
+fails and Study 8 cannot be reproduced bit for bit. Everything else in the repository,
+including the stored Study 8 results, works without these files.

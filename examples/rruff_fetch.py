@@ -7,8 +7,14 @@ with HTTP Range requests, so only those files are downloaded, not the whole arch
 Usage:
   python examples/rruff_fetch.py list  <archive> <pattern> [<pattern> ...]
   python examples/rruff_fetch.py fetch <archive> <out_dir> <member> [<member> ...]
+  python examples/rruff_fetch.py study8 [<out_dir>]
 <archive> is e.g. XY_RAW or XY_Processed.
+
+`study8` downloads the four files used by Study 8 (zincite R050419, galena R070325: raw
+profiles from XY_RAW.zip, metadata from DIF.zip) into data/rruff/ (default) and checks each
+against data/rruff/SHA256SUMS. The RRUFF files are not redistributed with this repository.
 """
+import hashlib
 import io
 import os
 import sys
@@ -64,7 +70,44 @@ def open_archive(name):
     return f, zipfile.ZipFile(f)
 
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+RRUFF_DIR = os.path.join(os.path.dirname(HERE), "data", "rruff")
+
+
+def fetch_study8(out):
+    """Fetch the Study 8 members by file name and verify them against SHA256SUMS."""
+    want = {}
+    with open(os.path.join(RRUFF_DIR, "SHA256SUMS"), encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                digest, name = line.split(None, 1)
+                want[name.strip()] = digest
+    os.makedirs(out, exist_ok=True)
+    bad = 0
+    for archive in ("XY_RAW", "DIF"):
+        f, z = open_archive(archive)
+        for info in z.infolist():
+            name = os.path.basename(info.filename)
+            if name in want:
+                data = z.read(info)  # CRC-checked by zipfile
+                ok = hashlib.sha256(data).hexdigest() == want[name]
+                bad += not ok
+                with open(os.path.join(out, name), "wb") as fh:
+                    fh.write(data)
+                print(f"{'OK ' if ok else 'BAD'} {name} ({len(data)} bytes)")
+                want[name] = None
+    missing = [n for n, d in want.items() if d is not None]
+    for n in missing:
+        print(f"MISSING {n}")
+    if bad or missing:
+        sys.exit("RRUFF files differ from the ones used in the paper (see data/rruff/README.md)")
+    print("all four files match the checksums")
+
+
 def main():
+    if sys.argv[1] == "study8":
+        fetch_study8(sys.argv[2] if len(sys.argv) > 2 else RRUFF_DIR)
+        return
     cmd, archive = sys.argv[1], sys.argv[2]
     f, z = open_archive(archive)
     if cmd == "list":

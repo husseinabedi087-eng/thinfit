@@ -240,7 +240,15 @@ def md_tables(s, tab, fr, pw, best):
 
 
 def fill_report(path, tables):
-    """Replace the text between <!-- BEGIN name --> and <!-- END name --> in `path` (if it exists)."""
+    """Write every table to <dir of path>/analysis/report_tables.md (always), then replace the text
+    between <!-- BEGIN name --> and <!-- END name --> in `path` (if that report exists)."""
+    side = os.path.join(os.path.dirname(path), "analysis", "report_tables.md")
+    os.makedirs(os.path.dirname(side), exist_ok=True)
+    with open(side, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"# Generated tables ({os.path.basename(path)} blocks)\n\nWritten by the analysis "
+                 "script; do not edit.\n")
+        for name, body in tables.items():
+            fh.write(f"\n## {name}\n\n{body}\n")
     if not os.path.exists(path):
         return
     with open(path, encoding="utf-8") as fh:

@@ -7,8 +7,31 @@ metadata returned by each site's public API is stored next to the files
 (`figshare_metadata.json`, `mendeley_metadata.json`).
 
 There is no ground truth here. The aim is to show whether the paper's findings (overlap,
-backgrounds, instrument width, excitonic edges, exponent choice) appear on real data. No
-fitting has been done yet; the inspection below used integrality and noise checks only.
+backgrounds, instrument width, excitonic edges, exponent choice) appear on real data. The
+inspection below (written before any fit) used integrality and noise checks only; the fits are
+in `results/measured/` (`examples/measured_cases.py`, `examples/measured_report.py`).
+
+## Redistribution and attribution
+
+Both datasets are published under the Creative Commons Attribution 4.0 International license
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), which allows redistribution with
+attribution. The license field was read from each repository's metadata, stored here
+(`figshare_metadata.json`: `license.name` = "CC BY 4.0"; `mendeley_metadata.json`: `data_licence.short_name` = "CC BY 4.0"). The files in
+this folder are **unmodified copies** (byte-identical, see the checksums at the end), included
+so the case studies can be reproduced. They are **not** covered by this repository's own
+licenses (MIT for code, CC BY 4.0 for our generated results); the copyright stays with the
+original authors. If you use them, cite the original datasets:
+
+* Ahmed, Mohammed Elagib Ibrahim (2023). Effect of Er- and Yb doping on structure, optical and
+  electrical properties ZnO thin films. University of Pretoria. Dataset.
+  https://doi.org/10.25403/UPresearchdata.22120427.v1 (CC BY 4.0)
+* Cañón-Bermúdez, J. D.; Mulcué-Nieto, L. F.; Restrepo-Parra, E. (2026). Raw XRD patterns,
+  UV–Vis spectra and derived structural and optical parameters of InAlN thin films deposited
+  by single-target reactive DC magnetron sputtering. Mendeley Data, V1.
+  https://doi.org/10.17632/9p67d6bdjm.1 (CC BY 4.0)
+
+Changes made by us: none to the files. Our derived results (fits, tables, figures) are in
+`results/measured/` and `figures/measured/`.
 
 ---
 
