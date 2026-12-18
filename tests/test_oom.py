@@ -291,3 +291,52 @@ def test_runner_task_lists_and_seeds():
     r0 = R._rng(R.CODE["pattern_data"], 0, 5).random(3)
     assert np.allclose(r0, R._rng(R.CODE["pattern_data"], 0, 5).random(3))
     assert not np.allclose(r0, R._rng(R.CODE["pattern_data"], 0, 6).random(3))
+
+
+# ------------------------------------------------------------------ analysis: WH conventions on exact widths
+def _phase_widths(shape, d=30.0, e=2e-3, m7=2.0):
+    from thinfit.synth import PBS_PEAKS
+    pos = np.array([p for _, p, _ in PBS_PEAKS])
+    u = oom.fine_grid(half=6.0, step=0.0005)
+    fw, ib = [], []
+    for p in pos:
+        if shape == "voigt":
+            fl, fg = oom.wh_components_deg(p, d, e)
+            f = oom.voigt(u, fl, fg)
+        else:
+            f = oom.pearson7(u, float(wh_fwhm_deg(p, d, e)), m7)
+        w, b = oom.measure_width(u, f)
+        fw.append(w)
+        ib.append(b)
+    return pos, np.array(fw), np.array(ib)
+
+
+def test_linear_wh_exact_on_linear_widths():
+    import analyze_oom as A
+    pos, fw, ib = _phase_widths("pearson7")
+    conv = A.wh_conventions(pos, fw, ib)
+    D, e = conv["linear FWHM"]
+    assert D == pytest.approx(30.0, rel=1e-3) and e == pytest.approx(2e-3, rel=1e-3)
+
+
+def test_wh_conventions_on_voigt():
+    """Linear FWHM-WH is biased for Voigt profiles (size high, strain low); Halder-Wagner on FWHM is
+    within a few per cent (the Voigt FWHM is close to the parabolic Lorentz-Gauss rule)."""
+    import analyze_oom as A
+    pos, fw, ib = _phase_widths("voigt")
+    conv = A.wh_conventions(pos, fw, ib)
+    D, e = conv["linear FWHM"]
+    assert D > 30.0 * 1.05 and e < 2e-3 * 0.95
+    D, e = conv["Halder-Wagner FWHM"]
+    assert D == pytest.approx(30.0, rel=0.03) and e == pytest.approx(2e-3, rel=0.05)
+
+
+def test_wh_conventions_quadratic_exact_for_gaussian_sum():
+    import analyze_oom as A
+    from thinfit.synth import PBS_PEAKS
+    pos = np.array([p for _, p, _ in PBS_PEAKS])
+    th = np.deg2rad(pos) / 2
+    lam = CU_KA1 / 10
+    w = np.rad2deg(np.sqrt((0.9 * lam / 30.0) ** 2 + (4 * 2e-3 * np.sin(th)) ** 2) / np.cos(th))
+    D, e = A.wh_conventions(pos, w, w)["quadratic FWHM"]
+    assert D == pytest.approx(30.0, rel=1e-9) and e == pytest.approx(2e-3, rel=1e-9)
