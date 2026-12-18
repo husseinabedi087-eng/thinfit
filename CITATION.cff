@@ -5,6 +5,14 @@ type: software
 version: "1.1-revision"
 date-released: "2026-12-18"
 license: MIT
+doi: 10.5281/zenodo.25398140
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25398140
+    description: "Concept DOI: all versions, resolves to the latest"
+  - type: doi
+    value: 10.5281/zenodo.25398141
+    description: "Version DOI: v1.1-revision"
 repository-code: "https://github.com/husseinabedi087-eng/thinfit"
 keywords:
   - X-ray diffraction

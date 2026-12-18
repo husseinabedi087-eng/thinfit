@@ -1,12 +1,16 @@
 # thinfit: a ground-truth benchmark for thin-film XRD and optical-gap fitting
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25398140.svg)](https://doi.org/10.5281/zenodo.25398140)
+
 Code and data for the paper
 
 > M. M. Abood, H. F. Abedi, S. M. S. Al-Khazali, F. A. Abidi, A. S. Baron and M. S. Azmi,
 > *Peak overlap, model misspecification and optimizer choice in thin-film XRD and
 > optical-gap analysis: a ground-truth benchmark* (Journal of Applied Physics, under revision).
 
-How to cite: [`CITATION.cff`](CITATION.cff). License: [`LICENSE`](LICENSE) (MIT for code,
+Archived on Zenodo: concept DOI [10.5281/zenodo.25398140](https://doi.org/10.5281/zenodo.25398140)
+(all versions), version DOI [10.5281/zenodo.25398141](https://doi.org/10.5281/zenodo.25398141)
+(v1.1-revision). How to cite: [`CITATION.cff`](CITATION.cff). License: [`LICENSE`](LICENSE) (MIT for code,
 CC BY 4.0 for the generated results and figures; third-party data keep their own terms).
 
 ## What the benchmark is
