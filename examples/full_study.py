@@ -28,7 +28,7 @@ import pilot  # noqa: E402  (sets BLAS threads to 1 before numpy is imported)
 import envinfo  # noqa: E402
 from multiprocessing import Pool  # noqa: E402
 
-XRD_COMMON = ["chi2", "chi2_true", "chi2_red", "evals", "seconds", "max_fwhm_rel_err",
+XRD_COMMON = ["chi2", "chi2_true", "chi2_red", "evals", "evals_used", "seconds", "max_fwhm_rel_err",
               "max_pos_err_deg", "recovered", "PbS(400)_fwhm_rel_err", "ZnO(103)_fwhm_rel_err",
               "ZnO_D_fit", "ZnO_D_true", "ZnO_eps_fit", "ZnO_eps_true",
               "PbS_D_fit", "PbS_D_true", "PbS_eps_fit", "PbS_eps_true"]
@@ -58,39 +58,39 @@ def build_parts(seeds, objective, scale):
 
     parts = []
     bud = b(30000)
-    t = [((sc, ft, m, k), "fit_study4", (sc, ft, k, bud, m, objective), cost("study4", bud))
+    t = [((sc, ft, m, k), "fit_study4", (sc, ft, k, bud, m, objective, False, True), cost("study4", bud))
          for k in seeds for sc, (_, fits) in pilot.STUDY4.items() for ft in fits for m in STUDY4_METHODS]
     parts.append(_part("study4", "study4", bud, ["scenario", "fit_type", "method", "seed"],
                        ["scenario", "fit_type", "method", "seed", "dim", "chi2", "chi2_red",
-                        "chi2_pvalue", "chi2_true", "evals", "seconds"]
+                        "chi2_pvalue", "chi2_true", "evals", "evals_used", "seconds"]
                        + [f"{p}_{q}" for p in ("ZnO", "PbS")
                           for q in ("D_fit", "D_true", "D_rel_err", "eps_fit", "eps_true", "eps_rel_err")]
                        + ["ZnO00l_D_fit", "ZnO00l_eps_fit"]
                        + [f"{lab}_{q}" for lab in ("PbS(400)", "ZnO(103)")
                           for q in ("fwhm_fit", "fwhm_true", "fwhm_rel_err")] + TAIL, t))
     bud = b(8000)
-    t = [((sc, ft, k), "fit_study5", (sc, k, ft, bud),
+    t = [((sc, ft, k), "fit_study5", (sc, k, ft, bud, False, True),
           cost("study5", bud, cheap=ft.startswith("tangent")))
          for k in seeds for sc in pilot.STUDY5 for ft in pilot.study5_fit_types(sc)]
     parts.append(_part("study5", "study5", bud, ["scenario", "fit_type", "seed"],
                        ["scenario", "fit_type", "seed", "eg_fit", "eg_true", "eg_err_meV", "eu_fit",
                         "eu_true", "eu_err_pct", "fit_m", "dim", "chi2", "chi2_red", "chi2_pvalue",
-                        "bic", "evals", "seconds"] + TAIL, t))
+                        "bic", "evals", "evals_used", "seconds"] + TAIL, t))
     bud = b(15000)
-    t = [((s, m, k), "fit_study1", (s, k, m, bud, objective), cost("study1", bud))
+    t = [((s, m, k), "fit_study1", (s, k, m, bud, objective, False, True), cost("study1", bud))
          for k in seeds for s in SEPARATIONS for m in pilot.XRD_METHODS]
     parts.append(_part("study1", "study1", bud, ["separation_fwhm", "method", "seed"],
                        ["separation_fwhm", "seed", "method"] + XRD_COMMON + TAIL, t))
     bud = b(5000)
-    t = [((eu, m, k), "fit_study3", (eu, k, m, bud),
+    t = [((eu, m, k), "fit_study3", (eu, k, m, bud, False, True),
           cost("study3", bud, cheap=m == pilot.TANGENT))
          for k in seeds for eu in URBACH for m in [pilot.TANGENT] + pilot.EDGE_METHODS]
     parts.append(_part("study3", "study3", bud, ["eu_true", "method", "seed"],
                        ["eu_true", "seed", "method", "eg_fit", "eu_fit", "eg_true", "chi2", "evals",
-                        "seconds"] + TAIL, t))
+                        "evals_used", "seconds"] + TAIL, t))
     for label, nominal in (("30k", 30000), ("10k", 10000), ("60k", 60000)):
         bud = b(nominal)
-        t = [((wm, m, k), "fit_study2", (wm, k, m, bud, objective), cost("study2", bud))
+        t = [((wm, m, k), "fit_study2", (wm, k, m, bud, objective, False, True), cost("study2", bud))
              for k in seeds for wm in WIDTH_MODELS for m in pilot.XRD_METHODS]
         parts.append(_part(f"study2_{label}", "study2", bud, ["width_model", "method", "seed"],
                            ["width_model", "dim", "seed", "method"]

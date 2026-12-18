@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "thinfit: code and data for 'Peak overlap, model misspecification and optimizer choice in thin-film XRD and optical-gap analysis: a ground-truth benchmark'"
+type: software
+version: "1.1-revision"
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/OWNER/thinfit"
+keywords:
+  - X-ray diffraction
+  - Williamson-Hall
+  - Tauc plot
+  - Urbach tail
+  - metaheuristic optimization
+  - benchmark
+  - thin films
+authors:
+  - family-names: Abood
+    given-names: Mohammad Malik
+    affiliation: "Department of Radiological Techniques, College of Health and Medical Technology, University of Alkafeel, Najaf, Iraq"
+  - family-names: Abedi
+    given-names: Hussein Fadhil
+    affiliation: "Department of Radiological Techniques, College of Health and Medical Technology, University of Alkafeel, Najaf, Iraq"
+    email: hussein.fadhil@alkafeel.edu.iq
+  - family-names: Al-Khazali
+    given-names: Salah M. Saleh
+    affiliation: "Ministry of Education, General Directorate for Education in Najaf, Najaf, Iraq"
+  - family-names: Abidi
+    given-names: Fadhil A.
+    affiliation: "The Islamic University, Najaf, Iraq"
+  - family-names: Baron
+    given-names: Aref S.
+    affiliation: "Department of Radiological Techniques, College of Health and Medical Technology, University of Alkafeel, Najaf, Iraq"
+  - family-names: Azmi
+    given-names: Mohd Sanusi
+    affiliation: "Faculty of Information and Communication Technology, Universiti Teknikal Malaysia Melaka, 76100 Durian Tunggal, Melaka, Malaysia"
+preferred-citation:
+  type: article
+  title: "Peak overlap, model misspecification and optimizer choice in thin-film XRD and optical-gap analysis: a ground-truth benchmark"
+  status: submitted
+  journal: "Journal of Applied Physics"
+  authors:
+    - family-names: Abood
+      given-names: Mohammad Malik
+    - family-names: Abedi
+      given-names: Hussein Fadhil
+    - family-names: Al-Khazali
+      given-names: Salah M. Saleh
+    - family-names: Abidi
+      given-names: Fadhil A.
+    - family-names: Baron
+      given-names: Aref S.
+    - family-names: Azmi
+      given-names: Mohd Sanusi

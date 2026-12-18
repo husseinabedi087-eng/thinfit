@@ -1,0 +1,17 @@
+{
+  "best": {
+    "DE": "DE_p20_F0.8_CR0.9",
+    "PSO": "PSO_s40_const_v0.2",
+    "GWO": "GWO_n50",
+    "CMA-ES": "CMA-ES_sig0.5_pop1x"
+  },
+  "rule": "rank by reached-minimum runs (delta <= 1) over both tuning datasets, then median delta over those runs, then median delta on s2_wh_30k, then id",
+  "tune_seeds": [
+    1000,
+    1009
+  ],
+  "tune_datasets": [
+    "s2_wh_30k",
+    "s1_1.0_15k"
+  ]
+}

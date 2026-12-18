@@ -1,0 +1,450 @@
+==============================================================================
+run started:   2026-12-18T00:24:56
+command:       uncertainty_runs.py 
+git commit:    a3a6c09
+python:        3.9.13 (.\.venv\Scripts\python.exe)
+platform:      Windows-10-10.0.26200-SP0
+cpu:           Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz; logical cores 12; worker processes 6
+threads:       OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1
+pip freeze:
+    cma==4.5.0
+    colorama==0.4.6
+    contourpy==1.3.0
+    cycler==0.12.1
+    exceptiongroup==1.3.1
+    fonttools==4.60.2
+    importlib_resources==6.5.2
+    iniconfig==2.1.0
+    kiwisolver==1.4.7
+    matplotlib==3.9.4
+    numpy==2.0.2
+    packaging==26.3
+    pandas==2.3.3
+    pillow==11.3.0
+    pluggy==1.6.0
+    Pygments==2.21.0
+    pyparsing==3.3.3
+    pytest==8.4.2
+    python-dateutil==2.9.0.post0
+    pytz==2026.5
+    scipy==1.13.1
+    six==1.17.0
+    tomli==2.5.0
+    typing_extensions==4.16.0
+    tzdata==2026.5
+    zipp==3.23.1
+run 20261218-002456: seeds 30, B 200 (s1, s3), B 50 on 5 seeds (s2), grid 25 x 4000 evals, 100 starts, ICC 20 x 10, scale 1.0; independent streams
+==============================================================================
+--- s1_base: 0 done, 90 to do; estimate 0:03:30; started 2026-12-18 00:24
+[00:25:12] s1_base        2/90    0.5 | 1                        14.8 s | part elapsed 0:00:14 | part ETA 0:10:58
+[00:25:15] s1_base        4/90    0.5 | 0                        17.9 s | part elapsed 0:00:17 | part ETA 0:06:26
+[00:25:19] s1_base        6/90    0.5 | 4                        21.2 s | part elapsed 0:00:21 | part ETA 0:04:59
+[00:25:29] s1_base        8/90    0.5 | 9                        13.4 s | part elapsed 0:00:31 | part ETA 0:05:21
+[00:25:35] s1_base       10/90    0.5 | 8                        19.6 s | part elapsed 0:00:37 | part ETA 0:04:57
+[00:25:35] s1_base       12/90    0.5 | 11                       16.1 s | part elapsed 0:00:37 | part ETA 0:04:04
+[00:25:49] s1_base       14/90    0.5 | 15                       14.1 s | part elapsed 0:00:51 | part ETA 0:04:38
+[00:25:51] s1_base       16/90    0.5 | 14                       20.1 s | part elapsed 0:00:53 | part ETA 0:04:09
+[00:25:56] s1_base       18/90    0.5 | 17                       20.7 s | part elapsed 0:00:58 | part ETA 0:03:52
+[00:26:02] s1_base       20/90    0.5 | 20                       11.9 s | part elapsed 0:01:04 | part ETA 0:03:45
+[00:26:07] s1_base       22/90    0.5 | 21                       15.2 s | part elapsed 0:01:09 | part ETA 0:03:33
+[00:26:09] s1_base       24/90    0.5 | 22                       16.9 s | part elapsed 0:01:11 | part ETA 0:03:16
+[00:26:15] s1_base       26/90    0.5 | 25                       13.5 s | part elapsed 0:01:17 | part ETA 0:03:11
+[00:26:21] s1_base       28/90    0.5 | 28                       11.9 s | part elapsed 0:01:23 | part ETA 0:03:04
+[00:26:25] s1_base       30/90    1.0 | 0                        13.9 s | part elapsed 0:01:27 | part ETA 0:02:54
+[00:26:32] s1_base       32/90    1.0 | 3                        11.8 s | part elapsed 0:01:34 | part ETA 0:02:52
+[00:26:34] s1_base       34/90    1.0 | 1                        19.2 s | part elapsed 0:01:37 | part ETA 0:02:39
+[00:26:37] s1_base       36/90    1.0 | 4                        13.4 s | part elapsed 0:01:39 | part ETA 0:02:28
+[00:26:45] s1_base       38/90    1.0 | 9                        10.0 s | part elapsed 0:01:47 | part ETA 0:02:26
+[00:26:50] s1_base       40/90    1.0 | 11                       12.9 s | part elapsed 0:01:52 | part ETA 0:02:20
+[00:26:54] s1_base       42/90    1.0 | 12                       12.4 s | part elapsed 0:01:56 | part ETA 0:02:13
+[00:26:58] s1_base       44/90    1.0 | 13                       13.0 s | part elapsed 0:02:00 | part ETA 0:02:05
+[00:27:02] s1_base       46/90    1.0 | 15                       11.9 s | part elapsed 0:02:04 | part ETA 0:01:58
+[00:27:07] s1_base       48/90    1.0 | 16                       15.6 s | part elapsed 0:02:09 | part ETA 0:01:53
+[00:27:11] s1_base       50/90    1.0 | 20                       12.4 s | part elapsed 0:02:13 | part ETA 0:01:46
+[00:27:13] s1_base       52/90    1.0 | 19                       15.7 s | part elapsed 0:02:15 | part ETA 0:01:39
+[00:27:18] s1_base       54/90    1.0 | 23                       11.3 s | part elapsed 0:02:20 | part ETA 0:01:33
+[00:27:23] s1_base       56/90    1.0 | 25                       12.1 s | part elapsed 0:02:25 | part ETA 0:01:28
+[00:27:25] s1_base       58/90    1.0 | 28                        9.9 s | part elapsed 0:02:27 | part ETA 0:01:21
+[00:27:30] s1_base       60/90    1.0 | 29                       11.5 s | part elapsed 0:02:32 | part ETA 0:01:16
+[00:27:34] s1_base       62/90    2.0 | 1                        11.3 s | part elapsed 0:02:36 | part ETA 0:01:10
+[00:27:37] s1_base       64/90    2.0 | 2                        11.4 s | part elapsed 0:02:39 | part ETA 0:01:04
+[00:27:39] s1_base       66/90    2.0 | 5                         9.4 s | part elapsed 0:02:41 | part ETA 0:00:58
+[00:27:44] s1_base       68/90    2.0 | 7                        10.4 s | part elapsed 0:02:46 | part ETA 0:00:53
+[00:27:48] s1_base       70/90    2.0 | 8                        11.7 s | part elapsed 0:02:50 | part ETA 0:00:48
+[00:27:50] s1_base       72/90    2.0 | 11                       10.9 s | part elapsed 0:02:52 | part ETA 0:00:43
+[00:27:55] s1_base       74/90    2.0 | 13                       11.0 s | part elapsed 0:02:57 | part ETA 0:00:38
+[00:27:57] s1_base       76/90    2.0 | 15                        9.1 s | part elapsed 0:02:59 | part ETA 0:00:33
+[00:28:01] s1_base       78/90    2.0 | 16                       11.6 s | part elapsed 0:03:03 | part ETA 0:00:28
+[00:28:05] s1_base       80/90    2.0 | 20                        9.1 s | part elapsed 0:03:07 | part ETA 0:00:23
+[00:28:08] s1_base       82/90    2.0 | 21                       10.3 s | part elapsed 0:03:10 | part ETA 0:00:18
+[00:28:11] s1_base       84/90    2.0 | 23                        9.6 s | part elapsed 0:03:13 | part ETA 0:00:13
+[00:28:15] s1_base       86/90    2.0 | 25                        9.6 s | part elapsed 0:03:17 | part ETA 0:00:09
+[00:28:17] s1_base       88/90    2.0 | 27                        9.5 s | part elapsed 0:03:19 | part ETA 0:00:04
+[00:28:19] s1_base       90/90    2.0 | 29                        8.2 s | part elapsed 0:03:21 | part ETA 0:00:00
+--- s1_base complete at 2026-12-18 00:28
+--- s2_base: 0 done, 30 to do; estimate 0:02:05; started 2026-12-18 00:28
+[00:28:44] s2_base        1/30    0                              23.2 s | part elapsed 0:00:23 | part ETA 0:11:12
+[00:28:46] s2_base        2/30    5                              25.6 s | part elapsed 0:00:25 | part ETA 0:05:57
+[00:28:47] s2_base        3/30    1                              26.9 s | part elapsed 0:00:26 | part ETA 0:04:02
+[00:28:48] s2_base        4/30    4                              27.8 s | part elapsed 0:00:27 | part ETA 0:03:00
+[00:28:48] s2_base        5/30    3                              28.0 s | part elapsed 0:00:28 | part ETA 0:02:20
+[00:29:05] s2_base        6/30    2                              44.5 s | part elapsed 0:00:44 | part ETA 0:02:58
+[00:29:15] s2_base        7/30    8                              27.4 s | part elapsed 0:00:54 | part ETA 0:02:58
+[00:29:15] s2_base        8/30    9                              27.1 s | part elapsed 0:00:54 | part ETA 0:02:31
+[00:29:24] s2_base        9/30    6                              40.5 s | part elapsed 0:01:03 | part ETA 0:02:28
+[00:29:27] s2_base       10/30    7                              41.0 s | part elapsed 0:01:06 | part ETA 0:02:13
+[00:29:30] s2_base       11/30    11                             24.9 s | part elapsed 0:01:09 | part ETA 0:02:00
+[00:29:30] s2_base       12/30    10                             41.8 s | part elapsed 0:01:09 | part ETA 0:01:44
+[00:29:44] s2_base       13/30    12                             29.7 s | part elapsed 0:01:23 | part ETA 0:01:49
+[00:29:46] s2_base       14/30    13                             31.1 s | part elapsed 0:01:26 | part ETA 0:01:38
+[00:29:49] s2_base       15/30    14                             25.0 s | part elapsed 0:01:28 | part ETA 0:01:28
+[00:29:53] s2_base       16/30    15                             25.6 s | part elapsed 0:01:32 | part ETA 0:01:20
+[00:29:57] s2_base       17/30    17                             26.5 s | part elapsed 0:01:36 | part ETA 0:01:13
+[00:30:14] s2_base       18/30    19                             27.3 s | part elapsed 0:01:53 | part ETA 0:01:15
+[00:30:14] s2_base       19/30    18                             29.4 s | part elapsed 0:01:53 | part ETA 0:01:05
+[00:30:16] s2_base       20/30    16                             45.7 s | part elapsed 0:01:55 | part ETA 0:00:57
+[00:30:16] s2_base       21/30    20                             27.2 s | part elapsed 0:01:55 | part ETA 0:00:49
+[00:30:20] s2_base       22/30    21                             27.6 s | part elapsed 0:01:59 | part ETA 0:00:43
+[00:30:32] s2_base       23/30    22                             34.8 s | part elapsed 0:02:11 | part ETA 0:00:39
+[00:30:41] s2_base       24/30    24                             27.3 s | part elapsed 0:02:20 | part ETA 0:00:35
+[00:30:42] s2_base       25/30    26                             25.8 s | part elapsed 0:02:21 | part ETA 0:00:28
+[00:30:43] s2_base       26/30    23                             29.6 s | part elapsed 0:02:22 | part ETA 0:00:21
+[00:30:43] s2_base       27/30    25                             27.7 s | part elapsed 0:02:22 | part ETA 0:00:15
+[00:30:46] s2_base       28/30    27                             25.4 s | part elapsed 0:02:25 | part ETA 0:00:10
+[00:30:59] s2_base       29/30    28                             27.0 s | part elapsed 0:02:38 | part ETA 0:00:05
+[00:31:04] s2_base       30/30    29                             22.5 s | part elapsed 0:02:43 | part ETA 0:00:00
+--- s2_base complete at 2026-12-18 00:31
+--- s3_base: 0 done, 90 to do; estimate 0:00:22; started 2026-12-18 00:31
+[00:31:04] s3_base        2/90    0.03 | 1                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base        4/90    0.03 | 5                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base        6/90    0.03 | 7                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base        8/90    0.03 | 6                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       10/90    0.03 | 10                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       12/90    0.03 | 11                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       14/90    0.03 | 12                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       16/90    0.03 | 16                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       18/90    0.03 | 18                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       20/90    0.03 | 19                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       22/90    0.03 | 22                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       24/90    0.03 | 21                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       26/90    0.03 | 25                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       28/90    0.03 | 28                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       30/90    0.03 | 27                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       32/90    0.03 | 29                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       34/90    0.08 | 4                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       36/90    0.08 | 7                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       38/90    0.08 | 6                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       40/90    0.08 | 9                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       42/90    0.08 | 14                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       44/90    0.08 | 10                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       46/90    0.08 | 17                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       48/90    0.08 | 15                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       50/90    0.08 | 19                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       52/90    0.08 | 23                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       54/90    0.08 | 22                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       56/90    0.08 | 24                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       58/90    0.08 | 27                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       60/90    0.15 | 0                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       62/90    0.15 | 1                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       64/90    0.15 | 3                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       66/90    0.15 | 5                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       68/90    0.15 | 7                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       70/90    0.15 | 10                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       72/90    0.15 | 9                        0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       74/90    0.15 | 13                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       76/90    0.15 | 16                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       78/90    0.15 | 17                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       80/90    0.15 | 21                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       82/90    0.15 | 19                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       84/90    0.15 | 23                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       86/90    0.15 | 26                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       88/90    0.15 | 28                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+[00:31:04] s3_base       90/90    0.15 | 29                       0.0 s | part elapsed 0:00:00 | part ETA 0:00:00
+--- s3_base complete at 2026-12-18 00:31
+--- s1_profile: 0 done, 180 to do; estimate 0:15:00; started 2026-12-18 00:31
+[00:31:42] s1_profile     4/180   0.5 | 2 | ZnO(103)             38.2 s | part elapsed 0:00:38 | part ETA 0:28:01
+[00:32:06] s1_profile     8/180   0.5 | 4 | PbS(400)             28.8 s | part elapsed 0:01:02 | part ETA 0:22:18
+[00:32:20] s1_profile    12/180   0.5 | 4 | ZnO(103)             38.0 s | part elapsed 0:01:16 | part ETA 0:17:47
+[00:32:43] s1_profile    16/180   0.5 | 6 | ZnO(103)             36.3 s | part elapsed 0:01:38 | part ETA 0:16:49
+[00:33:02] s1_profile    20/180   0.5 | 9 | ZnO(103)             25.4 s | part elapsed 0:01:58 | part ETA 0:15:45
+[00:33:27] s1_profile    24/180   0.5 | 11 | PbS(400)            41.6 s | part elapsed 0:02:23 | part ETA 0:15:31
+[00:33:42] s1_profile    28/180   0.5 | 14 | PbS(400)            25.3 s | part elapsed 0:02:37 | part ETA 0:14:15
+[00:33:54] s1_profile    32/180   0.5 | 15 | ZnO(103)            23.6 s | part elapsed 0:02:50 | part ETA 0:13:07
+[00:34:15] s1_profile    36/180   0.5 | 18 | ZnO(103)            20.2 s | part elapsed 0:03:10 | part ETA 0:12:41
+[00:34:44] s1_profile    40/180   0.5 | 20 | ZnO(103)            29.1 s | part elapsed 0:03:39 | part ETA 0:12:48
+[00:35:00] s1_profile    44/180   0.5 | 21 | ZnO(103)            36.3 s | part elapsed 0:03:56 | part ETA 0:12:09
+[00:35:10] s1_profile    48/180   0.5 | 23 | ZnO(103)            19.4 s | part elapsed 0:04:05 | part ETA 0:11:16
+[00:35:40] s1_profile    52/180   0.5 | 25 | ZnO(103)            35.9 s | part elapsed 0:04:36 | part ETA 0:11:20
+[00:35:57] s1_profile    56/180   0.5 | 27 | ZnO(103)            22.7 s | part elapsed 0:04:52 | part ETA 0:10:47
+[00:36:11] s1_profile    60/180   0.5 | 29 | PbS(400)            27.3 s | part elapsed 0:05:06 | part ETA 0:10:13
+[00:36:28] s1_profile    64/180   1.0 | 0 | ZnO(103)             31.6 s | part elapsed 0:05:24 | part ETA 0:09:47
+[00:36:46] s1_profile    68/180   1.0 | 2 | ZnO(103)             34.8 s | part elapsed 0:05:41 | part ETA 0:09:22
+[00:36:59] s1_profile    72/180   1.0 | 6 | PbS(400)             20.2 s | part elapsed 0:05:54 | part ETA 0:08:52
+[00:37:17] s1_profile    76/180   1.0 | 8 | PbS(400)             18.8 s | part elapsed 0:06:13 | part ETA 0:08:30
+[00:37:33] s1_profile    80/180   1.0 | 9 | ZnO(103)             24.0 s | part elapsed 0:06:28 | part ETA 0:08:05
+[00:37:50] s1_profile    84/180   1.0 | 10 | ZnO(103)            32.8 s | part elapsed 0:06:45 | part ETA 0:07:43
+[00:38:05] s1_profile    88/180   1.0 | 13 | ZnO(103)            19.8 s | part elapsed 0:07:00 | part ETA 0:07:19
+[00:38:21] s1_profile    92/180   1.0 | 15 | ZnO(103)            25.7 s | part elapsed 0:07:16 | part ETA 0:06:57
+[00:38:35] s1_profile    96/180   1.0 | 17 | ZnO(103)            21.6 s | part elapsed 0:07:30 | part ETA 0:06:34
+[00:38:56] s1_profile   100/180   1.0 | 20 | ZnO(103)            21.1 s | part elapsed 0:07:51 | part ETA 0:06:17
+[00:39:11] s1_profile   104/180   1.0 | 22 | PbS(400)            17.4 s | part elapsed 0:08:06 | part ETA 0:05:55
+[00:39:27] s1_profile   108/180   1.0 | 23 | ZnO(103)            24.2 s | part elapsed 0:08:23 | part ETA 0:05:35
+[00:39:39] s1_profile   112/180   1.0 | 25 | ZnO(103)            24.1 s | part elapsed 0:08:35 | part ETA 0:05:12
+[00:39:54] s1_profile   116/180   1.0 | 27 | ZnO(103)            21.8 s | part elapsed 0:08:49 | part ETA 0:04:52
+[00:40:14] s1_profile   120/180   2.0 | 0 | PbS(400)             21.7 s | part elapsed 0:09:10 | part ETA 0:04:35
+[00:40:26] s1_profile   124/180   2.0 | 1 | ZnO(103)             23.0 s | part elapsed 0:09:21 | part ETA 0:04:13
+[00:40:42] s1_profile   128/180   2.0 | 3 | ZnO(103)             25.1 s | part elapsed 0:09:38 | part ETA 0:03:54
+[00:40:59] s1_profile   132/180   2.0 | 5 | ZnO(103)             23.0 s | part elapsed 0:09:55 | part ETA 0:03:36
+[00:41:12] s1_profile   136/180   2.0 | 7 | ZnO(103)             23.0 s | part elapsed 0:10:07 | part ETA 0:03:16
+[00:41:29] s1_profile   140/180   2.0 | 9 | ZnO(103)             22.8 s | part elapsed 0:10:24 | part ETA 0:02:58
+[00:41:47] s1_profile   144/180   2.0 | 11 | ZnO(103)            24.5 s | part elapsed 0:10:43 | part ETA 0:02:40
+[00:42:00] s1_profile   148/180   2.0 | 13 | ZnO(103)            23.5 s | part elapsed 0:10:56 | part ETA 0:02:21
+[00:42:16] s1_profile   152/180   2.0 | 15 | ZnO(103)            22.9 s | part elapsed 0:11:11 | part ETA 0:02:03
+[00:42:35] s1_profile   156/180   2.0 | 18 | PbS(400)            22.3 s | part elapsed 0:11:30 | part ETA 0:01:46
+[00:42:45] s1_profile   160/180   2.0 | 19 | ZnO(103)            21.7 s | part elapsed 0:11:40 | part ETA 0:01:27
+[00:43:01] s1_profile   164/180   2.0 | 22 | PbS(400)            22.4 s | part elapsed 0:11:56 | part ETA 0:01:09
+[00:43:22] s1_profile   168/180   2.0 | 24 | PbS(400)            22.3 s | part elapsed 0:12:17 | part ETA 0:00:52
+[00:43:33] s1_profile   172/180   2.0 | 25 | ZnO(103)            24.6 s | part elapsed 0:12:28 | part ETA 0:00:34
+[00:43:47] s1_profile   176/180   2.0 | 27 | ZnO(103)            23.9 s | part elapsed 0:12:43 | part ETA 0:00:17
+[00:44:06] s1_profile   180/180   2.0 | 29 | ZnO(103)            20.9 s | part elapsed 0:13:01 | part ETA 0:00:00
+--- s1_profile complete at 2026-12-18 00:44
+--- s8_icc: 0 done, 1200 to do; estimate 0:11:00; started 2026-12-18 00:44
+[00:44:39] s8_icc        30/1200  0.5 | free pair | 2 | 8         4.6 s | part elapsed 0:00:33 | part ETA 0:21:29
+[00:44:58] s8_icc        60/1200  0.5 | free pair | 5 | 8         3.6 s | part elapsed 0:00:52 | part ETA 0:16:33
+[00:45:17] s8_icc        90/1200  0.5 | free pair | 8 | 8         4.1 s | part elapsed 0:01:11 | part ETA 0:14:40
+[00:45:36] s8_icc       120/1200  0.5 | free pair | 11 | 9        3.5 s | part elapsed 0:01:29 | part ETA 0:13:29
+[00:45:55] s8_icc       150/1200  0.5 | free pair | 14 | 9        4.0 s | part elapsed 0:01:49 | part ETA 0:12:43
+[00:46:15] s8_icc       180/1200  0.5 | free pair | 17 | 9        4.0 s | part elapsed 0:02:08 | part ETA 0:12:10
+[00:46:35] s8_icc       210/1200  0.5 | Caglioti-constrained pair | 0 | 9    4.7 s | part elapsed 0:02:29 | part ETA 0:11:44
+[00:46:56] s8_icc       240/1200  0.5 | Caglioti-constrained pair | 3 | 9    4.4 s | part elapsed 0:02:50 | part ETA 0:11:21
+[00:47:19] s8_icc       270/1200  0.5 | Caglioti-constrained pair | 6 | 9    4.1 s | part elapsed 0:03:12 | part ETA 0:11:03
+[00:47:41] s8_icc       300/1200  0.5 | Caglioti-constrained pair | 9 | 9    4.1 s | part elapsed 0:03:34 | part ETA 0:10:44
+[00:48:03] s8_icc       330/1200  0.5 | Caglioti-constrained pair | 12 | 8    4.6 s | part elapsed 0:03:56 | part ETA 0:10:24
+[00:48:25] s8_icc       360/1200  0.5 | Caglioti-constrained pair | 16 | 0    4.2 s | part elapsed 0:04:19 | part ETA 0:10:05
+[00:48:45] s8_icc       390/1200  0.5 | Caglioti-constrained pair | 18 | 8    4.4 s | part elapsed 0:04:39 | part ETA 0:09:40
+[00:49:06] s8_icc       420/1200  1.0 | free pair | 1 | 9         4.0 s | part elapsed 0:04:59 | part ETA 0:09:16
+[00:49:25] s8_icc       450/1200  1.0 | free pair | 4 | 9         3.9 s | part elapsed 0:05:19 | part ETA 0:08:51
+[00:49:44] s8_icc       480/1200  1.0 | free pair | 8 | 0         3.9 s | part elapsed 0:05:38 | part ETA 0:08:27
+[00:50:04] s8_icc       510/1200  1.0 | free pair | 10 | 9        3.6 s | part elapsed 0:05:57 | part ETA 0:08:04
+[00:50:24] s8_icc       540/1200  1.0 | free pair | 13 | 8        4.1 s | part elapsed 0:06:17 | part ETA 0:07:41
+[00:50:42] s8_icc       570/1200  1.0 | free pair | 16 | 9        3.8 s | part elapsed 0:06:36 | part ETA 0:07:17
+[00:51:01] s8_icc       600/1200  1.0 | free pair | 19 | 9        3.9 s | part elapsed 0:06:55 | part ETA 0:06:55
+[00:51:23] s8_icc       630/1200  1.0 | Caglioti-constrained pair | 2 | 9    4.4 s | part elapsed 0:07:16 | part ETA 0:06:35
+[00:51:45] s8_icc       660/1200  1.0 | Caglioti-constrained pair | 5 | 9    4.4 s | part elapsed 0:07:38 | part ETA 0:06:15
+[00:52:07] s8_icc       690/1200  1.0 | Caglioti-constrained pair | 8 | 9    4.4 s | part elapsed 0:08:00 | part ETA 0:05:55
+[00:52:28] s8_icc       720/1200  1.0 | Caglioti-constrained pair | 11 | 9    4.3 s | part elapsed 0:08:21 | part ETA 0:05:34
+[00:52:49] s8_icc       750/1200  1.0 | Caglioti-constrained pair | 14 | 6    4.8 s | part elapsed 0:08:43 | part ETA 0:05:14
+[00:53:11] s8_icc       780/1200  1.0 | Caglioti-constrained pair | 17 | 7    4.6 s | part elapsed 0:09:05 | part ETA 0:04:53
+[00:53:33] s8_icc       810/1200  2.0 | free pair | 0 | 9         4.2 s | part elapsed 0:09:26 | part ETA 0:04:32
+[00:53:52] s8_icc       840/1200  2.0 | free pair | 3 | 9         4.1 s | part elapsed 0:09:46 | part ETA 0:04:11
+[00:54:12] s8_icc       870/1200  2.0 | free pair | 6 | 9         3.5 s | part elapsed 0:10:06 | part ETA 0:03:49
+[00:54:31] s8_icc       900/1200  2.0 | free pair | 9 | 8         4.0 s | part elapsed 0:10:25 | part ETA 0:03:28
+[00:54:51] s8_icc       930/1200  2.0 | free pair | 12 | 9        4.2 s | part elapsed 0:10:44 | part ETA 0:03:07
+[00:55:11] s8_icc       960/1200  2.0 | free pair | 15 | 9        3.8 s | part elapsed 0:11:04 | part ETA 0:02:46
+[00:55:29] s8_icc       990/1200  2.0 | free pair | 18 | 9        3.8 s | part elapsed 0:11:23 | part ETA 0:02:24
+[00:55:50] s8_icc      1020/1200  2.0 | Caglioti-constrained pair | 1 | 9    4.4 s | part elapsed 0:11:44 | part ETA 0:02:04
+[00:56:12] s8_icc      1050/1200  2.0 | Caglioti-constrained pair | 4 | 9    4.4 s | part elapsed 0:12:05 | part ETA 0:01:43
+[00:56:33] s8_icc      1080/1200  2.0 | Caglioti-constrained pair | 7 | 9    4.4 s | part elapsed 0:12:27 | part ETA 0:01:23
+[00:56:55] s8_icc      1110/1200  2.0 | Caglioti-constrained pair | 10 | 9    4.1 s | part elapsed 0:12:48 | part ETA 0:01:02
+[00:57:16] s8_icc      1140/1200  2.0 | Caglioti-constrained pair | 13 | 9    4.3 s | part elapsed 0:13:10 | part ETA 0:00:41
+[00:57:38] s8_icc      1170/1200  2.0 | Caglioti-constrained pair | 16 | 9    3.7 s | part elapsed 0:13:32 | part ETA 0:00:20
+[00:57:58] s8_icc      1200/1200  2.0 | Caglioti-constrained pair | 19 | 8    3.9 s | part elapsed 0:13:51 | part ETA 0:00:00
+--- s8_icc complete at 2026-12-18 00:57
+--- s2_boot: 0 done, 250 to do; estimate 0:57:38; started 2026-12-18 00:57
+[00:59:31] s2_boot        6/250   29 | 0                         93.1 s | part elapsed 0:01:33 | part ETA 1:03:06
+[01:01:04] s2_boot       12/250   29 | 11                        93.6 s | part elapsed 0:03:06 | part ETA 1:01:42
+[01:02:39] s2_boot       18/250   29 | 16                        95.2 s | part elapsed 0:04:41 | part ETA 1:00:26
+[01:04:14] s2_boot       24/250   29 | 23                        95.4 s | part elapsed 0:06:16 | part ETA 0:59:07
+[01:05:48] s2_boot       30/250   29 | 29                        93.8 s | part elapsed 0:07:50 | part ETA 0:57:31
+[01:07:23] s2_boot       36/250   29 | 35                        94.7 s | part elapsed 0:09:25 | part ETA 0:56:00
+[01:08:56] s2_boot       42/250   29 | 40                        95.7 s | part elapsed 0:10:58 | part ETA 0:54:20
+[01:10:32] s2_boot       48/250   29 | 47                        95.9 s | part elapsed 0:12:34 | part ETA 0:52:54
+[01:12:05] s2_boot       54/250   0 | 3                          93.3 s | part elapsed 0:14:07 | part ETA 0:51:16
+[01:13:39] s2_boot       60/250   0 | 9                          93.5 s | part elapsed 0:15:40 | part ETA 0:49:39
+[01:15:12] s2_boot       66/250   0 | 15                         93.2 s | part elapsed 0:17:14 | part ETA 0:48:03
+[01:16:43] s2_boot       72/250   0 | 20                         94.4 s | part elapsed 0:18:45 | part ETA 0:46:23
+[01:18:16] s2_boot       78/250   0 | 26                         94.0 s | part elapsed 0:20:18 | part ETA 0:44:47
+[01:19:48] s2_boot       84/250   0 | 33                         91.6 s | part elapsed 0:21:50 | part ETA 0:43:09
+[01:21:21] s2_boot       90/250   0 | 39                         93.5 s | part elapsed 0:23:23 | part ETA 0:41:35
+[01:22:56] s2_boot       96/250   0 | 45                         94.3 s | part elapsed 0:24:57 | part ETA 0:40:02
+[01:24:30] s2_boot      102/250   13 | 1                         94.3 s | part elapsed 0:26:32 | part ETA 0:38:30
+[01:26:03] s2_boot      108/250   13 | 7                         93.2 s | part elapsed 0:28:05 | part ETA 0:36:56
+[01:27:37] s2_boot      114/250   13 | 13                        94.1 s | part elapsed 0:29:39 | part ETA 0:35:23
+[01:29:11] s2_boot      120/250   13 | 19                        94.0 s | part elapsed 0:31:13 | part ETA 0:33:49
+[01:30:45] s2_boot      126/250   13 | 25                        93.9 s | part elapsed 0:32:47 | part ETA 0:32:16
+[01:32:20] s2_boot      132/250   13 | 31                        94.8 s | part elapsed 0:34:22 | part ETA 0:30:43
+[01:33:55] s2_boot      138/250   13 | 37                        95.3 s | part elapsed 0:35:57 | part ETA 0:29:11
+[01:35:29] s2_boot      144/250   13 | 43                        93.9 s | part elapsed 0:37:31 | part ETA 0:27:37
+[01:37:03] s2_boot      150/250   8 | 1                          84.9 s | part elapsed 0:39:05 | part ETA 0:26:03
+[01:38:30] s2_boot      156/250   8 | 5                          87.6 s | part elapsed 0:40:32 | part ETA 0:24:25
+[01:39:57] s2_boot      162/250   8 | 11                         87.1 s | part elapsed 0:41:59 | part ETA 0:22:48
+[01:41:23] s2_boot      168/250   8 | 17                         85.7 s | part elapsed 0:43:25 | part ETA 0:21:11
+[01:42:52] s2_boot      174/250   8 | 23                         89.0 s | part elapsed 0:44:54 | part ETA 0:19:36
+[01:44:19] s2_boot      180/250   8 | 29                         86.6 s | part elapsed 0:46:21 | part ETA 0:18:01
+[01:45:48] s2_boot      186/250   8 | 34                         93.1 s | part elapsed 0:47:50 | part ETA 0:16:27
+[01:47:22] s2_boot      192/250   8 | 41                         94.0 s | part elapsed 0:49:24 | part ETA 0:14:55
+[01:48:55] s2_boot      198/250   8 | 47                         93.2 s | part elapsed 0:50:57 | part ETA 0:13:22
+[01:50:27] s2_boot      204/250   4 | 3                          92.1 s | part elapsed 0:52:29 | part ETA 0:11:50
+[01:52:00] s2_boot      210/250   4 | 9                          92.8 s | part elapsed 0:54:02 | part ETA 0:10:17
+[01:53:31] s2_boot      216/250   4 | 15                         91.4 s | part elapsed 0:55:33 | part ETA 0:08:44
+[01:55:04] s2_boot      222/250   4 | 21                         92.4 s | part elapsed 0:57:05 | part ETA 0:07:12
+[01:56:36] s2_boot      228/250   4 | 27                         92.6 s | part elapsed 0:58:38 | part ETA 0:05:39
+[01:58:08] s2_boot      234/250   4 | 33                         92.4 s | part elapsed 1:00:10 | part ETA 0:04:06
+[01:59:42] s2_boot      240/250   4 | 39                         93.7 s | part elapsed 1:01:44 | part ETA 0:02:34
+[02:01:09] s2_boot      246/250   4 | 45                         86.9 s | part elapsed 1:03:11 | part ETA 0:01:01
+[02:01:55] s2_boot      250/250   4 | 49                         79.1 s | part elapsed 1:03:57 | part ETA 0:00:00
+--- s2_boot complete at 2026-12-18 02:01
+--- s3_boot: 0 done, 18000 to do; estimate 0:35:00; started 2026-12-18 02:01
+[02:02:48] s3_boot      450/18000 0.03 | 2 | 50                   0.7 s | part elapsed 0:00:52 | part ETA 0:34:12
+[02:03:41] s3_boot      900/18000 0.03 | 4 | 99                   0.7 s | part elapsed 0:01:45 | part ETA 0:33:25
+[02:04:33] s3_boot     1350/18000 0.03 | 6 | 149                  0.7 s | part elapsed 0:02:37 | part ETA 0:32:28
+[02:05:26] s3_boot     1800/18000 0.03 | 8 | 199                  0.6 s | part elapsed 0:03:30 | part ETA 0:31:38
+[02:06:19] s3_boot     2250/18000 0.03 | 11 | 50                  0.6 s | part elapsed 0:04:23 | part ETA 0:30:44
+[02:07:12] s3_boot     2700/18000 0.03 | 13 | 100                 0.7 s | part elapsed 0:05:16 | part ETA 0:29:53
+[02:08:05] s3_boot     3150/18000 0.03 | 15 | 149                 0.8 s | part elapsed 0:06:09 | part ETA 0:29:00
+[02:08:58] s3_boot     3600/18000 0.03 | 17 | 199                 0.7 s | part elapsed 0:07:02 | part ETA 0:28:08
+[02:09:50] s3_boot     4050/18000 0.03 | 20 | 50                  0.7 s | part elapsed 0:07:54 | part ETA 0:27:16
+[02:10:44] s3_boot     4500/18000 0.03 | 22 | 99                  0.7 s | part elapsed 0:08:48 | part ETA 0:26:24
+[02:11:36] s3_boot     4950/18000 0.03 | 24 | 150                 0.6 s | part elapsed 0:09:40 | part ETA 0:25:29
+[02:12:28] s3_boot     5400/18000 0.03 | 26 | 199                 0.8 s | part elapsed 0:10:32 | part ETA 0:24:36
+[02:13:21] s3_boot     5850/18000 0.03 | 29 | 48                  0.8 s | part elapsed 0:11:25 | part ETA 0:23:43
+[02:14:14] s3_boot     6300/18000 0.08 | 1 | 99                   0.7 s | part elapsed 0:12:18 | part ETA 0:22:51
+[02:15:06] s3_boot     6750/18000 0.08 | 3 | 149                  0.7 s | part elapsed 0:13:10 | part ETA 0:21:57
+[02:15:59] s3_boot     7200/18000 0.08 | 6 | 0                    0.6 s | part elapsed 0:14:03 | part ETA 0:21:05
+[02:16:52] s3_boot     7650/18000 0.08 | 8 | 49                   0.7 s | part elapsed 0:14:56 | part ETA 0:20:12
+[02:17:45] s3_boot     8100/18000 0.08 | 10 | 99                  0.7 s | part elapsed 0:15:49 | part ETA 0:19:19
+[02:18:38] s3_boot     8550/18000 0.08 | 12 | 149                 0.6 s | part elapsed 0:16:42 | part ETA 0:18:27
+[02:19:39] s3_boot     9000/18000 0.08 | 14 | 199                 0.7 s | part elapsed 0:17:43 | part ETA 0:17:43
+[02:20:32] s3_boot     9450/18000 0.08 | 17 | 49                  0.7 s | part elapsed 0:18:36 | part ETA 0:16:50
+[02:21:25] s3_boot     9900/18000 0.08 | 19 | 99                  0.7 s | part elapsed 0:19:29 | part ETA 0:15:56
+[02:22:18] s3_boot    10350/18000 0.08 | 21 | 149                 0.7 s | part elapsed 0:20:22 | part ETA 0:15:03
+[02:23:11] s3_boot    10800/18000 0.08 | 23 | 199                 0.7 s | part elapsed 0:21:15 | part ETA 0:14:10
+[02:24:08] s3_boot    11250/18000 0.08 | 26 | 49                  0.7 s | part elapsed 0:22:12 | part ETA 0:13:19
+[02:25:00] s3_boot    11700/18000 0.08 | 28 | 99                  0.7 s | part elapsed 0:23:05 | part ETA 0:12:25
+[02:25:53] s3_boot    12150/18000 0.15 | 0 | 149                  0.7 s | part elapsed 0:23:57 | part ETA 0:11:32
+[02:26:46] s3_boot    12600/18000 0.15 | 2 | 198                  0.7 s | part elapsed 0:24:50 | part ETA 0:10:38
+[02:27:39] s3_boot    13050/18000 0.15 | 5 | 49                   0.6 s | part elapsed 0:25:44 | part ETA 0:09:45
+[02:28:32] s3_boot    13500/18000 0.15 | 7 | 100                  0.7 s | part elapsed 0:26:37 | part ETA 0:08:52
+[02:29:26] s3_boot    13950/18000 0.15 | 9 | 150                  0.5 s | part elapsed 0:27:30 | part ETA 0:07:59
+[02:30:19] s3_boot    14400/18000 0.15 | 12 | 0                   0.7 s | part elapsed 0:28:23 | part ETA 0:07:05
+[02:31:12] s3_boot    14850/18000 0.15 | 14 | 49                  0.7 s | part elapsed 0:29:16 | part ETA 0:06:12
+[02:32:05] s3_boot    15300/18000 0.15 | 16 | 101                 0.6 s | part elapsed 0:30:09 | part ETA 0:05:19
+[02:32:58] s3_boot    15750/18000 0.15 | 18 | 149                 0.8 s | part elapsed 0:31:02 | part ETA 0:04:26
+[02:33:51] s3_boot    16200/18000 0.15 | 20 | 199                 0.7 s | part elapsed 0:31:55 | part ETA 0:03:32
+[02:34:44] s3_boot    16650/18000 0.15 | 23 | 49                  0.7 s | part elapsed 0:32:48 | part ETA 0:02:39
+[02:35:37] s3_boot    17100/18000 0.15 | 25 | 101                 0.6 s | part elapsed 0:33:41 | part ETA 0:01:46
+[02:36:30] s3_boot    17550/18000 0.15 | 27 | 149                 0.7 s | part elapsed 0:34:34 | part ETA 0:00:53
+[02:37:23] s3_boot    18000/18000 0.15 | 29 | 199                 0.6 s | part elapsed 0:35:27 | part ETA 0:00:00
+--- s3_boot complete at 2026-12-18 02:37
+--- s1_boot: 0 done, 18000 to do; estimate 3:15:00; started 2026-12-18 02:37
+[02:42:19] s1_boot      450/18000 0.5 | 2 | 48                    4.0 s | part elapsed 0:04:55 | part ETA 3:12:20
+[02:47:12] s1_boot      900/18000 0.5 | 4 | 100                   3.8 s | part elapsed 0:09:48 | part ETA 3:06:27
+[02:52:06] s1_boot     1350/18000 0.5 | 6 | 149                   4.0 s | part elapsed 0:14:43 | part ETA 3:01:30
+[02:57:00] s1_boot     1800/18000 0.5 | 8 | 199                   3.6 s | part elapsed 0:19:36 | part ETA 2:56:29
+[03:01:49] s1_boot     2250/18000 0.5 | 11 | 49                   3.8 s | part elapsed 0:24:26 | part ETA 2:51:02
+[03:06:42] s1_boot     2700/18000 0.5 | 13 | 98                   3.9 s | part elapsed 0:29:18 | part ETA 2:46:04
+[03:11:35] s1_boot     3150/18000 0.5 | 15 | 149                  4.0 s | part elapsed 0:34:11 | part ETA 2:41:12
+[03:16:27] s1_boot     3600/18000 0.5 | 18 | 0                    3.7 s | part elapsed 0:39:03 | part ETA 2:36:15
+[03:21:19] s1_boot     4050/18000 0.5 | 20 | 49                   4.0 s | part elapsed 0:43:55 | part ETA 2:31:18
+[03:26:11] s1_boot     4500/18000 0.5 | 22 | 99                   3.8 s | part elapsed 0:48:47 | part ETA 2:26:23
+[03:31:02] s1_boot     4950/18000 0.5 | 24 | 149                  3.7 s | part elapsed 0:53:38 | part ETA 2:21:25
+[03:35:55] s1_boot     5400/18000 0.5 | 26 | 199                  4.3 s | part elapsed 0:58:31 | part ETA 2:16:34
+[03:40:46] s1_boot     5850/18000 0.5 | 29 | 49                   3.9 s | part elapsed 1:03:22 | part ETA 2:11:38
+[03:45:39] s1_boot     6300/18000 1.0 | 1 | 99                    3.8 s | part elapsed 1:08:16 | part ETA 2:06:46
+[03:50:31] s1_boot     6750/18000 1.0 | 3 | 149                   4.0 s | part elapsed 1:13:07 | part ETA 2:01:52
+[03:55:20] s1_boot     7200/18000 1.0 | 5 | 199                   3.9 s | part elapsed 1:17:57 | part ETA 1:56:56
+[04:00:11] s1_boot     7650/18000 1.0 | 8 | 49                    3.8 s | part elapsed 1:22:48 | part ETA 1:52:01
+[04:05:02] s1_boot     8100/18000 1.0 | 10 | 99                   3.8 s | part elapsed 1:27:38 | part ETA 1:47:07
+[04:09:52] s1_boot     8550/18000 1.0 | 12 | 149                  3.9 s | part elapsed 1:32:28 | part ETA 1:42:12
+[04:14:41] s1_boot     9000/18000 1.0 | 14 | 199                  3.8 s | part elapsed 1:37:18 | part ETA 1:37:18
+[04:19:31] s1_boot     9450/18000 1.0 | 17 | 49                   3.7 s | part elapsed 1:42:07 | part ETA 1:32:24
+[04:24:21] s1_boot     9900/18000 1.0 | 19 | 99                   4.2 s | part elapsed 1:46:58 | part ETA 1:27:31
+[04:29:12] s1_boot    10350/18000 1.0 | 21 | 149                  3.9 s | part elapsed 1:51:49 | part ETA 1:22:38
+==============================================================================
+run started:   2026-12-18T13:03:20
+command:       uncertainty_runs.py 
+git commit:    a3a6c09
+python:        3.9.13 (.\.venv\Scripts\python.exe)
+platform:      Windows-10-10.0.26300-SP0
+cpu:           Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz; logical cores 12; worker processes 6
+threads:       OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1
+pip freeze:
+    cma==4.5.0
+    colorama==0.4.6
+    contourpy==1.3.0
+    cycler==0.12.1
+    exceptiongroup==1.3.1
+    fonttools==4.60.2
+    importlib_resources==6.5.2
+    iniconfig==2.1.0
+    kiwisolver==1.4.7
+    matplotlib==3.9.4
+    numpy==2.0.2
+    packaging==26.3
+    pandas==2.3.3
+    pillow==11.3.0
+    pluggy==1.6.0
+    Pygments==2.21.0
+    pyparsing==3.3.3
+    pytest==8.4.2
+    python-dateutil==2.9.0.post0
+    pytz==2026.5
+    scipy==1.13.1
+    six==1.17.0
+    tomli==2.5.0
+    typing_extensions==4.16.0
+    tzdata==2026.5
+    zipp==3.23.1
+run 20261218-130320: seeds 30, B 200 (s1, s3), B 50 on 5 seeds (s2), grid 25 x 4000 evals, 100 starts, ICC 20 x 10, scale 1.0; independent streams
+==============================================================================
+--- s1_base: 90 done, 0 to do; estimate 0:00:00; started 2026-12-18 13:04
+--- s2_base: 30 done, 0 to do; estimate 0:00:00; started 2026-12-18 13:04
+--- s3_base: 90 done, 0 to do; estimate 0:00:00; started 2026-12-18 13:04
+--- s1_profile: 180 done, 0 to do; estimate 0:00:00; started 2026-12-18 13:04
+--- s8_icc: 1200 done, 0 to do; estimate 0:00:00; started 2026-12-18 13:04
+--- s2_boot: 250 done, 0 to do; estimate 0:00:00; started 2026-12-18 13:04
+--- s3_boot: 18000 done, 0 to do; estimate 0:00:00; started 2026-12-18 13:04
+--- s1_boot: 10357 done, 7643 to do; estimate 1:22:47; started 2026-12-18 13:04
+[13:06:29] s1_boot      191/7643  1.0 | 22 | 148                  3.3 s | part elapsed 0:02:19 | part ETA 1:30:58
+[13:08:23] s1_boot      382/7643  1.0 | 23 | 138                  3.5 s | part elapsed 0:04:13 | part ETA 1:20:19
+[13:10:26] s1_boot      573/7643  1.0 | 24 | 130                  3.3 s | part elapsed 0:06:17 | part ETA 1:17:33
+[13:12:23] s1_boot      764/7643  1.0 | 25 | 121                  3.4 s | part elapsed 0:08:13 | part ETA 1:14:03
+[13:14:20] s1_boot      955/7643  1.0 | 26 | 111                  3.8 s | part elapsed 0:10:10 | part ETA 1:11:13
+[13:16:17] s1_boot     1146/7643  1.0 | 27 | 101                  3.6 s | part elapsed 0:12:07 | part ETA 1:08:46
+[13:18:09] s1_boot     1337/7643  1.0 | 28 | 92                   3.4 s | part elapsed 0:13:59 | part ETA 1:05:58
+[13:20:03] s1_boot     1528/7643  1.0 | 29 | 84                   3.9 s | part elapsed 0:15:54 | part ETA 1:03:38
+[13:22:03] s1_boot     1719/7643  2.0 | 0 | 74                    4.0 s | part elapsed 0:17:54 | part ETA 1:01:41
+[13:24:01] s1_boot     1910/7643  2.0 | 1 | 66                    4.0 s | part elapsed 0:19:51 | part ETA 0:59:35
+[13:25:52] s1_boot     2101/7643  2.0 | 2 | 58                    3.1 s | part elapsed 0:21:43 | part ETA 0:57:17
+[13:27:44] s1_boot     2292/7643  2.0 | 3 | 47                    3.9 s | part elapsed 0:23:35 | part ETA 0:55:03
+[13:29:36] s1_boot     2483/7643  2.0 | 4 | 40                    3.2 s | part elapsed 0:25:26 | part ETA 0:52:53
+[13:31:29] s1_boot     2674/7643  2.0 | 5 | 28                    4.3 s | part elapsed 0:27:20 | part ETA 0:50:47
+[13:33:32] s1_boot     2865/7643  2.0 | 6 | 21                    3.1 s | part elapsed 0:29:23 | part ETA 0:49:00
+[13:35:34] s1_boot     3056/7643  2.0 | 7 | 12                    4.3 s | part elapsed 0:31:25 | part ETA 0:47:09
+[13:37:39] s1_boot     3247/7643  2.0 | 8 | 3                     4.4 s | part elapsed 0:33:29 | part ETA 0:45:20
+[13:39:38] s1_boot     3438/7643  2.0 | 8 | 193                   4.0 s | part elapsed 0:35:28 | part ETA 0:43:23
+[13:41:27] s1_boot     3629/7643  2.0 | 9 | 186                   3.1 s | part elapsed 0:37:17 | part ETA 0:41:15
+[13:43:17] s1_boot     3820/7643  2.0 | 10 | 176                  4.1 s | part elapsed 0:39:07 | part ETA 0:39:09
+[13:45:06] s1_boot     4011/7643  2.0 | 11 | 165                  4.1 s | part elapsed 0:40:56 | part ETA 0:37:04
+[13:46:54] s1_boot     4202/7643  2.0 | 12 | 160                  2.8 s | part elapsed 0:42:44 | part ETA 0:35:00
+[13:48:44] s1_boot     4393/7643  2.0 | 13 | 149                  3.4 s | part elapsed 0:44:34 | part ETA 0:32:58
+[13:50:32] s1_boot     4584/7643  2.0 | 14 | 140                  3.8 s | part elapsed 0:46:23 | part ETA 0:30:57
+[13:52:22] s1_boot     4775/7643  2.0 | 15 | 129                  4.1 s | part elapsed 0:48:12 | part ETA 0:28:57
+[13:54:11] s1_boot     4966/7643  2.0 | 16 | 121                  3.8 s | part elapsed 0:50:01 | part ETA 0:26:58
+[13:55:59] s1_boot     5157/7643  2.0 | 17 | 111                  4.2 s | part elapsed 0:51:49 | part ETA 0:24:59
+[13:57:47] s1_boot     5348/7643  2.0 | 18 | 103                  3.5 s | part elapsed 0:53:37 | part ETA 0:23:00
+[13:59:38] s1_boot     5539/7643  2.0 | 19 | 94                   4.1 s | part elapsed 0:55:28 | part ETA 0:21:04
+[14:01:28] s1_boot     5730/7643  2.0 | 20 | 86                   3.4 s | part elapsed 0:57:18 | part ETA 0:19:08
+[14:03:17] s1_boot     5921/7643  2.0 | 21 | 78                   3.2 s | part elapsed 0:59:08 | part ETA 0:17:11
+[14:05:06] s1_boot     6112/7643  2.0 | 22 | 71                   2.7 s | part elapsed 1:00:57 | part ETA 0:15:16
+[14:07:01] s1_boot     6303/7643  2.0 | 23 | 58                   3.7 s | part elapsed 1:02:51 | part ETA 0:13:21
+[14:08:50] s1_boot     6494/7643  2.0 | 24 | 50                   4.0 s | part elapsed 1:04:40 | part ETA 0:11:26
+[14:10:39] s1_boot     6685/7643  2.0 | 25 | 40                   3.5 s | part elapsed 1:06:29 | part ETA 0:09:31
+[14:12:27] s1_boot     6876/7643  2.0 | 26 | 32                   3.1 s | part elapsed 1:08:17 | part ETA 0:07:37
+[14:14:17] s1_boot     7067/7643  2.0 | 27 | 23                   3.1 s | part elapsed 1:10:07 | part ETA 0:05:42
+[14:16:12] s1_boot     7258/7643  2.0 | 28 | 13                   3.9 s | part elapsed 1:12:02 | part ETA 0:03:49
+[14:18:01] s1_boot     7449/7643  2.0 | 29 | 4                    4.2 s | part elapsed 1:13:52 | part ETA 0:01:55
+[14:19:50] s1_boot     7640/7643  2.0 | 29 | 196                  3.5 s | part elapsed 1:15:41 | part ETA 0:00:01
+[14:19:51] s1_boot     7643/7643  2.0 | 29 | 199                  2.3 s | part elapsed 1:15:41 | part ETA 0:00:00
+--- s1_boot complete at 2026-12-18 14:19
+ALL DONE in 1:15:46

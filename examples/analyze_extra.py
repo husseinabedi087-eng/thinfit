@@ -23,9 +23,10 @@ from analyze_full import holm, paired_wilcoxon, fmt  # noqa: E402
 from summary import _table  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-FULL = os.path.join(ROOT, "results", "full")
-DST = os.path.join(FULL, "analysis_extra")
-FIG = os.path.join(ROOT, "figures", "full")
+FULL = os.path.join(ROOT, "results", "full")        # input folder (--in)
+DST = os.path.join(FULL, "analysis_extra")          # output folder (--dst)
+FIG = os.path.join(ROOT, "figures", "full")         # figure folder (--figures)
+INDEPENDENT = False  # study 8 replicate-0 refit: data/optimizer streams as in the input CSVs
 figures.OBJECTIVE = "deviance"
 
 
@@ -259,7 +260,8 @@ def fig_study7(d, best, conds):
 # ======================================================================= Part C: Study 8
 def mc_threshold(mu, dim, n_draw=2000, seed0=100000):
     """99th percentile of Poisson deviance / (N - dim) at the generating mean `mu`."""
-    rng = np.random.default_rng(seed0)
+    from thinfit import stream_seeds
+    rng = np.random.default_rng(stream_seeds(seed0, INDEPENDENT)[0])  # data stream, as the runs
     mu = np.maximum(np.asarray(mu, float), 1e-6)
     vals = []
     for _ in range(n_draw):
@@ -271,7 +273,7 @@ def mc_threshold(mu, dim, n_draw=2000, seed0=100000):
 
 def part_c(md):
     import extra_studies as E
-    from thinfit import run
+    from thinfit import run, stream_seeds
     from thinfit.xrd import XRDModel
     from thinfit.semireal import CagliotiPairModel
     from thinfit.scherrer import window_model
@@ -303,12 +305,13 @@ def part_c(md):
     # Monte Carlo thresholds for the pair fits (per separation and model), from replicate 0
     thr_rows, examples = [], {}
     for s in E.STUDY8_SEPARATIONS:
-        x, y, (pg, pz), info = E.study8_data(s, 0)
+        data_seed, opt_seed = stream_seeds(0, INDEPENDENT)
+        x, y, (pg, pz), info = E.study8_data(s, 0, data_seed)
         windows = [(pg - 0.3, pg + 0.3), (pz - 0.3, pz + 0.3)]
         fm = XRDModel(x, y, windows, width_model="free", bg_order=2, objective_type="deviance")
         cm = CagliotiPairModel(x, y, windows, bg_order=2, objective_type="deviance",
                                caglioti=[ref["galena"]["caglioti"], ref["zincite"]["caglioti"]])
-        rf, rc = run("MS-TRF", fm, E.STUDY8_BUDGET, seed=0), run("MS-TRF", cm, E.STUDY8_BUDGET, seed=0)
+        rf, rc = run("MS-TRF", fm, E.STUDY8_BUDGET, seed=opt_seed), run("MS-TRF", cm, E.STUDY8_BUDGET, seed=opt_seed)
         mu = fm.simulate(rf.x)
         for mod, dim in (("free pair", fm.dim), ("Caglioti-constrained pair", cm.dim)):
             thr_rows.append(dict(sep_factor=s, model=mod, n_points=len(x), dim=dim, threshold=mc_threshold(mu, dim)))
@@ -432,10 +435,21 @@ def fig_study8(best, examples, thr):
 
 # ======================================================================= main
 def main():
+    global FULL, DST, FIG, INDEPENDENT
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="A,B,C")
+    ap.add_argument("--in", dest="src", default=FULL, help="folder with study6-8 CSVs and analysis/ of studies 1-5")
+    ap.add_argument("--dst", default="", help="output folder (default <in>/analysis_extra)")
+    ap.add_argument("--figures", default=FIG)
     a = ap.parse_args()
+    FULL, FIG = os.path.abspath(a.src), os.path.abspath(a.figures)
+    DST = os.path.abspath(a.dst) if a.dst else os.path.join(FULL, "analysis_extra")
+    s8 = os.path.join(FULL, "study8.csv")
+    if os.path.exists(s8):  # the replicate-0 refit must use the same streams as the runs
+        col = pd.read_csv(s8, usecols=lambda c: c == "independent_streams")
+        INDEPENDENT = bool(len(col.columns) and col.iloc[:, 0].astype(str).eq("True").all())
     os.makedirs(DST, exist_ok=True)
+    os.makedirs(FIG, exist_ok=True)
     parts = [s.strip().upper() for s in a.only.split(",")]
     md = ["# Additional studies 6-8: tables\n\n",
           "Wilcoxon signed-rank tests are two-sided and paired by seed; p_holm is Holm-corrected within "

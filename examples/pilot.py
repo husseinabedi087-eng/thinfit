@@ -27,7 +27,8 @@ import numpy as np  # noqa: E402
 from scipy.stats import chi2 as chi2_dist  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from thinfit import synth, run, metrics, classic_tauc, classic_urbach  # noqa: E402
+from thinfit import synth, run, metrics, classic_tauc, classic_urbach, stream_seeds  # noqa: E402
+from thinfit.xrd import XRDModel  # noqa: E402
 import envinfo  # noqa: E402
 
 XRD_METHODS = ["MS-TRF", "DE", "PSO", "GWO", "CMA-ES", "CMA-ES+TRF"]
@@ -38,7 +39,8 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "results")
 def _xrd_row(model, truth, res, extra):
     rec = metrics.xrd_recovery(model, res.x, truth)
     row = dict(extra, method=res.method, chi2=res.f, chi2_true=model.objective(truth),
-               chi2_red=model.reduced_chi2(res.x), evals=res.evals, seconds=round(res.seconds, 2),
+               chi2_red=model.reduced_chi2(res.x), evals=res.evals, evals_used=res.evals,
+               seconds=round(res.seconds, 2),
                max_fwhm_rel_err=float(rec["fwhm_rel_err"].max()),
                max_pos_err_deg=float(rec["pos_err_deg"].max()),
                recovered=metrics.recovered(model, res.x, truth))
@@ -59,44 +61,96 @@ def _xrd_row(model, truth, res, extra):
 
 # One fit per call (fit_*), so a long run can store and resume fit by fit;
 # task_* wrap them for Pool.map with the argument tuples used by the pilot.
-def fit_study1(sep, seed, method, budget, objective_type="neyman"):
-    model, truth, _ = synth.overlap_pair(separation_fwhm=sep, seed=seed, objective_type=objective_type)
-    res = run(method, model, budget, seed=seed)
+#
+# legacy_methods: True reproduces the original CMA-ES+TRF (stops after one TRF run) and CMA-ES
+# (one pycma seed for all IPOP restarts); False (default) fills the hybrid's budget with TRF
+# restarts and draws a fresh pycma seed per restart (see thinfit.optimizers.run).
+# independent_streams: True (default for new runs) draws the data and the optimizer from the
+# two children of SeedSequence(seed); False reproduces the original runs, where both used
+# default_rng(seed) and therefore the same stream (see thinfit.optimizers.stream_seeds).
+# details: optional dict, filled with the per-fit record for the side file (best-fit vector in
+# physical units, convergence history, restart counts); see fit_details.
+def param_names(model):
+    """Names of the entries of a model's parameter vector (physical units)."""
+    if isinstance(model, XRDModel):
+        per_peak = {"free": ["x0", "height", "fwhm", "eta"], "shared_eta": ["x0", "height", "fwhm"],
+                    "wh": ["x0", "height"]}.get(model.width_model, ["x0", "height", "fwhm", "eta"])
+        if model.per_peak == 3 and model.width_model == "free":  # CagliotiPairModel: [x0, h, eta]
+            per_peak = ["x0", "height", "eta"]
+        per_phase = {"free": [], "shared_eta": ["eta"], "wh": ["D", "eps", "eta"]}[model.width_model]
+        if model.per_phase == 0:
+            per_phase = []
+        names = [f"{lab}:{k}" for lab in model.labels for k in per_peak]
+        names += [f"phase{p}:{k}" for p in range(model.n_phases) for k in per_phase]
+        return names + [f"bg{i}" for i in range(model.n_bg)]
+    return list(getattr(model, "labels", [f"p{i}" for i in range(model.dim)]))
+
+
+def fit_details(details, res, model, budget):
+    """Fill `details` (if given) with the per-fit record for the side file."""
+    if details is None:
+        return
+    details.update(method=res.method, budget=int(budget), evals_used=int(res.evals),
+                   best_f=float(res.f), seconds=float(res.seconds),
+                   x=[float(v) for v in res.x], x_names=param_names(model),
+                   history=[[int(e), float(f)] for e, f in res.history],
+                   ms_trf_restarts=int(res.info.get("ms_trf_restarts", 0)),
+                   trf_runs=int(res.info.get("trf_runs", 0)),
+                   cma_restarts=len(res.info.get("cma_popsizes", [])),
+                   cma_popsizes=[int(v) for v in res.info.get("cma_popsizes", [])],
+                   cma_seeds=[int(v) for v in res.info.get("cma_seeds", [])])
+
+
+def fit_study1(sep, seed, method, budget, objective_type="neyman", independent_streams=True,
+               legacy_methods=False, details=None):
+    data_seed, opt_seed = stream_seeds(seed, independent_streams)
+    model, truth, _ = synth.overlap_pair(separation_fwhm=sep, seed=data_seed, objective_type=objective_type)
+    res = run(method, model, budget, seed=opt_seed, legacy=legacy_methods)
+    fit_details(details, res, model, budget)
     return _xrd_row(model, truth, res, dict(separation_fwhm=sep, seed=seed))
 
 
-def fit_study2(wm, seed, method, budget, objective_type="neyman"):
-    model, truth, _ = synth.full_pattern(width_model=wm, seed=seed, objective_type=objective_type)
-    res = run(method, model, budget, seed=seed)
+def fit_study2(wm, seed, method, budget, objective_type="neyman", independent_streams=True,
+               legacy_methods=False, details=None):
+    data_seed, opt_seed = stream_seeds(seed, independent_streams)
+    model, truth, _ = synth.full_pattern(width_model=wm, seed=data_seed, objective_type=objective_type)
+    res = run(method, model, budget, seed=opt_seed, legacy=legacy_methods)
+    fit_details(details, res, model, budget)
     return _xrd_row(model, truth, res, dict(width_model=wm, dim=model.dim, seed=seed, budget=budget))
 
 
 TANGENT = "Tangent (conventional)"
 
 
-def fit_study3(eu, seed, method, budget):
-    model, truth, _ = synth.absorption_edge(eu=eu, seed=seed)
+def fit_study3(eu, seed, method, budget, independent_streams=True, legacy_methods=False, details=None):
+    data_seed, opt_seed = stream_seeds(seed, independent_streams)
+    model, truth, _ = synth.absorption_edge(eu=eu, seed=data_seed)
     if method == TANGENT:
         eg_c = classic_tauc(model.E, model.y, m=0.5)
         eu_c = classic_urbach(model.E, model.y - model.y.min(), eg_c)
         return dict(eu_true=eu, seed=seed, method=TANGENT, eg_fit=eg_c, eu_fit=eu_c,
-                    eg_true=truth[0], chi2=np.nan, evals=0)
-    res = run(method, model, budget, seed=seed)
+                    eg_true=truth[0], chi2=np.nan, evals=0, evals_used=0)
+    res = run(method, model, budget, seed=opt_seed, legacy=legacy_methods)
+    fit_details(details, res, model, budget)
     return dict(eu_true=eu, seed=seed, method=res.method, eg_fit=res.x[0], eu_fit=res.x[1],
-                eg_true=truth[0], chi2=res.f, evals=res.evals, seconds=round(res.seconds, 2))
+                eg_true=truth[0], chi2=res.f, evals=res.evals, evals_used=res.evals,
+                seconds=round(res.seconds, 2))
 
 
+# the pilot wrappers reproduce the original runs: same stream for data and optimizer, and the
+# original hybrid / CMA-ES restart behaviour (legacy_methods=True)
 def task_study1(args):
-    return fit_study1(*args)
+    return fit_study1(*args, independent_streams=False, legacy_methods=True)
 
 
 def task_study2(args):
-    return fit_study2(*args)
+    return fit_study2(*args, independent_streams=False, legacy_methods=True)
 
 
 def task_study3(args):
     eu, seed, budget = args
-    return [fit_study3(eu, seed, m, budget) for m in [TANGENT] + EDGE_METHODS]
+    return [fit_study3(eu, seed, m, budget, independent_streams=False, legacy_methods=True)
+            for m in [TANGENT] + EDGE_METHODS]
 
 
 LAB = synth.LAB_INSTRUMENT
@@ -119,16 +173,19 @@ def _gof(chi2, n, dim):
     return chi2 / dof, float(chi2_dist.sf(chi2, dof))
 
 
-def fit_study4(scen, fit_type, seed, budget, method="CMA-ES+TRF", objective_type="neyman"):
+def fit_study4(scen, fit_type, seed, budget, method="CMA-ES+TRF", objective_type="neyman",
+               independent_streams=True, legacy_methods=False, details=None):
     distort, fits = STUDY4[scen]
-    data = synth.distorted_pattern(seed=seed, **distort)
+    data_seed, opt_seed = stream_seeds(seed, independent_streams)
+    data = synth.distorted_pattern(seed=data_seed, **distort)
     model = synth.pattern_model(data, objective_type=objective_type, **fits[fit_type])
     truth = synth.pattern_truth(data, model)
-    res = run(method, model, budget, seed=seed)
+    res = run(method, model, budget, seed=opt_seed, legacy=legacy_methods)
+    fit_details(details, res, model, budget)
     chi2_red, pval = _gof(res.f, len(model.y), model.dim)
     row = dict(scenario=scen, fit_type=fit_type, method=method, seed=seed, dim=model.dim, chi2=res.f,
                chi2_red=chi2_red, chi2_pvalue=pval, chi2_true=model.objective(truth),
-               evals=res.evals, seconds=round(res.seconds, 2))
+               evals=res.evals, evals_used=res.evals, seconds=round(res.seconds, 2))
     ph = model.phase_params(res.x)
     for k, name in enumerate(("ZnO", "PbS")):
         d_true, eps_true = data["size_nm"][k], data["strain"][k]
@@ -148,7 +205,7 @@ def fit_study4(scen, fit_type, seed, budget, method="CMA-ES+TRF", objective_type
 
 
 def task_study4(args):
-    return fit_study4(*args)
+    return fit_study4(*args, independent_streams=False, legacy_methods=True)
 
 
 # scenario -> (generator options, {fit_type: model options}); every scenario also gets the
@@ -171,10 +228,11 @@ def study5_fit_types(scen):
     return tangents + list(STUDY5[scen][1])
 
 
-def fit_study5(scen, seed, fit_type, budget):
+def fit_study5(scen, seed, fit_type, budget, independent_streams=True, legacy_methods=False, details=None):
     """One fit of study 5: a tangent analysis or a joint MS-TRF fit (same noisy data per seed)."""
     gen, fits = STUDY5[scen]
-    model, truth, _ = synth.absorption_edge(seed=seed, **gen, **fits.get(fit_type, {}))
+    data_seed, opt_seed = stream_seeds(seed, independent_streams)
+    model, truth, _ = synth.absorption_edge(seed=data_seed, **gen, **fits.get(fit_type, {}))
     eg_true, eu_true = truth[0], truth[1]
 
     def row(eg, eu, **kw):
@@ -186,11 +244,13 @@ def fit_study5(scen, seed, fit_type, budget):
         m = TANGENTS[fit_type]
         eg_c = classic_tauc(model.E, model.y, m=m)
         eu_c = classic_urbach(model.E, model.y - model.y.min(), eg_c)
-        return row(eg_c, eu_c, fit_m=m, evals=0)
-    res = run("MS-TRF", model, budget, seed=seed)
+        return row(eg_c, eu_c, fit_m=m, evals=0, evals_used=0)
+    res = run("MS-TRF", model, budget, seed=opt_seed, legacy=legacy_methods)
+    fit_details(details, res, model, budget)
     chi2_red, pval = _gof(res.f, len(model.y), model.dim)
     return row(res.x[0], res.x[1], fit_m=model.m, dim=model.dim, chi2=res.f, chi2_red=chi2_red,
-               chi2_pvalue=pval, bic=model.bic(res.x), evals=res.evals, seconds=round(res.seconds, 2))
+               chi2_pvalue=pval, bic=model.bic(res.x), evals=res.evals, evals_used=res.evals,
+               seconds=round(res.seconds, 2))
 
 
 def mark_bic_selection(rows):
@@ -209,7 +269,8 @@ def mark_bic_selection(rows):
 
 def task_study5(args):
     scen, seed, budget = args
-    return mark_bic_selection([fit_study5(scen, seed, ft, budget) for ft in study5_fit_types(scen)])
+    return mark_bic_selection([fit_study5(scen, seed, ft, budget, independent_streams=False, legacy_methods=True)
+                               for ft in study5_fit_types(scen)])
 
 
 def add_best_known(rows, keys):

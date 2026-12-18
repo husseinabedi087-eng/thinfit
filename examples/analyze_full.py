@@ -87,8 +87,29 @@ def friedman(wide):
         return w.shape[0], np.nan, np.nan
 
 
-def add_best_known(d, keys):
+HP_BEST = None  # set by main(): extra fits on the same datasets (results/revision/hp/test.csv), or None
+
+
+def hp_best_known(src):
+    """Lowest deviance per dataset from the hyperparameter-study test runs in <src>/hp/test.csv
+    (same datasets and seeds as studies 1 and 2), so that the best-known minimum is the lowest
+    value ANY fit found, as the paper defines it. Returns {"study1": df, "study2": df} or None."""
+    path = os.path.join(src, "hp", "test.csv")
+    if not os.path.exists(path):
+        return None
+    t = pd.read_csv(path)
+    s1 = t[t.dataset.str.startswith("s1_")].groupby(["separation_fwhm", "seed"]).chi2.min()
+    s2 = t[t.dataset.str.startswith("s2_")].groupby(["width_model", "seed"]).chi2.min()
+    return {"study1": s1.rename("chi2_extra").reset_index(), "study2": s2.rename("chi2_extra").reset_index()}
+
+
+def add_best_known(d, keys, extra=None):
+    """delta_chi2 = chi2 - lowest chi2 per dataset over the rows of d (and `extra`, if given:
+    a frame with the key columns and chi2_extra, e.g. from hp_best_known)."""
     best = d.groupby(keys).chi2.transform("min")
+    if extra is not None:
+        e = d[keys].merge(extra, on=keys, how="left").chi2_extra.values
+        best = np.fmin(best.values, e)
     d = d.copy()
     d["delta_chi2"] = d.chi2 - best
     d["reached_min"] = d.delta_chi2 <= 1.0
@@ -127,7 +148,8 @@ def _by_method(d, cond, cond_order=None, methods=METHODS):
 
 
 def analyze_study1(src, dst):
-    d = add_best_known(pd.read_csv(os.path.join(src, "study1.csv")), ["separation_fwhm", "seed"])
+    d = add_best_known(pd.read_csv(os.path.join(src, "study1.csv")), ["separation_fwhm", "seed"],
+                       HP_BEST and HP_BEST["study1"])
     d.to_csv(os.path.join(dst, "study1.csv"), index=False)
     f1, w1 = method_tests(d, "separation_fwhm", "delta_chi2", "delta_chi2")
     f2, w2 = method_tests(d, "separation_fwhm", "max_fwhm_rel_err", "max_fwhm_rel_err")
@@ -142,7 +164,7 @@ def analyze_study2(src, dst):
             parts.append(pd.read_csv(path))
     sweep = pd.concat(parts, ignore_index=True)
     # best-known minimum per dataset over all methods AND budgets (same data at every budget)
-    sweep = add_best_known(sweep, ["width_model", "seed"])
+    sweep = add_best_known(sweep, ["width_model", "seed"], HP_BEST and HP_BEST["study2"])
     sweep.to_csv(os.path.join(dst, "study2_sweep.csv"), index=False)
     main_budget = 30000 if (sweep.budget == 30000).any() else int(sweep.budget.median())
     d = sweep[sweep.budget == main_budget].copy()
@@ -282,9 +304,15 @@ def main():
     ap.add_argument("--no-readme", action="store_true")
     ap.add_argument("--thresholds", default="",
                     help="thresholds.json from calibrate_threshold.py (default: <in>/thresholds.json)")
+    ap.add_argument("--no-hp-best", action="store_true",
+                    help="do not include <in>/hp/test.csv in the best-known minimum of studies 1 and 2")
     a = ap.parse_args()
     src = os.path.abspath(a.src)
     dst = os.path.join(src, "analysis")
+    global HP_BEST
+    HP_BEST = None if a.no_hp_best else hp_best_known(src)
+    if HP_BEST is not None:
+        print("best-known minimum of studies 1 and 2 includes the fits in hp/test.csv")
     os.makedirs(dst, exist_ok=True)
     os.makedirs(a.figures, exist_ok=True)
     thr_path = a.thresholds or os.path.join(src, "thresholds.json")
@@ -406,8 +434,12 @@ def main():
     # figures, all from the full-study data
     figures.RES, figures.FIG = dst, os.path.abspath(a.figures)
     figures.OBJECTIVE = thr["study4"]["objective"]
+    figures.INDEPENDENT_STREAMS = bool(thr.get("independent_streams", False))  # fig1 example data
     figures.THRESHOLD4, figures.THRESHOLDS5 = thr4, thr5
-    figures.fig_overlap_example()
+    if figures.INDEPENDENT_STREAMS and os.path.exists(os.path.join(src, "study1.csv")):
+        figures.fig1_median_case(os.path.join(src, "study1.csv"))  # revision: median case, not seed 0
+    else:
+        figures.fig_overlap_example()
     for fn in (figures.fig_study1, figures.fig_study3, figures.fig_study2, figures.fig_study4,
                figures.fig_study5, figures.fig_budget_sweep):
         try:

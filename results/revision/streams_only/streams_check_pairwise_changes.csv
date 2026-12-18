@@ -1,0 +1,9 @@
+study,metric,significant_old,significant_new,same,only_old,only_new
+study1,delta_chi2,37,39,37,,2.0 CMA-ES vs DE (a<b); 2.0 CMA-ES+TRF vs DE (a<b)
+study1,max_fwhm_rel_err,21,25,18,1.0 CMA-ES vs GWO (a<b); 1.0 CMA-ES vs PSO (a<b); 2.0 MS-TRF vs CMA-ES (a<b),0.5 CMA-ES vs GWO (a<b); 0.5 CMA-ES vs PSO (a<b); 0.5 CMA-ES+TRF vs GWO (a<b); 0.5 CMA-ES+TRF vs PSO (a<b); 0.5 DE vs GWO (a<b); 2.0 CMA-ES vs DE (a<b); 2.0 MS-TRF vs DE (a<b)
+study1,MS-TRF significantly worse than another method (old),0,,,,
+study1,MS-TRF significantly worse than another method (new),,0,,,
+study2_30k,delta_chi2,44,45,44,,wh MS-TRF vs CMA-ES+TRF (a~b)
+study2_30k,max_fwhm_rel_err,40,35,34,free CMA-ES vs DE (a<b); shared_eta CMA-ES vs CMA-ES+TRF (a>b); shared_eta CMA-ES vs DE (a<b); shared_eta DE vs GWO (a<b); wh CMA-ES vs DE (a<b); wh CMA-ES+TRF vs DE (a<b),wh MS-TRF vs CMA-ES (a<b)
+study2_30k,MS-TRF significantly worse than another method (old),0,,,,
+study2_30k,MS-TRF significantly worse than another method (new),,0,,,

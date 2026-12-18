@@ -1,0 +1,265 @@
+==============================================================================
+run started:   2026-12-18T18:21:32
+command:       oom_runs.py 
+git commit:    59953ac
+python:        3.9.13 (.\.venv\Scripts\python.exe)
+platform:      Windows-10-10.0.26300-SP0
+cpu:           Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz; logical cores 12; worker processes 6
+threads:       OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1
+pip freeze:
+    cma==4.5.0
+    colorama==0.4.6
+    contourpy==1.3.0
+    cycler==0.12.1
+    exceptiongroup==1.3.1
+    fonttools==4.60.2
+    importlib_resources==6.5.2
+    iniconfig==2.1.0
+    kiwisolver==1.4.7
+    matplotlib==3.9.4
+    numpy==2.0.2
+    packaging==26.3
+    pandas==2.3.3
+    pillow==11.3.0
+    pluggy==1.6.0
+    Pygments==2.21.0
+    pyparsing==3.3.3
+    pytest==8.4.2
+    python-dateutil==2.9.0.post0
+    pytz==2026.5
+    scipy==1.13.1
+    six==1.17.0
+    tomli==2.5.0
+    typing_extensions==4.16.0
+    tzdata==2026.5
+    zipp==3.23.1
+run 20261218-182132: seeds 30, threshold datasets 2000, scale 1.0; independent streams
+==============================================================================
+--- lab6: 0 done, 30 to do; estimate 0:00:25; started 2026-12-18 18:21
+[18:21:41] lab6          1/30    0                                           6.8 s | part elapsed 0:00:07 | part ETA 0:03:49
+[18:21:41] lab6          2/30    5                                           6.8 s | part elapsed 0:00:07 | part ETA 0:01:51
+[18:21:41] lab6          3/30    4                                           7.0 s | part elapsed 0:00:08 | part ETA 0:01:13
+[18:21:42] lab6          4/30    3                                           7.1 s | part elapsed 0:00:08 | part ETA 0:00:53
+[18:21:42] lab6          5/30    1                                           7.2 s | part elapsed 0:00:08 | part ETA 0:00:41
+[18:21:42] lab6          6/30    2                                           7.4 s | part elapsed 0:00:08 | part ETA 0:00:33
+[18:21:48] lab6          7/30    7                                           6.4 s | part elapsed 0:00:14 | part ETA 0:00:47
+[18:21:48] lab6          8/30    6                                           6.6 s | part elapsed 0:00:14 | part ETA 0:00:39
+[18:21:48] lab6          9/30    8                                           6.6 s | part elapsed 0:00:14 | part ETA 0:00:34
+[18:21:48] lab6         10/30    9                                           6.7 s | part elapsed 0:00:14 | part ETA 0:00:29
+[18:21:48] lab6         11/30    10                                          6.7 s | part elapsed 0:00:15 | part ETA 0:00:25
+[18:21:49] lab6         12/30    11                                          7.0 s | part elapsed 0:00:15 | part ETA 0:00:23
+[18:21:55] lab6         13/30    15                                          6.4 s | part elapsed 0:00:21 | part ETA 0:00:27
+[18:21:55] lab6         14/30    13                                          6.8 s | part elapsed 0:00:21 | part ETA 0:00:24
+[18:21:55] lab6         15/30    12                                          7.0 s | part elapsed 0:00:21 | part ETA 0:00:21
+[18:21:55] lab6         16/30    14                                          6.9 s | part elapsed 0:00:21 | part ETA 0:00:18
+[18:21:55] lab6         17/30    16                                          7.1 s | part elapsed 0:00:22 | part ETA 0:00:16
+[18:21:56] lab6         18/30    17                                          6.9 s | part elapsed 0:00:22 | part ETA 0:00:14
+[18:22:01] lab6         19/30    18                                          6.6 s | part elapsed 0:00:27 | part ETA 0:00:16
+[18:22:01] lab6         20/30    20                                          6.7 s | part elapsed 0:00:28 | part ETA 0:00:14
+[18:22:01] lab6         21/30    19                                          6.7 s | part elapsed 0:00:28 | part ETA 0:00:12
+[18:22:02] lab6         22/30    21                                          6.5 s | part elapsed 0:00:28 | part ETA 0:00:10
+[18:22:03] lab6         23/30    22                                          7.1 s | part elapsed 0:00:29 | part ETA 0:00:08
+[18:22:03] lab6         24/30    23                                          7.2 s | part elapsed 0:00:29 | part ETA 0:00:07
+[18:22:08] lab6         25/30    26                                          6.5 s | part elapsed 0:00:34 | part ETA 0:00:06
+[18:22:08] lab6         26/30    25                                          6.7 s | part elapsed 0:00:34 | part ETA 0:00:05
+[18:22:08] lab6         27/30    24                                          7.0 s | part elapsed 0:00:34 | part ETA 0:00:03
+[18:22:08] lab6         28/30    27                                          6.7 s | part elapsed 0:00:34 | part ETA 0:00:02
+[18:22:09] lab6         29/30    28                                          6.6 s | part elapsed 0:00:35 | part ETA 0:00:01
+[18:22:10] lab6         30/30    29                                          6.8 s | part elapsed 0:00:36 | part ETA 0:00:00
+--- lab6 complete at 2026-12-18 18:22
+--- pair_thr: 0 done, 60 to do; estimate 0:00:20; started 2026-12-18 18:22
+[18:22:10] pair_thr      1/60    0.5 | 3                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:04
+[18:22:10] pair_thr      2/60    0.5 | 0                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:02
+[18:22:10] pair_thr      3/60    0.5 | 5                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:01
+[18:22:10] pair_thr      4/60    0.5 | 2                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:01
+[18:22:10] pair_thr      5/60    0.5 | 4                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:01
+[18:22:10] pair_thr      6/60    0.5 | 1                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr      7/60    0.5 | 6                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:01
+[18:22:10] pair_thr      8/60    0.5 | 8                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:01
+[18:22:10] pair_thr      9/60    0.5 | 7                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     10/60    0.5 | 9                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     11/60    0.5 | 10                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     12/60    0.5 | 11                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     13/60    0.5 | 12                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     14/60    0.5 | 13                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     15/60    0.5 | 14                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     16/60    0.5 | 15                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     17/60    0.5 | 16                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     18/60    0.5 | 17                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     19/60    1.0 | 0                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     20/60    0.5 | 19                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     21/60    0.5 | 18                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     22/60    1.0 | 1                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     23/60    1.0 | 2                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     24/60    1.0 | 3                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     25/60    1.0 | 5                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     26/60    1.0 | 4                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     27/60    1.0 | 6                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     28/60    1.0 | 7                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     29/60    1.0 | 8                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     30/60    1.0 | 10                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     31/60    1.0 | 9                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     32/60    1.0 | 11                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     33/60    1.0 | 13                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     34/60    1.0 | 12                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     35/60    1.0 | 14                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     36/60    1.0 | 16                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     37/60    1.0 | 15                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     38/60    1.0 | 17                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     39/60    1.0 | 18                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     40/60    1.0 | 19                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     41/60    2.0 | 0                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     42/60    2.0 | 2                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     43/60    2.0 | 1                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     44/60    2.0 | 5                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     45/60    2.0 | 3                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:10] pair_thr     46/60    2.0 | 4                                     0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     47/60    2.0 | 6                                     0.2 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     48/60    2.0 | 7                                     0.2 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     49/60    2.0 | 8                                     0.2 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     50/60    2.0 | 10                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     51/60    2.0 | 9                                     0.2 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     52/60    2.0 | 11                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     53/60    2.0 | 14                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     54/60    2.0 | 12                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     55/60    2.0 | 13                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     56/60    2.0 | 16                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     57/60    2.0 | 15                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     58/60    2.0 | 17                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     59/60    2.0 | 18                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+[18:22:11] pair_thr     60/60    2.0 | 19                                    0.1 s | part elapsed 0:00:00 | part ETA 0:00:00
+--- pair_thr complete at 2026-12-18 18:22
+--- optics: 0 done, 90 to do; estimate 0:00:45; started 2026-12-18 18:22
+[18:22:14] optics        2/90    200.0 | 1                                   3.3 s | part elapsed 0:00:03 | part ETA 0:02:26
+[18:22:14] optics        4/90    200.0 | 5                                   3.3 s | part elapsed 0:00:03 | part ETA 0:01:12
+[18:22:14] optics        6/90    200.0 | 4                                   3.5 s | part elapsed 0:00:03 | part ETA 0:00:48
+[18:22:17] optics        8/90    200.0 | 7                                   3.2 s | part elapsed 0:00:06 | part ETA 0:01:06
+[18:22:17] optics       10/90    200.0 | 9                                   3.2 s | part elapsed 0:00:06 | part ETA 0:00:52
+[18:22:17] optics       12/90    200.0 | 10                                  3.2 s | part elapsed 0:00:06 | part ETA 0:00:43
+[18:22:20] optics       14/90    200.0 | 15                                  3.1 s | part elapsed 0:00:09 | part ETA 0:00:52
+[18:22:20] optics       16/90    200.0 | 16                                  3.1 s | part elapsed 0:00:09 | part ETA 0:00:44
+[18:22:21] optics       18/90    200.0 | 17                                  3.2 s | part elapsed 0:00:09 | part ETA 0:00:39
+[18:22:24] optics       20/90    200.0 | 21                                  3.1 s | part elapsed 0:00:12 | part ETA 0:00:44
+[18:22:24] optics       22/90    200.0 | 20                                  3.2 s | part elapsed 0:00:12 | part ETA 0:00:39
+[18:22:24] optics       24/90    200.0 | 23                                  3.2 s | part elapsed 0:00:13 | part ETA 0:00:35
+[18:22:27] optics       26/90    200.0 | 24                                  3.2 s | part elapsed 0:00:15 | part ETA 0:00:39
+[18:22:27] optics       28/90    200.0 | 27                                  3.3 s | part elapsed 0:00:16 | part ETA 0:00:35
+[18:22:27] optics       30/90    200.0 | 29                                  3.3 s | part elapsed 0:00:16 | part ETA 0:00:32
+[18:22:30] optics       32/90    500.0 | 1                                   3.6 s | part elapsed 0:00:19 | part ETA 0:00:35
+[18:22:31] optics       34/90    500.0 | 2                                   3.7 s | part elapsed 0:00:19 | part ETA 0:00:32
+[18:22:31] optics       36/90    500.0 | 5                                   3.7 s | part elapsed 0:00:20 | part ETA 0:00:30
+[18:22:35] optics       38/90    500.0 | 7                                   4.5 s | part elapsed 0:00:24 | part ETA 0:00:32
+[18:22:35] optics       40/90    500.0 | 10                                  4.4 s | part elapsed 0:00:24 | part ETA 0:00:30
+[18:22:35] optics       42/90    500.0 | 11                                  4.6 s | part elapsed 0:00:24 | part ETA 0:00:28
+[18:22:39] optics       44/90    500.0 | 14                                  4.1 s | part elapsed 0:00:28 | part ETA 0:00:29
+[18:22:40] optics       46/90    500.0 | 15                                  4.5 s | part elapsed 0:00:28 | part ETA 0:00:27
+[18:22:40] optics       48/90    500.0 | 17                                  4.3 s | part elapsed 0:00:28 | part ETA 0:00:25
+[18:22:43] optics       50/90    500.0 | 18                                  4.3 s | part elapsed 0:00:32 | part ETA 0:00:25
+[18:22:44] optics       52/90    500.0 | 22                                  4.3 s | part elapsed 0:00:33 | part ETA 0:00:24
+[18:22:44] optics       54/90    500.0 | 23                                  4.3 s | part elapsed 0:00:33 | part ETA 0:00:22
+[18:22:48] optics       56/90    500.0 | 25                                  4.4 s | part elapsed 0:00:36 | part ETA 0:00:22
+[18:22:48] optics       58/90    500.0 | 27                                  4.4 s | part elapsed 0:00:37 | part ETA 0:00:20
+[18:22:49] optics       60/90    500.0 | 29                                  4.6 s | part elapsed 0:00:37 | part ETA 0:00:18
+[18:22:52] optics       62/90    1000.0 | 1                                  4.4 s | part elapsed 0:00:41 | part ETA 0:00:18
+[18:22:53] optics       64/90    1000.0 | 4                                  4.3 s | part elapsed 0:00:41 | part ETA 0:00:17
+[18:22:53] optics       66/90    1000.0 | 5                                  4.3 s | part elapsed 0:00:42 | part ETA 0:00:15
+[18:22:56] optics       68/90    1000.0 | 7                                  4.3 s | part elapsed 0:00:45 | part ETA 0:00:14
+[18:22:57] optics       70/90    1000.0 | 8                                  4.6 s | part elapsed 0:00:46 | part ETA 0:00:13
+[18:22:57] optics       72/90    1000.0 | 11                                 4.6 s | part elapsed 0:00:46 | part ETA 0:00:11
+[18:23:01] optics       74/90    1000.0 | 13                                 4.6 s | part elapsed 0:00:50 | part ETA 0:00:10
+[18:23:02] optics       76/90    1000.0 | 15                                 4.7 s | part elapsed 0:00:50 | part ETA 0:00:09
+[18:23:02] optics       78/90    1000.0 | 16                                 4.8 s | part elapsed 0:00:51 | part ETA 0:00:07
+[18:23:06] optics       80/90    1000.0 | 19                                 4.8 s | part elapsed 0:00:54 | part ETA 0:00:06
+[18:23:06] optics       82/90    1000.0 | 21                                 4.5 s | part elapsed 0:00:55 | part ETA 0:00:05
+[18:23:07] optics       84/90    1000.0 | 23                                 4.4 s | part elapsed 0:00:55 | part ETA 0:00:03
+[18:23:09] optics       86/90    1000.0 | 25                                 3.7 s | part elapsed 0:00:58 | part ETA 0:00:02
+[18:23:10] optics       88/90    1000.0 | 27                                 3.6 s | part elapsed 0:00:59 | part ETA 0:00:01
+[18:23:10] optics       90/90    1000.0 | 29                                 3.6 s | part elapsed 0:00:59 | part ETA 0:00:00
+--- optics complete at 2026-12-18 18:23
+--- pair: 0 done, 630 to do; estimate 0:05:46; started 2026-12-18 18:23
+[18:23:21] pair         15/630   B background | naive | 1.0 | 0              4.0 s | part elapsed 0:00:10 | part ETA 0:07:24
+[18:23:30] pair         30/630   I instrument | naive | 1.0 | 1              4.2 s | part elapsed 0:00:19 | part ETA 0:06:33
+[18:23:39] pair         45/630   V voigt | naive | 2.0 | 2                   3.2 s | part elapsed 0:00:28 | part ETA 0:06:15
+[18:23:46] pair         60/630   A all | naive | 2.0 | 2                     3.2 s | part elapsed 0:00:36 | part ETA 0:05:43
+[18:23:56] pair         75/630   I instrument | remedy | 1.0 | 3             3.7 s | part elapsed 0:00:45 | part ETA 0:05:37
+[18:24:03] pair         90/630   P pearson7 | naive | 2.0 | 4                3.1 s | part elapsed 0:00:52 | part ETA 0:05:15
+[18:24:12] pair        105/630   A all | remedy | 2.0 | 4                    3.5 s | part elapsed 0:01:01 | part ETA 0:05:08
+[18:24:19] pair        120/630   B background | naive | 1.0 | 5              3.2 s | part elapsed 0:01:08 | part ETA 0:04:51
+[18:24:28] pair        135/630   I instrument | naive | 1.0 | 6              3.4 s | part elapsed 0:01:18 | part ETA 0:04:46
+[18:24:35] pair        150/630   V voigt | naive | 2.0 | 7                   3.3 s | part elapsed 0:01:25 | part ETA 0:04:32
+[18:24:44] pair        165/630   A all | naive | 2.0 | 7                     3.1 s | part elapsed 0:01:34 | part ETA 0:04:25
+[18:24:52] pair        180/630   I instrument | remedy | 2.0 | 8             3.6 s | part elapsed 0:01:41 | part ETA 0:04:14
+[18:25:01] pair        195/630   P pearson7 | naive | 2.0 | 9                3.2 s | part elapsed 0:01:50 | part ETA 0:04:06
+[18:25:09] pair        210/630   A all | remedy | 2.0 | 9                    4.0 s | part elapsed 0:01:58 | part ETA 0:03:57
+[18:25:18] pair        225/630   B background | naive | 2.0 | 10             3.2 s | part elapsed 0:02:07 | part ETA 0:03:49
+[18:25:25] pair        240/630   I instrument | naive | 2.0 | 11             3.2 s | part elapsed 0:02:14 | part ETA 0:03:39
+[18:25:34] pair        255/630   V voigt | naive | 2.0 | 12                  3.2 s | part elapsed 0:02:23 | part ETA 0:03:31
+[18:25:42] pair        270/630   A all | naive | 2.0 | 12                    3.3 s | part elapsed 0:02:31 | part ETA 0:03:22
+[18:25:51] pair        285/630   I instrument | remedy | 2.0 | 13            3.6 s | part elapsed 0:02:40 | part ETA 0:03:14
+[18:25:58] pair        300/630   P pearson7 | naive | 2.0 | 14               3.3 s | part elapsed 0:02:48 | part ETA 0:03:04
+[18:26:08] pair        315/630   A all | remedy | 2.0 | 14                   3.9 s | part elapsed 0:02:57 | part ETA 0:02:57
+[18:26:15] pair        330/630   B background | naive | 2.0 | 15             3.2 s | part elapsed 0:03:04 | part ETA 0:02:48
+[18:26:25] pair        345/630   I instrument | naive | 2.0 | 16             3.4 s | part elapsed 0:03:14 | part ETA 0:02:40
+[18:26:33] pair        360/630   V voigt | naive | 2.0 | 17                  3.3 s | part elapsed 0:03:22 | part ETA 0:02:31
+[18:26:42] pair        375/630   A all | naive | 2.0 | 17                    3.4 s | part elapsed 0:03:31 | part ETA 0:02:23
+[18:26:49] pair        390/630   I instrument | remedy | 1.0 | 18            3.6 s | part elapsed 0:03:38 | part ETA 0:02:14
+[18:26:59] pair        405/630   P pearson7 | naive | 2.0 | 19               3.4 s | part elapsed 0:03:48 | part ETA 0:02:07
+[18:27:06] pair        420/630   A all | remedy | 1.0 | 19                   3.7 s | part elapsed 0:03:56 | part ETA 0:01:58
+[18:27:16] pair        435/630   B background | naive | 1.0 | 20             3.4 s | part elapsed 0:04:05 | part ETA 0:01:49
+[18:27:23] pair        450/630   I instrument | naive | 2.0 | 21             3.4 s | part elapsed 0:04:13 | part ETA 0:01:41
+[18:27:33] pair        465/630   V voigt | naive | 2.0 | 22                  3.6 s | part elapsed 0:04:22 | part ETA 0:01:33
+[18:27:41] pair        480/630   A all | naive | 2.0 | 22                    3.5 s | part elapsed 0:04:31 | part ETA 0:01:24
+[18:27:51] pair        495/630   I instrument | remedy | 2.0 | 23            3.7 s | part elapsed 0:04:40 | part ETA 0:01:16
+[18:28:00] pair        510/630   P pearson7 | naive | 2.0 | 24               3.8 s | part elapsed 0:04:49 | part ETA 0:01:08
+[18:28:11] pair        525/630   A all | remedy | 1.0 | 24                   4.3 s | part elapsed 0:05:00 | part ETA 0:01:00
+[18:28:19] pair        540/630   B background | naive | 2.0 | 25             3.5 s | part elapsed 0:05:09 | part ETA 0:00:51
+[18:28:29] pair        555/630   I instrument | naive | 2.0 | 26             3.8 s | part elapsed 0:05:19 | part ETA 0:00:43
+[18:28:39] pair        570/630   V voigt | naive | 2.0 | 27                  3.9 s | part elapsed 0:05:28 | part ETA 0:00:34
+[18:28:49] pair        585/630   A all | naive | 2.0 | 27                    4.1 s | part elapsed 0:05:39 | part ETA 0:00:26
+[18:29:00] pair        600/630   I instrument | remedy | 2.0 | 28            4.5 s | part elapsed 0:05:49 | part ETA 0:00:17
+[18:29:09] pair        615/630   P pearson7 | naive | 2.0 | 29               4.0 s | part elapsed 0:05:59 | part ETA 0:00:08
+[18:29:19] pair        630/630   A all | remedy | 2.0 | 29                   4.2 s | part elapsed 0:06:08 | part ETA 0:00:00
+--- pair complete at 2026-12-18 18:29
+--- pattern: 0 done, 480 to do; estimate 1:37:20; started 2026-12-18 18:29
+[18:32:32] pattern      12/480   B background | remedy | CMA-ES+TRF | 0     96.6 s | part elapsed 0:03:12 | part ETA 2:05:19
+[18:35:48] pattern      24/480   I instrument | remedy | CMA-ES+TRF | 1    101.7 s | part elapsed 0:06:29 | part ETA 2:03:22
+[18:38:57] pattern      36/480   P pearson7 | naive | CMA-ES+TRF | 2        95.1 s | part elapsed 0:09:38 | part ETA 1:58:53
+[18:42:15] pattern      48/480   A all | remedy | CMA-ES+TRF | 2           103.1 s | part elapsed 0:12:55 | part ETA 1:56:21
+[18:45:27] pattern      60/480   B background | remedy | CMA-ES+TRF | 3     97.8 s | part elapsed 0:16:07 | part ETA 1:52:54
+[18:48:40] pattern      72/480   B background | naive | MS-TRF | 4          87.0 s | part elapsed 0:19:21 | part ETA 1:49:40
+[18:51:41] pattern      84/480   P pearson7 | naive | CMA-ES+TRF | 5        89.7 s | part elapsed 0:22:22 | part ETA 1:45:28
+[18:54:52] pattern      96/480   A all | remedy | CMA-ES+TRF | 5            99.2 s | part elapsed 0:25:32 | part ETA 1:42:11
+[18:57:57] pattern     108/480   B background | remedy | CMA-ES+TRF | 6     92.0 s | part elapsed 0:28:37 | part ETA 1:38:36
+[19:01:02] pattern     120/480   B background | naive | MS-TRF | 7          91.2 s | part elapsed 0:31:42 | part ETA 1:35:08
+[19:04:17] pattern     132/480   I instrument | naive | MS-TRF | 8          94.1 s | part elapsed 0:34:57 | part ETA 1:32:10
+[19:07:22] pattern     144/480   V voigt | naive | MS-TRF | 9               90.7 s | part elapsed 0:38:03 | part ETA 1:28:47
+[19:10:29] pattern     156/480   A all | naive | MS-TRF | 9                 88.3 s | part elapsed 0:41:10 | part ETA 1:25:30
+[19:13:31] pattern     168/480   B background | naive | MS-TRF | 10         88.2 s | part elapsed 0:44:12 | part ETA 1:22:05
+[19:16:37] pattern     180/480   P pearson7 | naive | CMA-ES+TRF | 11       91.6 s | part elapsed 0:47:17 | part ETA 1:18:49
+[19:19:52] pattern     192/480   A all | remedy | CMA-ES+TRF | 11          101.9 s | part elapsed 0:50:33 | part ETA 1:15:50
+[19:23:04] pattern     204/480   B background | remedy | CMA-ES+TRF | 12    95.1 s | part elapsed 0:53:45 | part ETA 1:12:44
+[19:26:16] pattern     216/480   B background | naive | MS-TRF | 13         92.4 s | part elapsed 0:56:57 | part ETA 1:09:36
+[19:29:28] pattern     228/480   P pearson7 | naive | CMA-ES+TRF | 14       95.1 s | part elapsed 1:00:09 | part ETA 1:06:29
+[19:32:41] pattern     240/480   V voigt | naive | MS-TRF | 15              93.7 s | part elapsed 1:03:22 | part ETA 1:03:22
+[19:35:52] pattern     252/480   B background | remedy | CMA-ES+TRF | 15    96.6 s | part elapsed 1:06:33 | part ETA 1:00:13
+[19:39:00] pattern     264/480   B background | naive | MS-TRF | 16         91.9 s | part elapsed 1:09:40 | part ETA 0:57:00
+[19:42:10] pattern     276/480   P pearson7 | naive | CMA-ES+TRF | 17       95.5 s | part elapsed 1:12:51 | part ETA 0:53:51
+[19:45:18] pattern     288/480   V voigt | naive | MS-TRF | 18              90.8 s | part elapsed 1:15:58 | part ETA 0:50:39
+[19:48:25] pattern     300/480   A all | naive | MS-TRF | 18                89.5 s | part elapsed 1:19:05 | part ETA 0:47:27
+[19:51:34] pattern     312/480   B background | naive | MS-TRF | 19         91.0 s | part elapsed 1:22:15 | part ETA 0:44:17
+[19:54:45] pattern     324/480   P pearson7 | naive | CMA-ES+TRF | 20       96.4 s | part elapsed 1:25:25 | part ETA 0:41:07
+[19:57:59] pattern     336/480   V voigt | naive | MS-TRF | 21              93.6 s | part elapsed 1:28:39 | part ETA 0:37:59
+[22:33:06] pattern     348/480   B background | remedy | CMA-ES+TRF | 21    94.8 s | part elapsed 4:04:05 | part ETA 1:32:35
+[22:36:16] pattern     360/480   B background | naive | MS-TRF | 22         93.0 s | part elapsed 4:07:15 | part ETA 1:22:25
+[22:39:33] pattern     372/480   P pearson7 | naive | CMA-ES+TRF | 23       98.1 s | part elapsed 4:10:32 | part ETA 1:12:44
+[22:42:50] pattern     384/480   V voigt | naive | MS-TRF | 24              95.4 s | part elapsed 4:13:49 | part ETA 1:03:27
+[22:46:06] pattern     396/480   A all | naive | MS-TRF | 24                93.4 s | part elapsed 4:17:05 | part ETA 0:54:32
+[22:49:15] pattern     408/480   B background | naive | MS-TRF | 25         92.6 s | part elapsed 4:20:14 | part ETA 0:45:55
+[22:52:28] pattern     420/480   P pearson7 | naive | CMA-ES+TRF | 26       94.6 s | part elapsed 4:23:27 | part ETA 0:37:38
+[22:55:45] pattern     432/480   V voigt | naive | MS-TRF | 27              92.9 s | part elapsed 4:26:44 | part ETA 0:29:38
+[22:59:02] pattern     444/480   A all | naive | MS-TRF | 27                94.9 s | part elapsed 4:30:00 | part ETA 0:21:53
+[23:02:07] pattern     456/480   B background | naive | MS-TRF | 28         90.8 s | part elapsed 4:33:06 | part ETA 0:14:22
+[23:05:17] pattern     468/480   P pearson7 | naive | CMA-ES+TRF | 29       94.3 s | part elapsed 4:36:16 | part ETA 0:07:05
+[23:08:02] pattern     480/480   A all | remedy | CMA-ES+TRF | 29           70.8 s | part elapsed 4:39:01 | part ETA 0:00:00
+--- pattern complete at 2026-12-18 23:08
+ALL DONE in 4:46:47

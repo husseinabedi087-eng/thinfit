@@ -1,0 +1,27 @@
+{
+  "selection_reproduced": true,
+  "best_known_lowered_by_more_than_1": [
+    {
+      "key": "s1_0.5",
+      "seed": 2,
+      "best_rev": 184.27981509872168,
+      "best_known": 183.05442003326704,
+      "by": 1.2253950654546486
+    }
+  ],
+  "rows": {
+    "CMA-ES default": 210,
+    "CMA-ES tuned": 210,
+    "CMA-ES+TRF": 210,
+    "DE default": 210,
+    "DE tuned": 210,
+    "GWO default": 210,
+    "GWO tuned": 210,
+    "MS-TRF": 210,
+    "PSO default": 210,
+    "PSO tuned": 210
+  },
+  "budget_exact": true,
+  "pso_tuned_identical_to_default": true,
+  "PSO_tuned_is_default": true
+}

@@ -1,1 +1,2 @@
 data/rruff/*.txt -text
+data/measured/*/* -text

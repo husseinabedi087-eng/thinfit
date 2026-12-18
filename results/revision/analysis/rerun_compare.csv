@@ -1,0 +1,95 @@
+id,old,new,changed
+M.study4_threshold,1.0829,1.0858,True
+M.clean_dev_per_dof_mean_sd,1.016 (0.028),1.018 (0.029),True
+M.study5_thresholds_4/5/7,1.2819 / 1.2885 / 1.3018,1.2606 / 1.2670 / 1.2801,True
+A.ms_reached,90/90,89/90,True
+A.ms_below_truth,90/90,90/90,False
+A.ms_worst_fwhm_med,19.7% / 5.7% / 3.2%,30.3% / 4.9% / 3.5%,True
+A.ms_recovered,0/30 / 11/30 / 22/30,1/30 / 15/30 / 26/30,True
+A.ms_reached_per_sep,30/30 / 30/30 / 30/30,29/30 / 30/30 / 30/30,True
+A.ms_misses,none,"sep 0.5, seed 2: delta 2.35",True
+A.fig1_dev_fit_vs_true,206.1 vs 218.5,193.9 vs 200.9,True
+A.friedman_p_max,1.2e-22,1.4e-25,True
+A.reached_range_CMA-ES,"17-25/30 (17, 25, 23)","16-25/30 (16, 20, 25)",True
+A.reached_range_CMA-ES+TRF,"18-24/30 (18, 23, 24)","28-30/30 (28, 29, 30)",True
+A.reached_range_PSO,"4-7/30 (4, 5, 7)","1-8/30 (1, 4, 8)",True
+A.reached_range_DE,"0-1/30 (1, 0, 1)","0-2/30 (2, 0, 1)",True
+A.reached_range_GWO,"0/30 (0, 0, 0)","0/30 (0, 0, 0)",False
+A.DE_2fwhm_recovered_reached,"recovered 17/30, reached 1/30","recovered 8/30, reached 1/30",True
+A.recovered_0.5_any_method,none,"CMA-ES+TRF 2/30, MS-TRF 1/30",True
+B.ms_reached_30k,30/30 / 30/30 / 30/30,30/30 / 30/30 / 30/30,False
+B.ms_worst_fwhm_med,11.99% / 8.03% / 1.74%,14.54% / 7.63% / 1.88%,True
+B.ms_recovered,0/30 / 4/30 / 26/30,1/30 / 5/30 / 25/30,True
+B.wh_abs_err_ZnO_D/PbS_D/ZnO_eps/PbS_eps,4.7% / 1.9% / 7.6% / 4.1%,3.5% / 1.5% / 7.4% / 2.7%,True
+C.ms_reached_sweep,270/270 (),269/270 (10k free: 29/30),True
+C.ms_reached_10k,90/90,89/90,True
+C.DPG_reached_max_cell,0/30,0/30,False
+C.median_delta_30k_DE,"free 1.1e+04, shared_eta 9.2e+03, wh 4e+03","free 1e+04, shared_eta 1e+04, wh 3.7e+03",True
+C.median_delta_30k_PSO,"free 1.8e+05, shared_eta 1.8e+05, wh 9.3e+04","free 2e+05, shared_eta 1.9e+05, wh 7.9e+04",True
+C.median_delta_30k_GWO,"free 5.7e+05, shared_eta 5.7e+05, wh 5.7e+05","free 5.7e+05, shared_eta 5.7e+05, wh 5.7e+05",False
+C.DPG_worst_fwhm_med_30k,30-523%,28-724%,True
+C.CMA-ES_reached_pct_10/30/60k,"wh: 0%, 43%, 93%; shared_eta: 0%, 33%, 53%; free: 0%, 0%, 17%","wh: 0%, 37%, 73%; shared_eta: 0%, 40%, 60%; free: 0%, 0%, 7%",True
+C.CMA-ES+TRF_reached_pct_10/30/60k,"wh: 100%, 97%, 97%; shared_eta: 73%, 57%, 63%; free: 90%, 87%, 90%","wh: 100%, 100%, 100%; shared_eta: 80%, 97%, 100%; free: 83%, 93%, 97%",True
+C.hybrid_reached_30k_free/shared/wh,26/30 / 17/30 / 29/30,28/30 / 29/30 / 30/30,True
+C.hybrid_vs_ms_holm_p_free/shared/wh,0.043 / 0.0015 / 0.32,0.18 / 0.32 / 1,True
+C.methods_beating_ms_trf,none,none,False
+C.wall_time_wh_hybrid_vs_ms,56.6 s vs 66.1 s (ratio 0.86),93.9 s vs 93.2 s (ratio 1.01),True
+C.study4_MS-TRF_failures,0/300,0/300,False
+C.study4_CMA-ES+TRF_failures,12/300,9/300,True
+T3.S0 clean naive,"-0.3 [-3.2, +5.0] | +0.3 [-1.7, +2.1] | -1.5 [-7.4, +7.9] | +0.2 [-3.4, +4.2] | dev/dof 1.004 | flagged 0/30 | at bound 0/30","-1.7 [-3.7, +2.8] | +0.4 [-0.6, +1.5] | -2.7 [-8.1, +5.2] | +1.2 [-0.9, +3.0] | dev/dof 1.010 | flagged 0/30 | at bound 0/30",True
+T3.S1 hump naive,"+4.6 [+1.2, +10.1] | -8.9 [-9.9, -6.9] | +19.1 [+12.7, +27.4] | -21.5 [-24.7, -18.0] | dev/dof 2.246 | flagged 30/30 | at bound 0/30","+4.3 [+1.7, +8.1] | -8.4 [-10.0, -7.3] | +19.7 [+15.2, +26.7] | -21.0 [-24.0, -17.8] | dev/dof 2.244 | flagged 30/30 | at bound 0/30",True
+T3.S1 hump remedy,"-0.2 [-2.4, +3.5] | -1.9 [-3.3, -0.6] | +1.6 [-4.4, +8.3] | -3.5 [-6.6, -0.3] | dev/dof 1.030 | flagged 2/30 | at bound 0/30","-1.8 [-4.7, +3.5] | -1.8 [-3.7, -0.3] | -0.6 [-6.2, +8.0] | -2.2 [-6.4, -0.3] | dev/dof 1.031 | flagged 0/30 | at bound 0/30",True
+T3.S2 instrument naive,"-11.4 [-14.4, -9.9] | -3.0 [-5.1, -1.9] | -7.4 [-13.7, -2.0] | -1.0 [-4.9, +2.3] | dev/dof 1.002 | flagged 0/30 | at bound 0/30","-12.2 [-14.4, -9.8] | -3.3 [-4.2, -2.1] | -7.0 [-12.3, -3.0] | -1.2 [-4.0, +1.3] | dev/dof 1.010 | flagged 0/30 | at bound 0/30",True
+T3.S2 instrument remedy,"+0.5 [-3.4, +2.5] | +0.5 [-1.7, +1.8] | +0.0 [-6.6, +5.5] | +1.2 [-2.7, +4.6] | dev/dof 1.002 | flagged 0/30 | at bound 0/30","-0.5 [-3.5, +2.8] | +0.2 [-0.7, +1.5] | +0.4 [-5.1, +4.6] | +1.1 [-1.7, +3.6] | dev/dof 1.010 | flagged 0/30 | at bound 0/30",True
+T3.S3 anisotropy naive,"+733.3 [+713.9, +733.3] | -0.3 [-1.8, +1.3] | +90.0 [+88.2, +92.4] | -0.5 [-4.8, +1.9] | dev/dof 1.522 | flagged 30/30 | at bound 22/30","+733.3 [+733.3, +733.3] | -0.6 [-1.8, +0.7] | +90.8 [+88.1, +91.7] | -1.1 [-3.0, +2.0] | dev/dof 1.520 | flagged 30/30 | at bound 24/30",True
+T3.S3 anisotropy remedy,"-0.5 [-4.3, +5.3] | +0.4 [-1.3, +1.8] | +0.4 [-6.4, +7.7] | +0.7 [-3.8, +3.0] | dev/dof 1.001 | flagged 0/30 | at bound 0/30","-2.2 [-6.5, +5.3] | -0.0 [-1.2, +1.1] | -2.8 [-9.7, +6.5] | -0.0 [-2.1, +2.8] | dev/dof 1.009 | flagged 0/30 | at bound 0/30",True
+T3.S4 asymmetry naive,"-0.9 [-2.6, +3.3] | -0.6 [-1.7, +1.3] | +3.4 [-1.9, +9.6] | +3.0 [+0.1, +6.4] | dev/dof 2.106 | flagged 30/30 | at bound 0/30","-1.4 [-3.6, +1.7] | +0.1 [-1.6, +1.6] | +1.6 [-0.7, +8.8] | +4.3 [+1.2, +7.5] | dev/dof 2.103 | flagged 30/30 | at bound 0/30",True
+T3.S5 combined naive,"+481.5 [+377.2, +720.9] | -14.6 [-16.1, -13.3] | +118.7 [+112.5, +128.1] | -27.9 [-30.5, -23.8] | dev/dof 3.810 | flagged 30/30 | at bound 8/30","+538.8 [+389.7, +713.2] | -13.8 [-15.2, -13.1] | +124.6 [+115.5, +128.6] | -25.8 [-28.0, -24.0] | dev/dof 3.792 | flagged 30/30 | at bound 7/30",True
+T3.S5 combined remedy,"+5.2 [-0.8, +9.7] | -1.6 [-3.5, +0.4] | +13.5 [+6.7, +22.0] | +1.0 [-3.3, +4.8] | dev/dof 1.909 | flagged 30/30 | at bound 0/30","+2.8 [-3.8, +8.3] | -1.0 [-2.9, +0.4] | +10.3 [+2.9, +19.4] | +1.8 [-1.9, +4.2] | dev/dof 1.906 | flagged 30/30 | at bound 0/30",True
+D.S3_naive_ZnO103_fwhm_err,"-3.5 [-4.3, -2.2]","-3.1 [-4.0, -2.8]",True
+"D.S1_naive_vs_remedy_holm_p (PbS D, PbS eps)","4.5e-08, 4.5e-08","4.5e-08, 4.5e-08",False
+E.scherrer_isolated_range,-57.2% to -30.8%,-57.4% to -30.9%,True
+"E.neighbour_extra_bias (PbS(400) alone, (b) minus strain-only)",-20.6% to -19.1%,-24.1% to -22.5%,True
+E.strain_only_bias,"PbS(200) (D=30): -31.0%, PbS(400) (D=30): -47.3%, PbS(400) + ZnO(103) (D=30): -47.3%, ZnO(002) (D=60): -33.9%, ZnO(002) (D=150): -56.1%, ZnO(101) (D=60): -35.0%","PbS(200) (D=30): -31.0%, PbS(400) (D=30): -47.3%, PbS(400) + ZnO(103) (D=30): -47.3%, ZnO(002) (D=60): -33.9%, ZnO(002) (D=150): -56.1%, ZnO(101) (D=60): -35.0%",False
+E.failed_fits,"6/900: S4 asymmetry PbS(400) aware seed 1 (dev/dof 2.26, FWHM 0.020); S5 combined PbS(400) aware seed 1 (dev/dof 2.32, FWHM 0.020); S3 anisotropy ZnO(002) single seed 11 (dev/dof 1.4e+03, FWHM 0.800); S5 combined PbS(400) aware seed 26 (dev/dof 2.83, FWHM 0.020); S0 clean ZnO(002) single seed 28 (dev/dof 1.85e+03, FWHM 1.215); S5 combined ZnO(002) single seed 28 (dev/dof 1.18e+03, FWHM 1.072)","1/900: S5 combined PbS(400) aware seed 20 (dev/dof 2.6, FWHM 0.020)",True
+F.free_recovered_0.5/1/2,0/30 / 3/30 / 23/30,0/30 / 2/30 / 16/30,True
+F.free_PbS400_err_0.5/1/2,+16.2 / -15.6 / +2.7,+17.7 / -15.6 / +4.1,True
+F.constrained_PbS/ZnO_err,+35.8 / +35.7 / +35.5 ; -9.2 / -9.1 / -9.2,+35.8 / +35.7 / +35.5 ; -9.2 / -9.1 / -9.2,False
+F.recovered_constrained,0/30 / 0/30 / 0/30,0/30 / 0/30 / 0/30,False
+F.caglioti_err_galena/zincite,+35.6% / -9.2%,+35.6% / -9.2%,False
+F.best_pair_fits_flagged,0/180,0/180,False
+G.study8_thresholds,1.307-1.325,1.302-1.326,True
+F.free_better_than_constrained,0.5 PbS(400): free 16.5 vs constr. 35.8 (p_holm 1e-08); 0.5 ZnO(103): free 4.5 vs constr. 9.2 (p_holm 1e-08); 1.0 PbS(400): free 15.6 vs constr. 35.7 (p_holm 1e-08); 1.0 ZnO(103): free 5.8 vs constr. 9.1 (p_holm 2e-06); 2.0 PbS(400): free 2.8 vs constr. 35.5 (p_holm 1e-08); 2.0 ZnO(103): free 1.6 vs constr. 9.2 (p_holm 1e-08),0.5 PbS(400): free 17.7 vs constr. 35.8 (p_holm 3e-08); 0.5 ZnO(103): free 4.7 vs constr. 9.2 (p_holm 0.0003); 1.0 PbS(400): free 15.6 vs constr. 35.7 (p_holm 1e-08); 1.0 ZnO(103): free 6.5 vs constr. 9.1 (p_holm 0.0001); 2.0 PbS(400): free 4.1 vs constr. 35.5 (p_holm 1e-08); 2.0 ZnO(103): free 1.1 vs constr. 9.2 (p_holm 1e-08),True
+F.per_method_reached,0.5 free CMA-ES+TRF: 18/30; 0.5 free MS-TRF: 30/30; 0.5 Cagl CMA-ES+TRF: 30/30; 0.5 Cagl MS-TRF: 30/30; 1.0 free CMA-ES+TRF: 15/30; 1.0 free MS-TRF: 30/30; 1.0 Cagl CMA-ES+TRF: 26/30; 1.0 Cagl MS-TRF: 30/30; 2.0 free CMA-ES+TRF: 21/30; 2.0 free MS-TRF: 30/30; 2.0 Cagl CMA-ES+TRF: 30/30; 2.0 Cagl MS-TRF: 30/30,0.5 free CMA-ES+TRF: 30/30; 0.5 free MS-TRF: 29/30; 0.5 Cagl CMA-ES+TRF: 30/30; 0.5 Cagl MS-TRF: 30/30; 1.0 free CMA-ES+TRF: 30/30; 1.0 free MS-TRF: 30/30; 1.0 Cagl CMA-ES+TRF: 30/30; 1.0 Cagl MS-TRF: 30/30; 2.0 free CMA-ES+TRF: 29/30; 2.0 free MS-TRF: 30/30; 2.0 Cagl CMA-ES+TRF: 30/30; 2.0 Cagl MS-TRF: 30/30,True
+G.T1_Eg_med_IQR,"+0.4 [-14.6, +19.1]","-5.7 [-10.7, +13.3]",True
+G.T1_Eg_sd (per Eu; T1 does not depend on Eu),"32.8, 32.8, 32.8 meV","27.0, 27.0, 27.0 meV",True
+G.joint_sd_per_Eu,"30: 0.96, 80: 1.27, 150: 1.51 meV","30: 1.00, 80: 1.24, 150: 1.57 meV",True
+G.joint_med_abs_per_Eu,"30: 0.79, 80: 1.12, 150: 1.32 meV","30: 0.65, 80: 0.86, 150: 1.15 meV",True
+G.T1_Eu_err_per_Eu,"30: +998.8 [+727.1, +2017.3]; 80: +85.0 [+67.1, +113.9]; 150: +24.6 [+17.2, +33.0]","30: +1990.6 [+810.6, +3932.1]; 80: +93.1 [+66.0, +126.6]; 150: +26.5 [+15.8, +33.7]",True
+G.joint_Eu_IQR_per_Eu,"30: -1.4 [-4.6, +3.4]; 80: -0.3 [-1.6, +1.1]; 150: +0.1 [-0.7, +0.6]","30: -0.4 [-4.7, +3.3]; 80: -0.1 [-1.8, +2.6]; 150: +0.4 [-1.2, +1.9]",True
+G.joint_Eu_min_max_per_Eu,30: -11.8 to +13.2%; 80: -6.0 to +6.9%; 150: -3.8 to +4.6%,30: -14.1 to +20.9%; 80: -9.3 to +6.3%; 150: -8.9 to +4.1%,True
+G.optimizers_min_holm_p,1,1,False
+T4.E0 clean tangent,"+0.4 [-14.1, +18.5] | +85.0 [+67.1, +113.9]","-5.7 [-10.7, +12.9] | +93.1 [+66.0, +126.6]",True
+T4.E0 clean joint_base,"+0.1 [-1.2, +1.0] | -0.3 [-1.6, +1.1] | red chi2 1.00","+0.0 [-0.7, +0.9] | -0.1 [-1.8, +2.6] | red chi2 0.98",True
+T4.E1 exciton tangent,"+0.3 [-24.5, +18.5] | +0.8 [-12.0, +34.1]","-6.3 [-13.9, +10.0] | +4.5 [-3.4, +24.3]",True
+T4.E1 exciton joint_base,"-46.3 [-54.5, -42.8] | +58.4 [+43.4, +68.6] | red chi2 12.27","-48.0 [-51.7, -43.0] | +59.7 [+48.8, +66.2] | red chi2 12.31",True
+T4.E1 exciton joint_extended,"+0.1 [-0.9, +1.2] | -0.7 [-4.2, +3.8] | red chi2 0.99","+0.3 [-0.9, +1.5] | -1.6 [-4.1, +4.0] | red chi2 0.98",True
+T4.E2 fringes tangent,"+53.6 [+48.4, +65.3] | +200.3 [+171.6, +219.1]","+68.7 [+58.7, +73.4] | +157.4 [+139.8, +176.5]",True
+T4.E2 fringes joint_base,"+13.4 [+12.0, +14.2] | +71.7 [+70.0, +72.6] | red chi2 2.93","+13.5 [+12.5, +14.2] | +72.1 [+69.4, +74.7] | red chi2 2.86",True
+T4.E3 scatter tangent,"+105.3 [+79.2, +116.6] | +78.2 [+68.2, +97.8]","+87.7 [+67.3, +106.7] | +83.2 [+69.8, +106.8]",True
+T4.E3 scatter joint_base,"+8.2 [+7.0, +9.0] | +63.5 [+62.2, +64.4] | red chi2 2.53","+8.3 [+7.5, +9.0] | +63.8 [+61.3, +66.2] | red chi2 2.52",True
+T4.E3 scatter joint_extended,"-0.0 [-0.9, +0.9] | +0.6 [-1.5, +2.2] | red chi2 1.00","+0.0 [-0.9, +0.9] | -1.1 [-2.9, +3.2] | red chi2 0.98",True
+T4.E4 indirect tangent,"+555.1 [+550.9, +558.4] | +193.2 [+188.9, +203.1]","+556.9 [+554.6, +560.1] | +192.3 [+184.6, +200.2]",True
+T4.E4 indirect tangent_m2,"-87.4 [-222.8, -62.6] | +1090.9 [+436.2, +2395.5] (11/30 defined)","-73.9 [-113.3, -54.4] | +981.7 [+562.2, +2280.3] (12/30 defined)",True
+T4.E4 indirect joint_m0.5,"+499.2 [+494.8, +501.3] | +188.3 [+184.9, +192.8] | red chi2 4.23","+498.3 [+496.0, +500.4] | +187.5 [+185.5, +190.9] | red chi2 4.29",True
+T4.E4 indirect joint_m2,"-0.3 [-2.0, +2.1] | +1.2 [-18.6, +11.4] | red chi2 1.00","+0.2 [-1.1, +2.1] | +1.1 [-14.1, +10.5] | red chi2 0.98",True
+H.E1_abs_Eg_base_vs_tangent,tangent 22.7 vs joint_base 46.3 (p_holm 0.0012); joint_base 46.3 vs joint_extended 1.0 (p_holm 4.1e-08); tangent 22.7 vs joint_extended 1.0 (p_holm 3.7e-07),tangent 12.6 vs joint_base 48.0 (p_holm 0.00026); joint_base 48.0 vs joint_extended 1.1 (p_holm 4.1e-08); tangent 12.6 vs joint_extended 1.1 (p_holm 4.1e-08),True
+H.E4_bic_picks_m2,"30/30; BIC(m=1/2) - BIC(m=2) median 636, min 495","30/30; BIC(m=1/2) - BIC(m=2) median 660, min 527",True
+H.E4 joint m=2_median_abs_Eg,2.17 meV,1.43 meV,True
+H.E1 joint+exciton_median_abs_Eg,1.03 meV,1.08 meV,True
+H.flags_misspecified_base_E1-E4,"E1 30/30, E2 30/30, E3 30/30, E4 30/30","E1 30/30, E2 30/30, E3 30/30, E4 30/30",False
+H.flags_correctly_specified,0/120,0/120,False
+I.T2_T3_clean_bias_range,-13.7 to +27.6 meV,-11.6 to +28.3 meV,True
+I.joint_beats_convention_Eg,"27/27 (Holm p < 0.05, smaller |Eg| error)","27/27 (Holm p < 0.05, smaller |Eg| error)",False
+I.joint_vs_convention_max_holm_p_Eg,4e-07,2.3e-07,True
+I.joint_beats_convention_all_comparisons,54/54,54/54,False
