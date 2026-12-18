@@ -1,0 +1,58 @@
+# Commit map: original history -> public history
+#
+# The public repository was made from the original working repository with git filter-repo.
+# Commit messages lost only their attribution trailer lines; dates and author are unchanged.
+# Removed from every commit: internal working notes (REVISION_AUDIT.md, STREAMS_CHECK.md,
+# FULL_RERUN_REPORT.md, the step reports HP_SENSITIVITY.md, UNCERTAINTY_REPORT.md, OOM_REPORT.md,
+# MEASURED_REPORT.md, results/full/SUMMARY*.md), the paper_package_v2 copies, two editor-config
+# lines of .gitignore, and the four RRUFF data files (fetched by examples/rruff_fetch.py).
+# Local absolute paths in logs were made relative.
+#
+# Commit hashes recorded in results/**/environment.txt and run logs are ORIGINAL hashes; look them
+# up in the first column. A commit that contained only removed files has no public counterpart;
+# its content is identical to the public commit given in brackets.
+#
+# original                                 public                                   date        subject
+14609d75d9940817127e1cb487e7558e01a98edb 4a9d763c1b46d60f9ed2188cc7d46a1a15f2e3c2 2026-10-08  Initial import
+b625331fd757125525de9289c3ea1ae606ed6eb2 50f9f217d6befc5fafd84a69705e24e580c05054 2026-10-08  Update to v2: misspecification generators and remedies
+366b9ac529a94d23a5a781e76f061343c6c107fe c69e93f43c051bfe37e9881c69704b0ce20deb89 2026-10-08  Add studies 4 and 5: XRD and absorption-edge misspecification
+35e64f36473ee0490e76a6c92a45d602ac90c369 1ae9f98a0152ec842cefae44f91d7effadd2f57d 2026-10-08  Poisson deviance objective, E4 tangent with m = 2, environment record, re-rendered figures
+4f5d663c5432012fab254ff472313836cba52299 4e44103df3657f75e13d871ba453e3d2d0bcbcd4 2026-10-08  Full-study runner (crash-safe, resumable), PowerShell launcher, analysis script
+52d6915c3f97317469c535ba077f9a30b34783c9 225782e69ebb79a3bd46e5a06195e4bd8886bd3c 2026-10-08  Full study: study4 complete (600 fits, objective deviance)
+f4ff2fc9cadf047e077dc622bb9d4acf86de815b 43ed1617daf03a6735c1497ede350c49cec6d9c1 2026-10-08  Full study: study5 complete (420 fits, objective deviance)
+22ecd9e8ca959b1b19362bc635a1084536ce2316 f0a85fa4181e09fdcfb09da695016f3dad3a0bee 2026-10-08  Full study: study1 complete (540 fits, objective deviance)
+fad2d489884f25773cc4245c9762fd74d1978144 8d4af29becc08df1ccb2180346da373e4855e610 2026-10-08  Full study: study3 complete (360 fits, objective deviance)
+95ff6e2650c8008d6da19dcfd4ccd15fa203fe99 89b47ab72d866b412296856bcccf397779943792 2026-10-08  Full study: study2_30k complete (540 fits, objective deviance)
+f6564fd1010e9c912c4648c55b0829d035d1674e efd65e09567d6b4a1d23176824fa8d0da0d6c7e1 2026-10-08  Full study: study2_10k complete (540 fits, objective deviance)
+393b4a163b3ff8b5a7a9a980fb318bdbf4ec9cc5 d5c338f2a4ecc421bfae31ae5b8cb912bc985c49 2026-10-08  Full study: study2_60k complete (540 fits, objective deviance)
+a666d5134be474b598cfb966803f884df0f296ef d25d5f0b0f083521622dbf11483a0f2d267f395f 2026-10-08  Full study analysis: Monte Carlo misfit thresholds, statistics, figures, SUMMARY
+2c6b9a12d8df75ad9576cdca9ba25f4ff913bef1 02be1e52930e4f0472751b44ac5fa9d52a307c4b 2026-10-08  Study 6: study6 complete (900 rows)
+3407cf89f5f3880987f682e7b9a9d1f5050fb5b1 a0cc8b6e931c8ff10be2626202b5c6c15ec15566 2026-10-08  Study 6: single-peak Scherrer baseline vs whole-pattern WH
+c1ecf8f34c57c0efc7fc3186b28b281860a010d3 9abe06d2a5a831f215ac124001f535fc28faf92a 2026-10-08  Study 7: study7 complete (810 rows)
+dcd935e7e45489c91f7cf2eea3a4ac64d83596c5 83a58e2363c569a79eebd653caf0d79213c1c71c 2026-10-08  Study 7: further Tauc conventions (T2 fixed range, T3 segmented) vs the joint fit
+29b87e5a06e9bc86de6b5b296cb776a81fd22629 ee9f9b12c90fe79f3d11ac725158c48b31eb510e 2026-10-08  Study 8: study8 complete (360 rows)
+82ed05ca19bc429a8be16b75a8fd3f9cfe42b687 359463ae8ed13689028078b56158837a5ed5c4e7 2026-10-08  Study 8: semi-real overlap from RRUFF raw profiles (zincite R050419, galena R070325)
+c6a3c27c639bef04981ad0c57b27cb8ecbcc1d89 46f914c8c683ca9c92efb1fd393954ce943b002c 2026-10-08  Store RRUFF files byte-exact (no line-ending conversion)
+8bb4781f10f7ec926cc7b001d194793cd4551116 d4bd6eb30d698d01478d75f51ab823871a8d4df4 2026-10-08  SUMMARY_additional.md and README for studies 6-8
+c74c5bcd9899a2f33a60528c89948e350aad471b (none; same content as d4bd6eb30d69)     2026-10-08  Add paper_package_v2: files for updating the paper with studies 6-8
+93c61c7fe2a3aafc421815affda9ddbd171e48eb (none; same content as d4bd6eb30d69)     2026-12-14  Add REVISION_AUDIT.md for JAP26-AR-04677 (read-only audit)
+3b618b0ae69366d1801a0571ecc0dad8e0fcbfc8 430828619e04dd173667a21524daa64a64816d58 2026-12-14  Revision step 2A: independent random streams, per-fit details, evals_used
+06bd638e549d3fe74980d76ef1a787ee5063c1be c3ecea39beab64096553aaf0849c1db508d201c8 2026-12-14  Revision step 3: measured thin-film datasets for the case study (data, README, figure)
+1cfedbad0a4cc87916e6913461772d6e6565ba49 cd72995eff746aca8fa97bb97af8644ec616c80a 2026-12-15  Revision step 2B: study 1 and study 2 (30k) re-run with independent random streams
+f23cad8ae548cb9a56759fe6cff5e39c391f273f 86c0f19eb46b12e34dcad1648e660cb3a0cd07e0 2026-12-15  Revision step 2b-A: budget-filling CMA-ES+TRF, per-restart CMA-ES seeds (legacy flag kept)
+43fce031946355f7cc3c515e31d2d3b2e015f14f 67318afe8744ee3ed74846295470f7738078cd0a 2026-12-15  Revision step 2b-B: runner for the full re-run of studies 1-8 (independent streams, fixed methods)
+b76120d2ce121e20c09cbe5fe4c7958d29551f40 758c8cf4d33ff627ff67c3c50e8b03606e896459 2026-12-16  Revision step 4: full re-run results, recalibrated thresholds, analysis, figures and FULL_RERUN_REPORT
+3e39458f13e93251bb45bc3c7d06b9758c0c7033 b1c4d269878a359ee169d2e9cbd769df5dd9e4f2 2026-12-17  Revision step 5A: ignore docs/, Fig. 1 shows the median case
+54bf4416a5d5105f58723a05e0b3cbfbe3b4d6fb 0a5070af96a9701a930cfba6a7da0db8dabcad76 2026-12-17  Revision step 5B: hyperparameter-sensitivity runner, L-SHADE, BIPOP-CMA-ES, PSO options
+f0915f47dbcaad3bfd1605be87a668077ca0f921 f23f69ebc92790693f30c14f9f9551a7ca3c8a36 2026-12-17  Revision step 5C: hyperparameter-sensitivity results, analysis, figure and HP_SENSITIVITY.md
+edd450a80b147dbce96fc2213fafb6bcddc1a696 30f1293b002bc579395cce5c50ba20c946cdca39 2026-12-17  Revision step 5 (finish): best-known minimum includes the HP test fits; L-SHADE checked
+124659217eb4e3d7416c6805ad4fbb8d51048025 5920770660322f7442d0dded1cbdcc9786589390 2026-12-17  Revision step 4 (measured data): ZnO and InAlN case studies and MEASURED_REPORT
+a3a6c09e58c1712641b43da84cc69dc93215082a cc07ac6fc0615df746edf27f6d29e42b84ea9946 2026-12-18  Revision step 6A: identifiability and uncertainty runner and helpers
+40bb1190c9ada6481939ad41a902948c65ee311e 93c1b433205ea6f40c4929273dceeae74fb640bc 2026-12-18  Revision step 6: identifiability and uncertainty results and report
+59953ac55cf1f5c2fcb766e330e8dcdb7f6a206b f0f66ba787028cd9520f00178be2b7465007445f 2026-12-18  Revision step 7A: out-of-model generators and runner
+d55ec62f17928ea6c986c3286035376f30238b4c 6929c3c8eb1631da02648e05b7edb608b3f53543 2026-12-18  Revision step 7: out-of-model results, convention/fitting bias split, report
+d63fab6bf8efb20d2348123b6d982a5bdccbd62e a1591451d00929d08233b4c56e78626eaaa8df6d 2026-12-18  Revision step 8: reproducibility package
+b02ec505659c814563a4ad0d9d98e0f66a39bfed 7181fc9dacc2682ace52690ea3ec90a64d7a3b94 2026-12-18  test_measured: check the generated report_tables.md; the hand-written report is optional
+6dac3c6d8245859b1fdd027fa8cf6d165af43dc5 74d6dbafccf04054358a8b526b76c469d4620562 2026-12-18  Merge branch 'revision-jap': JAP revision (manuscript JAP26-AR-04677)
+ad4c6a05022e67f152bdd7e01dac1680759904ed dfde61254fff8000b3d485c6b4335143be60b747 2026-12-18  CITATION.cff, LICENSE, README: six authors as in the manuscript; repository URL
+2338a93b618e25256d7b2a542c1362c1b132f314 3441b5b91300b62af5585388a333468f80a89e7f 2026-12-18  Merge branch 'revision-jap': author list and repository URL
