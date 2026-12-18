@@ -111,7 +111,14 @@ def test_report_ci_format_and_tables_have_markers():
     import measured_report as R
     assert R._ci(1.23456, 2.5) == "[1.235, 2.500]"
     assert R._ci(10, 20, "{:.0f}") == "[10, 20]"
-    with open(os.path.join(ROOT, "results", "measured", "MEASURED_REPORT.md"), encoding="utf-8") as fh:
-        text = fh.read()
-    for name in ("A_widths", "A_sizes", "A_ka2", "A_misfit", "B", "C", "D", "E"):
-        assert f"<!-- BEGIN {name} -->" in text and f"<!-- END {name} -->" in text
+    names = ("A_widths", "A_sizes", "A_ka2", "A_misfit", "B", "C", "D", "E")
+    with open(os.path.join(ROOT, "results", "measured", "analysis", "report_tables.md"), encoding="utf-8") as fh:
+        tables = fh.read()
+    for name in names:
+        assert f"\n## {name}\n" in tables
+    report = os.path.join(ROOT, "results", "measured", "MEASURED_REPORT.md")  # working notes, not public
+    if os.path.exists(report):
+        with open(report, encoding="utf-8") as fh:
+            text = fh.read()
+        for name in names:
+            assert f"<!-- BEGIN {name} -->" in text and f"<!-- END {name} -->" in text
