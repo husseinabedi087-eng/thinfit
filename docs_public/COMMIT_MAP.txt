@@ -56,3 +56,5 @@ b02ec505659c814563a4ad0d9d98e0f66a39bfed 7181fc9dacc2682ace52690ea3ec90a64d7a3b9
 6dac3c6d8245859b1fdd027fa8cf6d165af43dc5 74d6dbafccf04054358a8b526b76c469d4620562 2026-12-18  Merge branch 'revision-jap': JAP revision (manuscript JAP26-AR-04677)
 ad4c6a05022e67f152bdd7e01dac1680759904ed dfde61254fff8000b3d485c6b4335143be60b747 2026-12-18  CITATION.cff, LICENSE, README: six authors as in the manuscript; repository URL
 2338a93b618e25256d7b2a542c1362c1b132f314 3441b5b91300b62af5585388a333468f80a89e7f 2026-12-18  Merge branch 'revision-jap': author list and repository URL
+739628b57e2ac34396314aa2466ca70efd4cd7da 961b8ac91dcc4a5cecbfda6df87554ed56f0bd67 2026-12-19  Add Zenodo DOIs to CITATION.cff and a DOI badge to the README
+5dc31028f8597ccf344eb719cf3236a9a8008e96 4ff5cb3622a803a435787250cc94eea7f4d5ab92 2026-12-20  Revision figures: single-column Fig. 1, convergence histories, wall time, graphical abstract
