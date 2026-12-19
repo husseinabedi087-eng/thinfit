@@ -28,6 +28,11 @@ SEP, SEED = "0.5", "4"
 METHODS = [("MS-TRF", F.S1), ("CMA-ES+TRF", F.S3), ("PSO", "#8a63d2"), ("DE", F.S2), ("GWO", F.INK2)]
 
 
+def signed(v):
+    """Percentage with a typographic minus sign (U+2212)."""
+    return f"{v:+.1f}%".replace("-", "\u2212")
+
+
 def bootstrap_widths():
     recs, _ = details_io.load_details(os.path.join(REV, "uncertainty", "s1_boot.jsonl.gz"))
     out = []
@@ -63,7 +68,7 @@ def main():
                               wspace=0.55, hspace=0.62)
         fig.text(0.5, 0.975, "Three ways a thin-film fit can look good and be wrong", ha="center", va="top",
                  fontsize=15, weight="bold", color=F.INK)
-        fig.text(0.5, 0.918, "Ground-truth benchmark of XRD peak and absorption-edge fitting", ha="center",
+        fig.text(0.5, 0.918, "Simulation benchmark of XRD peak and absorption-edge fitting", ha="center",
                  va="top", fontsize=11, color=F.INK2)
 
         # (1) non-identifiable overlap
@@ -95,15 +100,15 @@ def main():
         # (3) model misspecification
         ax = fig.add_subplot(gs[0, 2])
         vals = [derr["naive"], derr["remedy"]]
-        ax.bar([0, 1], vals, width=0.6, color=[F.S2, F.S1])
+        ax.bar([0, 1], vals, width=0.72, color=[F.S2, F.S1])
         ax.axhline(0, color=F.INK2, lw=0.9)
         ax.set_xticks([0, 1], ["no instrument\nterm", "instrument\nfrom standard"])
         ax.set_ylabel("ZnO size error (%)")
         ax.set_ylim(-14, 7)
         ax.set_yticks([-12, -8, -4, 0])
-        ax.text(0, vals[0] / 2, f"{vals[0]:+.1f}%", ha="center", va="center", fontsize=10.5, color="white",
+        ax.text(0, vals[0] / 2, signed(vals[0]), ha="center", va="center", fontsize=10.5, color="white",
                 weight="bold")
-        ax.text(1, vals[1] - 0.6, f"{vals[1]:+.1f}%", ha="center", va="top", fontsize=10.5, color=F.INK)
+        ax.text(1, vals[1] - 0.6, signed(vals[1]), ha="center", va="top", fontsize=10.5, color=F.INK)
         ax.set_title("3  Misspecified", loc="left", color=F.INK, weight="bold")
         ax.text(0.5, 0.97, f"misfit statistic\n{dchi['naive']:.3f} vs {dchi['remedy']:.3f}:\nno warning",
                 transform=ax.transAxes, ha="center", va="top", fontsize=9.5, color=F.INK2)
