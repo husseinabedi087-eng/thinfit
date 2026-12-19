@@ -9,8 +9,8 @@ Code and data for the paper
 > optical-gap analysis: a ground-truth benchmark* (Journal of Applied Physics, under revision).
 
 Archived on Zenodo: concept DOI [10.5281/zenodo.25398140](https://doi.org/10.5281/zenodo.25398140)
-(all versions), version DOI [10.5281/zenodo.25398141](https://doi.org/10.5281/zenodo.25398141)
-(v1.1-revision). How to cite: [`CITATION.cff`](CITATION.cff). License: [`LICENSE`](LICENSE) (MIT for code,
+(all versions); version DOI of the revised manuscript [10.5281/zenodo.25430709](https://doi.org/10.5281/zenodo.25430709)
+(v1.2-revision; the earlier v1.1-revision is [10.5281/zenodo.25398141](https://doi.org/10.5281/zenodo.25398141)). How to cite: [`CITATION.cff`](CITATION.cff). License: [`LICENSE`](LICENSE) (MIT for code,
 CC BY 4.0 for the generated results and figures; third-party data keep their own terms).
 
 ## What the benchmark is
