@@ -8,6 +8,7 @@
     "ZnO(103)": 0.04883065978549905
   },
   "evals_used": 15000,
+  "layout": "single column, 3.4 in, text >= 7.5 pt",
   "selection": "Study 1, 1 FWHM, MS-TRF 15 000 evals: replicate whose worst-peak FWHM error is closest to the median over the seeds (ties: lower seed)",
   "independent_streams": true,
   "n_seeds": 30,

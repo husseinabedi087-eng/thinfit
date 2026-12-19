@@ -105,7 +105,7 @@ python reproduce.py --only oom,uncertainty
 This is analysis only: no fit is repeated. It reads `results/revision/` and
 `results/measured/`, rewrites the analysis tables (`results/revision/**/analysis/`,
 `results/measured/analysis/`) and the figures (`figures/revision/`, `figures/measured/`). On the
-machine below it takes 1 min 31 s. The output is deterministic: on the environment in
+machine below it takes about 2.5 min (152 s). The output is deterministic: on the environment in
 `requirements.txt`, a clean checkout followed by `python reproduce.py` leaves every stored file
 byte-identical, figures included (checked on a scratch copy). With other matplotlib or font
 versions the PNG files may differ at the byte level.
@@ -119,28 +119,29 @@ stored outputs are left untouched.
 
 | figure / table content | script (via `reproduce.py` step) | result files read | output |
 |---|---|---|---|
-| Fig. 1 overlapping-pair example | `analyze_full.py` (`main`) | `results/revision/study1.csv` | `figures/revision/fig1_overlap_example.png` |
+| Fig. 1, overlapping-pair example (median case, single column) | `analyze_full.py` (`main`) | `results/revision/study1.csv` | `figures/revision/fig1_overlap_example.png`, `.json` |
 | Fig. 2 and tables, Study 1 success rates and tests | `analyze_full.py` (`main`) | `study1.csv` | `fig2_study1_success.png`; `analysis/study1_success.csv`, `stats_study1_*.csv` |
-| Fig. 3 and tables, Study 3 edge | `analyze_full.py` (`main`) | `study3.csv` | `fig3_study3_edge.png`; `analysis/study3_errors.csv`, `stats_study3.csv` |
-| Fig. 4 and tables, Study 2 whole pattern | `analyze_full.py` (`main`) | `study2_30k.csv` | `fig4_study2_fullpattern.png`; `analysis/study2_success.csv`, `stats_study2_*.csv` |
-| Fig. 5 and tables, Study 4 XRD misspecification | `analyze_full.py` (`main`) | `study4.csv`, `thresholds.json` | `fig5_study4_xrd_misspec.png`; `analysis/study4*.csv`, `stats_study4_*.csv` |
-| Fig. 6 and tables, Study 5 edge misspecification | `analyze_full.py` (`main`) | `study5.csv`, `thresholds.json` | `fig6_study5_edge_misspec.png`; `analysis/study5.csv`, `stats_study5.csv` |
-| Fig. 7 and table, budget sweep | `analyze_full.py` (`main`) | `study2_10k/30k/60k.csv` | `fig7_study2_budget.png`; `analysis/study2_budget_*.csv`, `study2_sweep.csv` |
-| All tables of Studies 1–5 in one file | `analyze_full.py` (`main`) | as above | `results/revision/analysis/report.md` |
-| Fig. 8 and tables, Scherrer vs WH (Study 6) | `analyze_extra.py` (`extra`) | `study6.csv`, `study4.csv` | `fig8_scherrer_vs_wh.png`; `analysis/study6_*.csv`, `stats_study6_vs_wh.csv` |
-| Fig. 9 and tables, Tauc conventions (Study 7) | `analyze_extra.py` (`extra`) | `study7.csv`, `analysis/study3.csv`, `study5.csv` | `fig9_tauc_conventions.png`; `analysis/study7_errors.csv`, `stats_study7_vs_joint.csv` |
-| Fig. 10 and tables, semi-real overlap (Study 8) | `analyze_extra.py` (`extra`), needs RRUFF files | `study8.csv`, `data/rruff/` | `fig10_semireal_overlap.png`; `analysis/study8_*.csv`, `stats_study8_*.csv` |
-| All tables of Studies 6–8 in one file | `analyze_extra.py` (`extra`) | as above | `results/revision/analysis/report_extra.md` |
-| Success-threshold sensitivity (Δ ≤ 0.1 … 10) | `threshold_sensitivity.py` (`sensitivity`) | `study1.csv`, `study2_*.csv`, `hp/test.csv` | `analysis/sensitivity_*.csv` |
-| Numbers in the Methods section (restarts, budget use, populations) | `methods_facts.py` (`methods`) | `*_details.jsonl.gz` | `analysis/methods_facts.csv` |
+| Fig. 3 and tables, Study 2 whole pattern | `analyze_full.py` (`main`) | `study2_30k.csv` | `fig4_study2_fullpattern.png`; `analysis/study2_success.csv`, `stats_study2_*.csv` |
+| Fig. 4, hyperparameter sensitivity; Supplementary Tables S4–S8 | `analyze_hp.py` (`hp`) | `hp/tune.csv`, `hp/test.csv`, `hp/best_configs.json` | `fig_hp_sensitivity.png`; `hp/analysis/*.csv`, `report_tables.md` |
+| Fig. 5, identifiability and uncertainty; Supplementary Tables S9–S17 | `analyze_uncertainty.py` (`uncertainty`) | `uncertainty/*.jsonl.gz` | `fig_uncertainty.png`; `uncertainty/analysis/*.csv`, `report_tables.md` |
+| Fig. 6 and Table III, Study 4 XRD misspecification | `analyze_full.py` (`main`) | `study4.csv`, `thresholds.json` | `fig5_study4_xrd_misspec.png`; `analysis/study4*.csv`, `stats_study4_*.csv` |
+| Fig. 7 and tables, semi-real overlap (Study 8) | `analyze_extra.py` (`extra`), needs RRUFF files | `study8.csv`, `data/rruff/` | `fig10_semireal_overlap.png`; `analysis/study8_*.csv`, `stats_study8_*.csv` |
+| Fig. 8 and Table IV, Study 5 edge misspecification | `analyze_full.py` (`main`) | `study5.csv`, `thresholds.json` | `fig6_study5_edge_misspec.png`; `analysis/study5.csv`, `stats_study5.csv` |
+| Fig. 9, out-of-model tests (incl. convention vs fitting bias); Supplementary Tables S18–S23 | `analyze_oom.py` (`oom`) | `oom/*.jsonl.gz` | `fig_oom.png`; `oom/analysis/*.csv`, `report_tables.md` |
+| Fig. 10, measured thin-film data; Supplementary Tables S24–S31 | `measured_report.py` (`measured`) | `results/measured/case_*/` | `figures/measured/fig_measured_cases.png`; `results/measured/analysis/report_tables.md` |
+| All tables of Studies 1–5 / 6–8 in one file | `analyze_full.py` (`main`), `analyze_extra.py` (`extra`) | as above | `results/revision/analysis/report.md`, `report_extra.md` |
+| Supplementary Fig. S1 (convergence histories) and Table S2 (wall time) | `convergence_wallclock.py` (`convergence`) | `*_details.jsonl.gz`, study CSVs | `figS_convergence.png`; `analysis/convergence.csv`, `wallclock.csv` |
+| Supplementary Fig. S2, budget sweep | `analyze_full.py` (`main`) | `study2_10k/30k/60k.csv` | `fig7_study2_budget.png`; `analysis/study2_budget_*.csv`, `study2_sweep.csv` |
+| Supplementary Fig. S3, single-peak Scherrer (Study 6) | `analyze_extra.py` (`extra`) | `study6.csv`, `study4.csv` | `fig8_scherrer_vs_wh.png`; `analysis/study6_*.csv`, `stats_study6_vs_wh.csv` |
+| Supplementary Fig. S4, clean absorption edges (Study 3) | `analyze_full.py` (`main`) | `study3.csv` | `fig3_study3_edge.png`; `analysis/study3_errors.csv`, `stats_study3.csv` |
+| Supplementary Fig. S5, tangent conventions (Study 7) | `analyze_extra.py` (`extra`) | `study7.csv`, `analysis/study3.csv`, `study5.csv` | `fig9_tauc_conventions.png`; `analysis/study7_errors.csv`, `stats_study7_vs_joint.csv` |
+| Supplementary Table S1 (restarts, budget use, populations) | `methods_facts.py` (`methods`) | `*_details.jsonl.gz` | `analysis/methods_facts.csv` |
+| Supplementary Table S3, success-threshold sensitivity | `threshold_sensitivity.py` (`sensitivity`) | `study1.csv`, `study2_*.csv`, `hp/test.csv` | `analysis/sensitivity_*.csv` |
 | Submitted vs revised value of every number quoted in the submitted paper | `rerun_compare.py` (`compare`) | `results/full/`, `results/revision/` | `analysis/rerun_compare.csv` |
 | Shared vs independent random streams | `streams_check.py` (`streams`) | `results/full/`, `results/revision/streams_only/` | `streams_only/streams_check_tables.md` |
-| Hyperparameter-sensitivity figure and tables | `analyze_hp.py` (`hp`) | `hp/tune.csv`, `hp/test.csv`, `hp/best_configs.json` | `figures/revision/fig_hp_sensitivity.png`; `hp/analysis/*.csv`, `report_tables.md` |
-| Identifiability and uncertainty figure and tables | `analyze_uncertainty.py` (`uncertainty`) | `uncertainty/*.jsonl.gz` | `figures/revision/fig_uncertainty.png`; `uncertainty/analysis/*.csv`, `report_tables.md` |
-| Out-of-model figure and tables (incl. convention vs fitting bias) | `analyze_oom.py` (`oom`) | `oom/*.jsonl.gz` | `figures/revision/fig_oom.png`; `oom/analysis/*.csv`, `report_tables.md` |
-| Measured-data figure and tables | `measured_report.py` (`measured`) | `results/measured/case_*/` | `figures/measured/fig_measured_cases.png`; `results/measured/analysis/report_tables.md` |
+| Graphical abstract / table-of-contents highlight image (8.0139 × 6.2739 in, 300 dpi) | `graphical_abstract.py` (`graphical`) | `uncertainty/s1_boot.jsonl.gz`, `analysis/convergence.csv`, `study4.csv` | `graphical_abstract.png`, `.tif`, `.jpg` |
 
-Paths without a folder are in `results/revision/` (inputs and `analysis/`) or
+Figure numbers are those of the revised paper. Paths without a folder are in `results/revision/` (inputs and `analysis/`) or
 `figures/revision/` (figures). Each `report_tables.md` holds every table of that study in
 Markdown, written by the script.
 
@@ -175,7 +176,7 @@ Measured on the machine below with 6 worker processes, one BLAS thread each:
 | out-of-model tests (`rerun oom`) | 1,290 tasks | 4 h 47 min |
 | measured-data case studies (`rerun measured`) | cases A–E | about 25 min |
 | submitted version, studies 1–5 / 6–8 | 3,540 fits / 3 parts | 7 h 16 min / 6 min |
-| analysis only (`python reproduce.py`) | | 1 min 31 s |
+| analysis only (`python reproduce.py`) | | 2 min 32 s |
 
 Times differ with CPU and library versions.
 

@@ -40,13 +40,18 @@ def _component(model, row, x):
             + pseudo_voigt(x, ka2_position(x0), KA2_RATIO * h, w, eta))
 
 
-def fig_overlap_example():
-    """Study 1 at 1 FWHM, replicate FIG1_SEED, MS-TRF at 15 000 evaluations; returns the fit summary."""
+def fig_overlap_example(single_column=False):
+    """Study 1 at 1 FWHM, replicate FIG1_SEED, MS-TRF at 15 000 evaluations; returns the fit summary.
+
+    single_column=True: 3.4 in wide layout with all text at 7.5 pt or larger at print size (revision);
+    False: the original 5.2 in layout (used for results/full)."""
     data_seed, opt_seed = stream_seeds(FIG1_SEED, INDEPENDENT_STREAMS)
     model, truth, _ = synth.overlap_pair(separation_fwhm=1.0, seed=data_seed, objective_type=OBJECTIVE)
     res = run("MS-TRF", model, 15000, seed=opt_seed)
     x = model.x
     bg = model.simulate(res.x) - sum(_component(model, r, x) for r in model.peak_params(res.x))
+    if single_column:
+        return _fig_overlap_single_column(model, res, truth, x, bg)
     fig, (ax, axr) = plt.subplots(2, 1, figsize=(5.2, 4.4), sharex=True,
                                   gridspec_kw={"height_ratios": [3, 1], "hspace": 0.08})
     ax.plot(x, model.y, "o", ms=2.5, color="#a3a29d", label="Synthetic data")
@@ -72,6 +77,37 @@ def fig_overlap_example():
                 objective_true=float(chi_true), fwhm_rel_err=errs, evals_used=int(res.evals))
 
 
+def _fig_overlap_single_column(model, res, truth, x, bg):
+    """Fig. 1 of the revised paper: single column (3.4 in), every text element >= 7.5 pt."""
+    rc = {"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
+          "legend.fontsize": 7.5}
+    with plt.rc_context(rc):
+        fig, (ax, axr) = plt.subplots(2, 1, figsize=(3.4, 3.3), sharex=True,
+                                      gridspec_kw={"height_ratios": [3, 1], "hspace": 0.1})
+        ax.plot(x, model.y, "o", ms=2.0, color="#a3a29d", label="Data")
+        ax.plot(x, model.simulate(res.x), color=INK, lw=1.3, label="Total fit")
+        for (lab, col), rf, rt in zip((("PbS(400)", S1), ("ZnO(103)", S2)),
+                                      model.peak_params(res.x), model.peak_params(truth)):
+            ax.plot(x, bg + _component(model, rf, x), color=col, lw=1.5, label=f"{lab} fit")
+            ax.plot(x, bg + _component(model, rt, x), color=col, lw=1.2, ls=":", label=f"{lab} true")
+        ax.set_ylabel("Counts")
+        ax.legend(ncol=3, loc="lower left", bbox_to_anchor=(-0.02, 1.0), handlelength=1.6,
+                  columnspacing=0.8, handletextpad=0.4, borderaxespad=0.2)
+        axr.plot(x, model.residuals(res.x), color=INK2, lw=0.9)
+        axr.axhline(0, color=INK2, lw=0.7)
+        axr.set_ylabel("Dev. res.")
+        axr.set_xlabel("2θ (deg)")
+        fig.align_ylabels((ax, axr))
+        fig.savefig(os.path.join(FIG, "fig1_overlap_example.png"), bbox_inches="tight", pad_inches=0.02)
+        plt.close(fig)
+    chi_fit, chi_true = model.objective(res.x), model.objective(truth)
+    errs = {lab: float(rf[2] / rt[2] - 1.0) for lab, rf, rt in
+            zip(("PbS(400)", "ZnO(103)"), model.peak_params(res.x), model.peak_params(truth))}
+    return dict(seed=int(FIG1_SEED), objective=OBJECTIVE, objective_fit=float(chi_fit),
+                objective_true=float(chi_true), fwhm_rel_err=errs, evals_used=int(res.evals),
+                layout="single column, 3.4 in, text >= 7.5 pt")
+
+
 def median_case_seed(study1_csv, method="MS-TRF", sep=1.0):
     """Replicate whose worst-peak FWHM error (max_fwhm_rel_err) is closest to the median over the
     seeds (ties: lower seed). Returns (seed, table of all seeds, median)."""
@@ -89,7 +125,7 @@ def fig1_median_case(study1_csv):
     global FIG1_SEED
     seed, table, med = median_case_seed(study1_csv)
     FIG1_SEED = seed
-    info = fig_overlap_example()
+    info = fig_overlap_example(single_column=True)
     row = table[table.seed == seed].iloc[0]
     info.update(selection="Study 1, 1 FWHM, MS-TRF 15 000 evals: replicate whose worst-peak FWHM error "
                           "is closest to the median over the seeds (ties: lower seed)",

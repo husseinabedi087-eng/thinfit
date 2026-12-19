@@ -53,6 +53,10 @@ ANALYSIS = [
      "out-of-model tests: results/revision/oom/analysis/; figures/revision/fig_oom.png"),
     ("measured", ["measured_report.py"],
      "measured-data case studies: results/measured/analysis/report_tables.md; figures/measured/fig_measured_cases.png"),
+    ("convergence", ["convergence_wallclock.py"],
+     "convergence histories and wall times: figures/revision/figS_convergence.png; analysis/convergence.csv, wallclock.csv"),
+    ("graphical", ["graphical_abstract.py"],
+     "graphical abstract / highlight image: figures/revision/graphical_abstract.{png,tif,jpg} (needs 'convergence')"),
 ]
 
 # study -> list of commands; "{out}" is replaced by the output folder, "{scale}" by the budget factor

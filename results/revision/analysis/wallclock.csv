@@ -1,0 +1,94 @@
+part,condition,method,n,median_s,q1_s,q3_s
+study1,0.5,CMA-ES,30,5.6,5.26,5.79
+study1,0.5,CMA-ES+TRF,30,5.36,5.16,5.62
+study1,0.5,DE,30,4.88,4.64,5.08
+study1,0.5,GWO,30,4.04,3.91,4.24
+study1,0.5,MS-TRF,30,4.15,3.99,4.34
+study1,0.5,PSO,30,3.16,3.03,3.36
+study1,1.0,CMA-ES,30,5.72,5.38,6.02
+study1,1.0,CMA-ES+TRF,30,5.42,5.2,5.7
+study1,1.0,DE,30,4.7,4.59,4.99
+study1,1.0,GWO,30,4.02,3.92,4.24
+study1,1.0,MS-TRF,30,4.09,3.95,4.27
+study1,1.0,PSO,30,3.08,2.87,3.26
+study1,2.0,CMA-ES,30,5.48,5.2,5.88
+study1,2.0,CMA-ES+TRF,30,5.21,4.99,5.55
+study1,2.0,DE,30,4.76,4.59,4.88
+study1,2.0,GWO,30,4.14,3.94,4.33
+study1,2.0,MS-TRF,30,4.02,3.81,4.26
+study1,2.0,PSO,30,3.17,3.02,3.23
+study2_10k,free,CMA-ES,30,22.62,22.55,23.06
+study2_10k,free,CMA-ES+TRF,30,22.8,22.51,23.01
+study2_10k,free,DE,30,21.9,21.66,22.26
+study2_10k,free,GWO,30,22.94,22.81,23.17
+study2_10k,free,MS-TRF,30,22.29,22.04,22.58
+study2_10k,free,PSO,30,21.24,20.9,21.52
+study2_10k,shared_eta,CMA-ES,30,22.94,22.57,23.31
+study2_10k,shared_eta,CMA-ES+TRF,30,22.68,22.51,22.9
+study2_10k,shared_eta,DE,30,21.83,21.69,22.25
+study2_10k,shared_eta,GWO,30,23.13,22.88,23.2
+study2_10k,shared_eta,MS-TRF,30,22.14,21.84,22.36
+study2_10k,shared_eta,PSO,30,20.99,20.78,21.68
+study2_10k,wh,CMA-ES,30,23.57,23.38,23.78
+study2_10k,wh,CMA-ES+TRF,30,23.42,23.13,23.54
+study2_10k,wh,DE,30,23.18,23.04,23.56
+study2_10k,wh,GWO,30,19.78,19.18,20.84
+study2_10k,wh,MS-TRF,30,22.19,21.99,22.37
+study2_10k,wh,PSO,30,22.18,22.01,22.36
+study2_30k,free,CMA-ES,30,93.5,92.76,96.48
+study2_30k,free,CMA-ES+TRF,30,94.02,91.84,96.71
+study2_30k,free,DE,30,93.73,92.13,95.35
+study2_30k,free,GWO,30,99.28,98.13,100.47
+study2_30k,free,MS-TRF,30,91.58,90.06,94.73
+study2_30k,free,PSO,30,89.57,87.85,91.82
+study2_30k,shared_eta,CMA-ES,30,94.0,92.83,94.95
+study2_30k,shared_eta,CMA-ES+TRF,30,93.75,91.94,95.86
+study2_30k,shared_eta,DE,30,93.3,91.81,94.8
+study2_30k,shared_eta,GWO,30,99.08,98.68,100.11
+study2_30k,shared_eta,MS-TRF,30,92.65,90.55,93.38
+study2_30k,shared_eta,PSO,30,90.5,88.73,92.22
+study2_30k,wh,CMA-ES,30,96.26,93.91,99.42
+study2_30k,wh,CMA-ES+TRF,30,93.9,92.46,97.12
+study2_30k,wh,DE,30,96.46,95.83,97.12
+study2_30k,wh,GWO,30,68.39,66.84,69.78
+study2_30k,wh,MS-TRF,30,93.2,92.2,93.89
+study2_30k,wh,PSO,30,93.98,92.83,94.74
+study2_60k,free,CMA-ES,30,138.44,137.85,139.36
+study2_60k,free,CMA-ES+TRF,30,137.62,136.26,138.3
+study2_60k,free,DE,30,134.57,133.5,135.5
+study2_60k,free,GWO,30,139.19,138.67,140.13
+study2_60k,free,MS-TRF,30,133.94,133.08,134.7
+study2_60k,free,PSO,30,127.24,125.48,129.16
+study2_60k,shared_eta,CMA-ES,30,138.41,137.6,138.88
+study2_60k,shared_eta,CMA-ES+TRF,30,137.09,136.43,138.39
+study2_60k,shared_eta,DE,30,134.54,133.8,135.94
+study2_60k,shared_eta,GWO,30,139.23,138.44,140.32
+study2_60k,shared_eta,MS-TRF,30,132.18,131.47,133.51
+study2_60k,shared_eta,PSO,30,127.64,125.42,131.31
+study2_60k,wh,CMA-ES,30,140.11,138.91,141.09
+study2_60k,wh,CMA-ES+TRF,30,138.23,137.61,139.25
+study2_60k,wh,DE,30,136.7,135.81,137.75
+study2_60k,wh,GWO,30,95.05,94.24,96.09
+study2_60k,wh,MS-TRF,30,133.47,133.01,134.29
+study2_60k,wh,PSO,30,132.6,131.98,133.55
+study4,naive,CMA-ES+TRF,180,92.44,70.21,96.96
+study4,naive,MS-TRF,180,92.22,67.62,94.22
+study4,remedy,CMA-ES+TRF,120,95.1,74.28,100.54
+study4,remedy,MS-TRF,120,93.58,71.68,98.22
+study3,0.03,CMA-ES,30,0.69,0.67,0.71
+study3,0.03,DE,30,0.53,0.52,0.55
+study3,0.03,MS-TRF,30,0.58,0.56,0.59
+study3,0.08,CMA-ES,30,0.68,0.64,0.73
+study3,0.08,DE,30,0.54,0.52,0.55
+study3,0.08,MS-TRF,30,0.56,0.54,0.6
+study3,0.15,CMA-ES,30,0.69,0.64,0.7
+study3,0.15,DE,30,0.52,0.51,0.55
+study3,0.15,MS-TRF,30,0.56,0.55,0.59
+study5,joint_base,E0 clean,30,0.89,0.87,0.92
+study5,joint_base,E1 exciton,30,0.87,0.85,0.9
+study5,joint_base,E2 fringes,30,0.9,0.87,0.93
+study5,joint_base,E3 scatter,30,0.92,0.89,0.93
+study5,joint_extended,E1 exciton,30,0.84,0.82,0.86
+study5,joint_extended,E3 scatter,30,0.91,0.89,0.94
+study5,joint_m0.5,E4 indirect,30,0.9,0.88,0.91
+study5,joint_m2,E4 indirect,30,0.9,0.88,0.93
