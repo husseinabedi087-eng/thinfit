@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
-title: "thinfit: code and data for 'Peak overlap, model misspecification and optimizer choice in thin-film XRD and optical-gap analysis: a ground-truth benchmark'"
+title: "thinfit: code and data for 'Peak overlap, model misspecification and optimizer choice in thin-film XRD and optical-gap analysis: a simulation benchmark with measured-data case studies'"
 type: software
 version: "1.2-revision"
 date-released: "2026-12-19"
@@ -47,7 +47,7 @@ authors:
     affiliation: "Faculty of Information and Communication Technology, Universiti Teknikal Malaysia Melaka, 76100 Durian Tunggal, Melaka, Malaysia"
 preferred-citation:
   type: article
-  title: "Peak overlap, model misspecification and optimizer choice in thin-film XRD and optical-gap analysis: a ground-truth benchmark"
+  title: "Peak overlap, model misspecification and optimizer choice in thin-film XRD and optical-gap analysis: a simulation benchmark with measured-data case studies"
   status: submitted
   journal: "Journal of Applied Physics"
   authors:

@@ -1,4 +1,4 @@
-# thinfit: a ground-truth benchmark for thin-film XRD and optical-gap fitting
+# thinfit: a simulation benchmark for thin-film XRD and optical-gap fitting
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25398140.svg)](https://doi.org/10.5281/zenodo.25398140)
 
@@ -6,7 +6,8 @@ Code and data for the paper
 
 > M. M. Abood, H. F. Abedi, S. M. S. Al-Khazali, F. A. Abidi, A. S. Baron and M. S. Azmi,
 > *Peak overlap, model misspecification and optimizer choice in thin-film XRD and
-> optical-gap analysis: a ground-truth benchmark* (Journal of Applied Physics, under revision).
+> optical-gap analysis: a simulation benchmark with measured-data case studies* (Journal of Applied Physics, under
+> revision).
 
 Archived on Zenodo: concept DOI [10.5281/zenodo.25398140](https://doi.org/10.5281/zenodo.25398140)
 (all versions); version DOI of the revised manuscript [10.5281/zenodo.25430709](https://doi.org/10.5281/zenodo.25430709)
